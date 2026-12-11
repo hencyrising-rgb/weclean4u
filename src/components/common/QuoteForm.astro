@@ -1,0 +1,230 @@
+---
+import Badge from "./Badge.astro";
+import Button from "./Button.astro";
+import Input from "./Input.astro";
+import { User, ChevronDown } from "@lucide/astro";
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  notes?: string[];
+  serviceOptions?: string[];
+}
+
+const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
+---
+
+<form
+  id="quote"
+  action="#"
+  method="post"
+  class="flex flex-col rounded-[16px] bg-white p-4 md:p-[30px] text-body border border-[#E7E7E8] shadow-[2px_6px_26px_0px_#0C111D14]"
+>
+  <!-- Badge -->
+  {badge && (
+    <Badge class="self-start font-medium">
+      <svg
+        width="6"
+        height="6"
+        viewBox="0 0 6 6"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle cx="3" cy="3" r="3" fill="#0C111D" />
+      </svg>
+      {badge}
+    </Badge>
+  )}
+
+  <!-- Title -->
+  <h2 class="mt-[20px] text-[20px] md:text-[24px] leading-[24px] font-medium text-[#000000]">
+    {title}
+  </h2>
+
+  <!-- Subtitle -->
+  {subtitle && (
+    <p class="mt-[10px] text-[14px] md:text-[16px] leading-[16px] text-[#555861]">
+      {subtitle}
+    </p>
+  )}
+
+  <!-- Form Fields -->
+  <div class="mt-[30px] grid gap-y-[15px]">
+    <!-- Full Name -->
+    <div class="relative">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 14 14"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2"
+      >
+        <path
+          d="M4.22915 4.08333C4.22915 2.55558 5.47223 1.3125 6.99998 1.3125C8.52773 1.3125 9.77081 2.55558 9.77081 4.08333C9.77081 5.61108 8.52773 6.85417 6.99998 6.85417C5.47223 6.85417 4.22915 5.61108 4.22915 4.08333ZM8.74998 7.72917H5.24998C3.40081 7.72917 1.89581 9.23417 1.89581 11.0833C1.89581 11.5088 2.06482 11.9168 2.36566 12.2177C2.6665 12.5185 3.07453 12.6875 3.49998 12.6875H10.5C10.9254 12.6875 11.3335 12.5185 11.6343 12.2177C11.9351 11.9168 12.1041 11.5088 12.1041 11.0833C12.1041 9.23417 10.5991 7.72917 8.74998 7.72917Z"
+          fill="#555861"
+        />
+      </svg>
+
+      <input
+        type="text"
+        name="name"
+        placeholder="Full Name"
+        required
+        class="h-[56px] w-full rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[20px] text-[16px] leading-[16px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
+      />
+    </div>
+
+    <!-- Email and Phone -->
+    <div class="grid grid-cols-1 gap-x-[20px] gap-y-[15px] sm:grid-cols-2">
+      <!-- Email -->
+      <div class="relative">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2"
+        >
+          <path
+            d="M7.40496 8.76848C7.27273 8.85113 7.12397 8.88418 6.99174 8.88418C6.8595 8.88418 6.71074 8.85113 6.57851 8.76848L0 4.75195V10.0908C0 11.2313 0.92562 12.1569 2.06612 12.1569H11.9339C13.0744 12.1569 14 11.2313 14 10.0908V4.75195L7.40496 8.76848Z"
+            fill="#555861"
+          />
+          <path
+            d="M11.9339 1.84277H2.0661C1.09089 1.84277 0.264448 2.53699 0.0661011 3.46261L7.00825 7.69401L13.9339 3.46261C13.7355 2.53699 12.9091 1.84277 11.9339 1.84277Z"
+            fill="#555861"
+          />
+        </svg>
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          required
+          class="h-[56px] w-full rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[20px] text-[16px] leading-[16px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
+        />
+      </div>
+
+      <!-- Phone -->
+      <div class="relative">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2"
+        >
+          <path
+            d="M13.619 10.2746L11.6652 8.32085C10.9675 7.62308 9.78126 7.90222 9.50215 8.80928C9.29282 9.4373 8.59506 9.78618 7.96707 9.6466C6.57154 9.29772 4.68758 7.48353 4.33869 6.01822C4.12936 5.39021 4.54802 4.69244 5.17601 4.48314C6.08311 4.20403 6.36221 3.01783 5.66445 2.32007L3.71071 0.366327C3.15249 -0.122109 2.31518 -0.122109 1.82674 0.366327L0.500987 1.69208C-0.824767 3.08761 0.64054 6.78576 3.92004 10.0653C7.19953 13.3448 10.8977 14.8799 12.2932 13.4843L13.619 12.1586C14.1074 11.6003 14.1074 10.763 13.619 10.2746Z"
+            fill="#555861"
+          />
+        </svg>
+
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Phone / WhatsApp"
+          class="h-[56px] w-full rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[20px] text-[16px] leading-[16px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
+        />
+      </div>
+    </div>
+
+    <!-- Service / Message -->
+    {serviceOptions && serviceOptions.length > 0 ? (
+      <div class="relative">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2"
+        >
+          <path
+            d="M4.22915 4.08333C4.22915 2.55558 5.47223 1.3125 6.99998 1.3125C8.52773 1.3125 9.77081 2.55558 9.77081 4.08333C9.77081 5.61108 8.52773 6.85417 6.99998 6.85417C5.47223 6.85417 4.22915 5.61108 4.22915 4.08333ZM8.74998 7.72917H5.24998C3.40081 7.72917 1.89581 9.23417 1.89581 11.0833C1.89581 11.5088 2.06482 11.9168 2.36566 12.2177C2.6665 12.5185 3.07453 12.6875 3.49998 12.6875H10.5C10.9254 12.6875 11.3335 12.5185 11.6343 12.2177C11.9351 11.9168 12.1041 11.5088 12.1041 11.0833C12.1041 9.23417 10.5991 7.72917 8.74998 7.72917Z"
+            fill="#555861"
+          />
+        </svg>
+
+        <select
+          name="service"
+          required
+          class="h-[56px] w-full appearance-none rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[45px] text-[16px] leading-[16px] text-[#898B94] outline-none focus:border-[#008577]"
+        >
+          <option value="" selected disabled>
+            Choose a service
+          </option>
+
+          {serviceOptions.map((service) => (
+            <option value={service}>{service}</option>
+          ))}
+        </select>
+
+        <ChevronDown
+          size={18}
+          color="#0C111D"
+          stroke-Width={2}
+          class="pointer-events-none absolute right-[16px] top-1/2 -translate-y-1/2"
+        />
+      </div>
+    ) : (
+      <div class="relative">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="pointer-events-none absolute left-[16px] top-[30px] -translate-y-1/2"
+        >
+          <g clip-path="url(#clip0_1386_7127)">
+            <mask
+              id="mask0_1386_7127"
+              style="mask-type:luminance"
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width="14"
+              height="14"
+            >
+              <path d="M0 0H14V14H0V0Z" fill="white" />
+            </mask>
+            <g mask="url(#mask0_1386_7127)">
+              <path
+                d="M6.99798 0.0458984C8.03685 0.0461367 9.06247 0.279169 9.99945 0.727868C10.9364 1.17657 11.7609 1.82953 12.4124 2.63876C13.0639 3.44799 13.5257 4.39291 13.764 5.40409C14.0023 6.41527 14.011 7.46699 13.7894 8.48196C13.5678 9.49692 13.1216 10.4493 12.4835 11.2692C11.8455 12.089 11.0318 12.7555 10.1024 13.2196C9.17293 13.6837 8.1513 13.9336 7.11257 13.9509C6.07384 13.9683 5.04442 13.7527 4.09998 13.3199L0.633977 13.9469C0.546984 13.9626 0.457374 13.955 0.374281 13.9248C0.291187 13.8947 0.217582 13.843 0.160967 13.7751C0.104351 13.7072 0.0667501 13.6255 0.0519958 13.5383C0.0372414 13.4512 0.0458613 13.3616 0.0769769 13.2789L1.07098 10.6329C0.425323 9.57911 0.0721664 8.37229 0.0478602 7.13667C0.023554 5.90105 0.328977 4.68127 0.932688 3.6029C1.5364 2.52453 2.41659 1.62653 3.48265 1.00134C4.54871 0.376146 5.76212 0.0463495 6.99798 0.0458984ZM3.77598 6.9979V7.0019L3.77498 7.0029H3.76998V6.9999V6.9979L3.77198 6.9969H3.77498L3.77598 6.9979ZM3.77298 6.0039C3.50882 6.0039 3.25548 6.10883 3.0687 6.29562C2.88191 6.48241 2.77698 6.73574 2.77698 6.9999C2.77698 7.26405 2.88191 7.51739 3.0687 7.70418C3.25548 7.89096 3.50882 7.9959 3.77298 7.9959C4.03713 7.9959 4.29047 7.89096 4.47726 7.70418C4.66404 7.51739 4.76898 7.26405 4.76898 6.9999C4.76898 6.73574 4.66404 6.48241 4.47726 6.29562C4.29047 6.10883 4.03713 6.0039 3.77298 6.0039ZM7.00298 6.9999V6.9979L7.00198 6.9969H6.99798L6.99698 6.9979V7.0019L6.99798 7.0029H7.00198L7.00298 7.0019V6.9999ZM6.00298 6.9999C6.00298 6.86904 6.02875 6.73946 6.07883 6.61856C6.12891 6.49765 6.20231 6.3878 6.29485 6.29527C6.38738 6.20273 6.49723 6.12933 6.61813 6.07925C6.73903 6.02917 6.86861 6.0034 6.99948 6.0034C7.13034 6.0034 7.25992 6.02917 7.38082 6.07925C7.50172 6.12933 7.61158 6.20273 7.70411 6.29527C7.79664 6.3878 7.87004 6.49765 7.92012 6.61856C7.9702 6.73946 7.99598 6.86904 7.99598 6.9999C7.99598 7.26405 7.89104 7.51739 7.70426 7.70418C7.51747 7.89096 7.26413 7.9959 6.99998 7.9959C6.73582 7.9959 6.48248 7.89096 6.2957 7.70418C6.10891 7.51739 6.00398 7.26405 6.00398 6.9999M10.231 6.9979V7.0019L10.229 7.0029H10.226L10.225 7.0019V6.9979L10.226 6.9969H10.23L10.231 6.9979ZM10.228 6.0039C9.96382 6.0039 9.71049 6.10883 9.5237 6.29562C9.33691 6.48241 9.23198 6.73574 9.23198 6.9999C9.23198 7.26405 9.33691 7.51739 9.5237 7.70418C9.71049 7.89096 9.96382 7.9959 10.228 7.9959C10.4921 7.9959 10.7455 7.89096 10.9323 7.70418C11.119 7.51739 11.224 7.26405 11.224 6.9999C11.224 6.73574 11.119 6.48241 10.9323 6.29562C10.7455 6.10883 10.4921 6.0039 10.228 6.0039Z"
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                fill="#555861"
+              />
+            </g>
+          </g>
+          <defs>
+            <clipPath id="clip0_1386_7127">
+              <rect width="14" height="14" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <textarea
+          name="message"
+          placeholder="Message"
+          rows="4"
+          class="min-h-[120px] w-full rounded-[20px] border border-[#E5E5E5] bg-white py-[18px] pl-[40px] pr-[20px] text-[16px] leading-[22px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
+        ></textarea>
+      </div>
+    )}
+  </div>
+
+  <!-- Submit Button -->
+  <Button type="submit" variant="secondary" class="mt-[40px] self-center">
+    Get My Free Quote
+  </Button>
+
+  <!-- Privacy Note -->
+  <p class="mt-[20px] text-center text-[14px] md:text-[16px] leading-[16px]">
+    We respect your privacy. No spam, ever.
+  </p>
+</form>

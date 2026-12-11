@@ -1,0 +1,22 @@
+---
+import Section from '@/components/common/Section.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import Card from '@/components/common/Card.astro';
+import IconBox from '@/components/common/IconBox.astro';
+import type { Item } from '@/data/types';
+
+interface Props { badge: string; title: string; subtitle: string; items: Item[] }
+const { badge, title, subtitle, items } = Astro.props;
+---
+<Section bg="navy">
+  <SectionHeading {badge} {title} {subtitle} dark />
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {items.map((i) => (
+      <Card dark class="flex flex-col gap-3">
+        <IconBox icon={i.icon} />
+        <h3 class="text-sm font-semibold text-secondary">{i.title}</h3>
+        <p class="text-xs text-white/70">{i.text}</p>
+      </Card>
+    ))}
+  </div>
+</Section>

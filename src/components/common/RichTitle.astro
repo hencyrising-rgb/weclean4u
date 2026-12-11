@@ -1,0 +1,6 @@
+---
+import { parseTitle } from '@/utils/richText';
+const { text } = Astro.props as { text: string };
+const tones = { primary: 'text-primary', secondary: 'text-secondary' };
+---
+{parseTitle(text).map((s) => (s.tone ? <span class={tones[s.tone]}>{s.text}</span> : s.text))}

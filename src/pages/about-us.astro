@@ -1,0 +1,133 @@
+---
+import Badge from '../components/common/Badge.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/common/Section.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import Card from '@/components/common/Card.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import GuaranteeBanner from '@/components/sections/GuaranteeBanner.astro';
+import { differences, cleanerSteps } from '@/data/about';
+---
+<BaseLayout title="About Us">
+  <PageHero eyebrow="About company" title="Caring about your cleaning needs" text="We are a professional cleaning company founded in 2019 and providing leading commercial and residential cleaning solutions in Limassol Cyprus." cta="Let's talk!" image="/images/background2.png" class='max-w-[662px]'/>
+
+  <Section class='pb-[48px] md:pb-[110px]'>
+  <div class="grid items-center gap-[30px] lg:grid-cols-[640px_1fr]">
+    <div class="flex flex-col gap-[10px]">
+
+      <Badge>
+        <svg
+          width="6"
+          height="6"
+          viewBox="0 0 6 6"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="3" cy="3" r="3" fill="#0C111D" />
+        </svg>
+        Our goal
+      </Badge>
+
+      <h2 class="mt-[20px] text-[32px] leading-[38px] font-medium text-navy md:text-[42px] md:leading-[50px]">
+        <span class="text-primary">Cleaning and disinfection</span> have never been more important than they are right now.
+      </h2>
+
+      <p class="mt-[10px] text-sm leading-7 md:text-base">
+        WeClean4U comes to your help with a qualified team, with people having the necessary experience and training in offering professional cleaning and maintenance services for a variety of areas such as office buildings, commercial areas, schools, kindergartens, medical offices, fairs and exhibitions or public institutions.
+      </p>
+
+      <p class="text-sm leading-7 md:text-base">
+        At WeClean4U our staff is carefully selected, clean criminal record and no medical issues. We have a high standard for our professional cleaning solutions and machines.
+      </p>
+    </div>
+
+    <div class="h-[510px]">
+      <img
+        src="/images/group.png"
+        alt="WeClean4U team"
+        class="h-full w-full rounded-2xl bg-soft object-cover"
+      />
+    </div>
+  </div>
+</Section>
+
+  <Section bg="soft" class='pb-[48px] md:pb-[110px]'>
+  <SectionHeading title="What Makes Us *Different*" />
+
+  <div class="grid gap-[20px] lg:grid-cols-12">
+    {differences.map((d, i) => (
+      <Card class:list={['flex flex-col gap-[20px] rounded-[10px] bg-white p-[25px]', i < 4 ? 'lg:col-span-3' : 'lg:col-span-4']}>
+        <img
+          src={d.image}
+          alt=""
+          class="h-[35px] w-[35px] object-contain"
+        />
+        <p class="text-xs md:text-[14px] leading-[24px]" >{d.text}</p>
+      </Card>
+    ))}
+  </div>
+</Section>
+
+  <GuaranteeBanner />
+
+ <Section class="pb-[110px]">
+  <SectionHeading
+    badge="About us"
+    title="About Our *Cleaners*"
+    subtitle="A trusted, trained, and reliable team that takes pride in delivering high-quality cleaning services."
+  />
+
+  <div class="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[710px_1fr] lg:gap-x-[57px]">
+    <!-- Left: photo + text -->
+    <div class="flex flex-col">
+      <img
+        src="/images/group.png"
+        alt="WeClean4U team"
+        class="aspect-[710/520] w-full rounded-2xl object-cover"
+      />
+      <h3 class="mt-[26px] text-[28px] font-medium leading-[40px] text-navy lg:text-[36px] lg:leading-[51px]">
+        At <span class="text-primary">WeClean4U</span> our priority is the needs of
+        our customers and understanding how we can help them make a difference in
+        their lives.
+      </h3>
+      <p class="mt-[15px] text-[16px] leading-[26px] text-body lg:text-[18px] lg:leading-[28px]">
+        We make sure we hire the best and most experienced cleaners who enjoy and
+        excel at their job. All cleaners applying for a job with us are screened
+        and interviewed by our senior management, and all cleaners have to pass
+        our internal skills test.
+      </p>
+    </div>
+
+    <!-- Right: timeline -->
+    <ul class="relative flex flex-col gap-[21px]">
+      <!-- vertical line, from the first marker centre to the last (card height 158 / 2 = 79) -->
+     <span
+  aria-hidden="true"
+  class="absolute bottom-[79px] left-0 top-[79px] z-0 hidden -translate-x-1/2 border-l border-[#68A5C4] lg:block"
+></span>
+
+      {cleanerSteps.map((s) => (
+        <li class="relative flex min-h-[158px] items-center gap-[15px] rounded-[15px] bg-[#F4F7FA] p-[15px] lg:ml-[46px]">
+          <!-- round marker sitting on the line -->
+         
+          <span
+  class="absolute top-1/2 z-10 hidden size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#E3EBF2] lg:-left-[46px] lg:grid"
+>
+  <img src="/images/icons/round.png" alt="" class="size-[26px] object-contain" />
+</span>
+
+          <!-- white icon box -->
+          <div class="grid size-[96px] shrink-0 place-items-center rounded-[25px] bg-white lg:size-[130px]">
+            <img src={s.image} alt="" class="size-12 object-contain lg:size-[60px]" />
+          </div>
+
+          <div>
+            <h4 class="text-[18px] font-semibold text-navy lg:text-[22px] leading-[28px]">{s.title}</h4>
+            <p class="mt-[10px] text-[14px] leading-[22px] text-body lg:text-[16px] lg:leading-[25px]">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+</BaseLayout>

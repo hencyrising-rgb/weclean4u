@@ -1,0 +1,11 @@
+---
+import type { Product } from '@/data/types';
+import { formatPrice } from '@/utils/format';
+const { product } = Astro.props as { product: Product };
+---
+<a href={`/shop/${product.slug}`} class="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 transition hover:shadow-lg">
+  <img src={product.image} alt={product.name} loading="lazy" class="aspect-square w-full rounded-lg border border-line bg-soft object-contain p-4" />
+  <h3 class="text-sm font-medium text-navy">{product.name}</h3>
+  <p class="text-xs">{product.category}</p>
+  <p class="font-semibold text-primary">{formatPrice(product.price)}</p>
+</a>

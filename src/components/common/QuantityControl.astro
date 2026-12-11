@@ -1,0 +1,9 @@
+---
+import { Icon } from 'astro-icon/components';
+const { value = 1 } = Astro.props as { value?: number };
+---
+<div class="inline-flex items-center gap-4 rounded-full border border-line px-4 py-2 text-sm">
+  <button type="button" aria-label="Decrease"><Icon name="lucide:minus" class="size-4" /></button>
+  <span class="w-4 text-center font-medium text-navy">{value}</span>
+  <button type="button" aria-label="Increase"><Icon name="lucide:plus" class="size-4" /></button>
+</div>

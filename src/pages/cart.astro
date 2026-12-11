@@ -1,0 +1,63 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/common/Section.astro';
+import Button from '@/components/common/Button.astro';
+import QuantityControl from '@/components/common/QuantityControl.astro';
+import { products } from '@/data/products';
+import { site } from '@/data/site';
+import { formatPrice } from '@/utils/format';
+
+// Demo cart. Replace with real cart state later.
+const cart = [{ product: products[0], qty: 1 }, { product: products[1], qty: 2 }, { product: products[2], qty: 1 }];
+const subtotal = cart.reduce((sum, i) => sum + i.product.price * i.qty, 0);
+const vat = subtotal * site.vatRate;
+---
+<BaseLayout title="Shopping Cart">
+  <Section>
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-4xl font-semibold text-navy">Shopping Cart</h1>
+        <p class="text-sm">Review your commercial cleaning equipment, supplies, and bulk accessories before checkout.</p>
+      </div>
+      <span class="rounded-full bg-soft px-4 py-2 text-sm">{cart.length} items in cart</span>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-[2fr_1fr]">
+      <div class="rounded-xl border border-line">
+        <div class="hidden grid-cols-[3fr_1fr_1.5fr_1fr_auto] gap-4 rounded-t-xl bg-soft px-6 py-4 text-sm font-semibold text-navy md:grid">
+          <span>Product Details</span><span>Price</span><span>Quantity</span><span>Subtotal</span><span class="w-10"></span>
+        </div>
+        {cart.map(({ product, qty }) => (
+          <div class="grid items-center gap-4 border-b border-line p-6 md:grid-cols-[3fr_1fr_1.5fr_1fr_auto]">
+            <div class="flex items-center gap-4">
+              <img src={product.image} alt="" class="size-20 rounded-lg border border-line bg-soft object-contain p-2" />
+              <span class="text-sm font-medium text-navy">{product.name}</span>
+            </div>
+            <span class="text-sm font-medium text-primary">{formatPrice(product.price)}</span>
+            <QuantityControl value={qty} />
+            <span class="text-sm font-medium text-primary">{formatPrice(product.price * qty)}</span>
+            <button type="button" aria-label="Remove" class="grid size-10 place-items-center rounded-lg border border-line text-primary"><Icon name="lucide:trash-2" class="size-4" /></button>
+          </div>
+        ))}
+        <div class="flex items-center justify-between p-6">
+          <a href="/shop" class="text-sm font-medium text-primary">← Continue Shopping</a>
+          <Button variant="outline" size="sm">Clear Cart</Button>
+        </div>
+      </div>
+
+      <aside class="h-fit rounded-xl border border-line p-6">
+        <div class="mb-4 flex items-center justify-between border-b border-line pb-4">
+          <h2 class="text-2xl font-semibold text-navy">Cart Totals</h2>
+          <span class="rounded-full bg-soft px-3 py-1 text-xs">{cart.length} Products</span>
+        </div>
+        <dl class="flex flex-col gap-3 text-sm">
+          <div class="flex justify-between"><dt>Cyprus VAT ({site.vatRate * 100}%)</dt><dd>{formatPrice(vat)}</dd></div>
+          <div class="flex justify-between"><dt>Shipping & Delivery</dt><dd class="font-medium text-primary">FREE</dd></div>
+          <div class="flex justify-between border-t border-line pt-4 font-semibold text-navy"><dt>Total</dt><dd class="text-xl text-primary">{formatPrice(subtotal + vat)}</dd></div>
+        </dl>
+        <Button href="/checkout" size="lg" class="mt-6 w-full">Proceed to Checkout</Button>
+      </aside>
+    </div>
+  </Section>
+</BaseLayout>

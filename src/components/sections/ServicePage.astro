@@ -1,0 +1,67 @@
+---
+import type { Service } from '@/data/types';
+import { trustItems, managedItems, steps, comparison } from '@/data/common';
+import { sectors } from '@/data/home';
+import QuoteHero from './QuoteHero.astro';
+import TrustBar from './TrustBar.astro';
+import ServiceIntro from './ServiceIntro.astro';
+import ProblemsSection from './ProblemsSection.astro';
+import IncludedSection from './IncludedSection.astro';
+import ManagedSection from './ManagedSection.astro';
+import HowItWorks from './HowItWorks.astro';
+import ComparisonSection from './ComparisonSection.astro';
+import SectorsSection from './SectorsSection.astro';
+import ServicesSlider from './ServicesSlider.astro';
+import Testimonials from './Testimonials.astro';
+import FaqSection from './FaqSection.astro';
+
+/** One template for the office page and every service page. Content comes from data/. */
+interface Props { service: Service; office?: boolean }
+const { service, office = false } = Astro.props;
+const { name } = service;
+const lower = name.toLowerCase();
+---
+<QuoteHero
+  eyebrow={`${name} · Limassol, Cyprus`}
+  title={service.heroTitle}
+  text={service.heroText}
+  cta={service.heroCta}
+  bullets={service.heroBullets}
+  image={service.image}
+  formTitle={`Get Your Free ${name} Quote`}
+/>
+<TrustBar items={trustItems} />
+{!office && <ServiceIntro name={name} {...service.intro} />}
+<ProblemsSection
+  badge={office ? 'Tired of chasing your cleaner?' : `Is your space due for ${lower}?`}
+  title={`Common *${name}* Problems`}
+  subtitle={`If your Limassol space has dealt with any of these, our service was built to fix them.`}
+  items={service.problems}
+/>
+<IncludedSection
+  badge="The everyday details, taken care of"
+  title={`What's Included in Our *${name}*`}
+  subtitle="A cleaner, healthier and more productive space. Every checklist is built around your needs."
+  items={service.included}
+/>
+<ManagedSection
+  badge="A service, a system, peace of mind."
+  title={`A Managed *${name}* Service, Not Just a Cleaner`}
+  subtitle="A structured, hands-off service, so you never have to supervise the cleaning yourself."
+  items={managedItems}
+/>
+{office ? (
+  <>
+    <ComparisonSection rows={comparison} />
+    <SectorsSection badge="Who we clean for" title="*Office Cleaning* for Every Kind of ~Limassol Business~" subtitle="Your checklist is built around how your office is used. These are the sectors we set up most often." items={sectors} />
+    <HowItWorks steps={steps} />
+  </>
+) : (
+  <>
+    <HowItWorks steps={steps} />
+    <ComparisonSection rows={comparison} />
+    <ServicesSlider />
+  </>
+)}
+<Testimonials />
+<FaqSection subtitle={`Quick answers to common questions about ${lower} in Limassol.`} items={service.faqs} />

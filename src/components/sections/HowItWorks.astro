@@ -1,0 +1,19 @@
+---
+import Section from '@/components/common/Section.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import Card from '@/components/common/Card.astro';
+
+const { steps } = Astro.props as { steps: { title: string; text: string }[] };
+---
+<Section>
+  <SectionHeading badge="Let's get started" title="How It *Works*" subtitle="From first message to first clean in 3 simple steps." />
+  <div class="grid gap-4 md:grid-cols-3">
+    {steps.map((s, i) => (
+      <Card class="flex flex-col gap-2 bg-soft p-6">
+        <span class="text-xs">Step {i + 1}</span>
+        <h3 class="font-semibold text-navy">{s.title}</h3>
+        <p class="text-sm">{s.text}</p>
+      </Card>
+    ))}
+  </div>
+</Section>

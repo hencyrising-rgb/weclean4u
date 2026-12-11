@@ -1,0 +1,27 @@
+---
+import { Icon } from 'astro-icon/components';
+import Section from '@/components/common/Section.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+
+const { rows } = Astro.props as { rows: string[][] };
+const cell = 'flex h-16 items-center gap-2 border-b border-line px-4 text-sm last:border-0';
+---
+<Section bg="soft">
+  <SectionHeading badge="Why not just hire a cleaner?" title="A ~Managed Service~ vs a *Single Cleaner*" subtitle="Hiring one person is cheaper on paper. This is what you take on in return." />
+  <div class="overflow-x-auto">
+    <div class="grid min-w-[760px] grid-cols-3 items-start">
+      <div class="rounded-l-xl bg-white">
+        <div class="flex h-16 items-center border-b border-line px-4 font-semibold text-navy">Key Comparison</div>
+        {rows.map((r) => <div class={cell}><Icon name="lucide:chevron-right" class="size-4" />{r[0]}</div>)}
+      </div>
+      <div class="-mt-4 rounded-xl border-2 border-secondary/60 bg-white shadow-lg">
+        <div class="flex h-20 items-center justify-center rounded-t-xl bg-secondary font-semibold text-white">WeClean4U managed service</div>
+        {rows.map((r) => <div class={cell}><Icon name="lucide:circle-check" class="size-4 shrink-0 text-secondary" />{r[1]}</div>)}
+      </div>
+      <div class="rounded-r-xl bg-white">
+        <div class="flex h-16 items-center border-b border-line px-4 font-semibold text-navy">A single cleaner</div>
+        {rows.map((r) => <div class={cell}><Icon name="lucide:circle-x" class="size-4 shrink-0 text-red-500" />{r[2]}</div>)}
+      </div>
+    </div>
+  </div>
+</Section>

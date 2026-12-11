@@ -1,0 +1,26 @@
+---
+import { Icon } from 'astro-icon/components';
+import Section from '@/components/common/Section.astro';
+import Badge from '@/components/common/Badge.astro';
+import Button from '@/components/common/Button.astro';
+import RichTitle from '@/components/common/RichTitle.astro';
+
+interface Props { name: string; paragraphs: string[]; bullets: string[]; images: string[] }
+const { name, paragraphs, bullets, images } = Astro.props;
+---
+<Section>
+  <div class="grid items-center gap-10 lg:grid-cols-2">
+    <div class="flex flex-col items-start gap-5">
+      <Badge>Give your space a fresh start</Badge>
+      <h2 class="text-3xl font-semibold text-navy md:text-4xl"><RichTitle text={`What is *${name}*?`} /></h2>
+      {paragraphs.map((p) => <p class="text-sm leading-7">{p}</p>)}
+      <ul class="flex flex-col gap-2 text-sm">
+        {bullets.map((b) => <li class="flex gap-2"><Icon name="lucide:check" class="mt-0.5 size-4 shrink-0 text-primary" />{b}</li>)}
+      </ul>
+      <Button href="#quote" variant="secondary">Book A Service</Button>
+    </div>
+    <div class="flex flex-col gap-4">
+      {images.map((src) => <img src={src} alt={name} loading="lazy" class="aspect-[4/3] w-full rounded-2xl bg-soft object-cover" />)}
+    </div>
+  </div>
+</Section>

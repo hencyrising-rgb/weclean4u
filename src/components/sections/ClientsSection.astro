@@ -1,0 +1,75 @@
+---
+import Container from '@/components/common/Container.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+
+type Client = { name: string; image: string };
+
+const defaultItems: Client[] = [
+  { name: 'Seatankers', image: '/images/customer1.png' },
+  { name: 'Playbill', image: '/images/customer2.png' },
+  { name: 'Armani Exchange', image: '/images/customer3.png' },
+  { name: 'payabl.', image: '/images/customer4.png' },
+  { name: 'Columbia Threadneedle', image: '/images/customer5.png' },
+  { name: 'Royal Crown Insurance', image: '/images/customer6.png' },
+  { name: 'Customer 7', image: '/images/customer7.png' },
+];
+
+const { items = defaultItems } = Astro.props as { items?: Client[] };
+---
+<section class="overflow-x-clip bg-white pt-12 py-[48px] md:py-[110px]">
+  <Container>
+    <SectionHeading
+      badge="Trusted by our customers"
+      title="*Trusted* by ~Homes & Businesses~"
+      subtitle="Professional cleaning services you can count on across Limassol."
+    />
+  </Container>
+
+  <div class="w-full overflow-hidden">
+    <div class="clients-swiper swiper">
+      <div class="swiper-wrapper">
+      {items.map((c) => (
+  <div class="swiper-slide !h-[160px] !w-[230px]">
+    <div class="flex h-full w-full items-center justify-center rounded-xl border border-line bg-[linear-gradient(146.52deg,#F6FCFF_0%,#E9F2F8_100%)] px-6 py-[30px] md:px-8 md:py-[50px]">
+      <img
+        src={c.image}
+        alt={c.name}
+        draggable="false"
+        class=" w-[100px] md:w-full object-contain"
+      />
+    </div>
+  </div>
+))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { FreeMode, Mousewheel } from 'swiper/modules';
+  import 'swiper/css';
+
+  const getOffset = () => {
+    if (window.innerWidth >= 1200) return 240;
+    if (window.innerWidth >= 768) return 40;
+    return 16;
+  };
+
+  const swiper = new Swiper('.clients-swiper', {
+    modules: [FreeMode, Mousewheel],
+    slidesPerView: 'auto',
+    spaceBetween: 30,
+    slidesOffsetBefore: getOffset(),
+    slidesOffsetAfter: getOffset(),
+    freeMode: true,
+    grabCursor: true,
+    mousewheel: { forceToAxis: true }, // trackpad / shift+wheel scrolls sideways
+  });
+
+  window.addEventListener('resize', () => {
+    swiper.params.slidesOffsetBefore = getOffset();
+    swiper.params.slidesOffsetAfter = getOffset();
+    swiper.update();
+  });
+</script>

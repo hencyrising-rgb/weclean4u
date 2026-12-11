@@ -1,0 +1,10 @@
+---
+import Container from './Container.astro';
+
+interface Props { bg?: 'white' | 'soft' | 'navy'; class?: string; id?: string }
+const { bg = 'white', class: className = '', id } = Astro.props;
+const bgs = { white: 'bg-white', soft: 'bg-soft', navy: 'bg-navy text-white' };
+---
+<section id={id} class:list={['pt-12 md:pt-[110px]', bgs[bg], className]}>
+  <Container><slot /></Container>
+</section>

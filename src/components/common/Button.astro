@@ -1,0 +1,15 @@
+---
+interface Props { href?: string; variant?: 'primary' | 'secondary' | 'whatsapp' | 'outline'; size?: 'sm' | 'md' | 'lg'; type?: 'button' | 'submit'; class?: string }
+const { href, variant = 'primary', size = 'md', type = 'button', class: className = '' } = Astro.props;
+
+const variants = {
+  primary: 'bg-primary text-white hover:bg-primary/90',
+  secondary: 'bg-secondary text-[#0C111D] text-[18px] leading-[18px] hover:bg-secondary/90 px-4 py-2 md:px-[30px] md:py-[16px]',
+  whatsapp: 'bg-green-600 text-white hover:bg-green-700 text-[16px] leading-[16px] px-4 py-2 md:px-[30px] md:py-[17px]',
+  outline: 'border border-primary text-primary hover:bg-primary hover:text-white',
+};
+const Tag = href ? 'a' : 'button';
+---
+<Tag href={href} type={href ? undefined : type} class:list={['inline-flex items-center justify-center gap-[10px] rounded-full font-medium transition', variants[variant],  className]}>
+  <slot />
+</Tag>

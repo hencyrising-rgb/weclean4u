@@ -1,0 +1,60 @@
+---
+import { Icon } from "astro-icon/components";
+import Section from "@/components/common/Section.astro";
+import Badge from "@/components/common/Badge.astro";
+import RichTitle from "@/components/common/RichTitle.astro";
+import QuoteForm from "@/components/common/QuoteForm.astro";
+---
+
+<Section class="pb-[48px] md:pb-[110px]">
+  <div class="grid items-center gap-10 lg:grid-cols-2">
+    <div class="flex flex-col items-start max-w-[652px]">
+      <Badge>Contact us</Badge>
+      <h2 class="mt-[20px] text-3xl leading-[40px] font-semibold text-navy md:text-[48px] md:leading-[72px]">
+        <RichTitle text="*Let's Talk* – We're Here to Help" />
+      </h2>
+      <p class="mt-[15px] text-sm md:text-base leading-[28px]">
+        A dedicated, supervised cleaning team for your Limassol office, working
+        to a site-specific checklist, so nothing gets missed and you never have
+        to chase a cleaner again.
+      </p>
+      <ul class="mt-[45px] flex flex-col gap-[10px] text-base leading-[16px]">
+        {["Fast Response", "Personalized Cleaning Solutions"].map((t) => (
+          <li class="flex items-center gap-2">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="8" cy="8" r="8" fill="#68A5C4" />
+              <g clip-path="url(#clip0_1386_7071)">
+                <path
+                  d="M5.47477 7.72978C5.34925 7.73013 5.2264 7.76601 5.12042 7.83327C5.01445 7.90053 4.92968 7.99642 4.87593 8.10985C4.82218 8.22327 4.80164 8.3496 4.81668 8.47421C4.83173 8.59882 4.88176 8.71663 4.96096 8.814L6.6495 10.8824C6.7097 10.9572 6.78688 11.0165 6.87461 11.0554C6.96233 11.0944 7.05809 11.1118 7.15391 11.1063C7.35887 11.0953 7.5439 10.9857 7.66187 10.8054L11.1694 5.1566C11.17 5.15566 11.1706 5.15472 11.1712 5.1538C11.2041 5.10327 11.1934 5.00313 11.1255 4.94022C11.1068 4.92295 11.0848 4.90967 11.0608 4.90122C11.0369 4.89276 11.0114 4.88931 10.986 4.89107C10.9607 4.89283 10.9359 4.89977 10.9133 4.91145C10.8907 4.92313 10.8708 4.93932 10.8547 4.95901C10.8534 4.96055 10.8521 4.96208 10.8508 4.96358L7.31343 8.96028C7.29997 8.97549 7.28362 8.98787 7.26533 8.99671C7.24705 9.00555 7.22719 9.01067 7.20691 9.01176C7.18662 9.01286 7.16633 9.00992 7.1472 9.0031C7.12806 8.99629 7.11047 8.98574 7.09545 8.97207L5.92147 7.90373C5.79954 7.79196 5.64017 7.7299 5.47477 7.72978Z"
+                  fill="white"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_1386_7071">
+                  <rect
+                    width="7.27273"
+                    height="7.27273"
+                    fill="white"
+                    transform="translate(4.36365 4.36328)"
+                  />
+                </clipPath>
+              </defs>
+            </svg>
+            {t}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <QuoteForm
+      title="Send your Queries"
+      subtitle="Fill in the form below and we'll get back to you shortly."
+      notes={["We respect your privacy. No spam, ever."]}
+    />
+  </div>
+</Section>

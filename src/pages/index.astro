@@ -1,0 +1,101 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/common/Section.astro";
+import Badge from "@/components/common/Badge.astro";
+import Button from "@/components/common/Button.astro";
+import RichTitle from "@/components/common/RichTitle.astro";
+import QuoteHero from "@/components/sections/QuoteHero.astro";
+import TrustBar from "@/components/sections/TrustBar.astro";
+import ClientsSection from "@/components/sections/ClientsSection.astro";
+import ServicesSlider from "@/components/sections/ServicesSlider.astro";
+import WhyStandsOut from "@/components/sections/WhyStandsOut.astro";
+import Testimonials from "@/components/sections/Testimonials.astro";
+import FeaturesSection from "@/components/sections/FeaturesSection.astro";
+import AreasSection from "@/components/sections/AreasSection.astro";
+import GuaranteeBanner from "@/components/sections/GuaranteeBanner.astro";
+import SectorsSection from "@/components/sections/SectorsSection.astro";
+import { services } from "@/data/services";
+import { benefits, advantages, homeCards } from "@/data/home";
+---
+
+<BaseLayout title="Professional Cleaning Services in Limassol">
+  <QuoteHero
+    eyebrow="Top-rated cleaning services Limassol"
+    title="*Professional Cleaning* Services in ~Limassol~"
+    text="WeClean4U is the Best Cleaning Company in Limassol that takes the hassle out of cleaning. Whether it's your home, office, or business. We do the job you hate—So you don't have to!"
+    cta="Give Us A Call"
+    bullets={["Quick & Easy Booking", "No Obligation"]}
+    image="/images/background.png"
+    formTitle="Get Your Free Office Cleaning Quote"
+    formSubtitle="Fill in the form below and we'll get back to you shortly."
+    formBadge="Free quote · Home & business cleaning"
+    formNotes={["We respect your privacy. No spam, ever."]}
+    serviceOptions={services.map((s) => s.name)}
+  />
+  <TrustBar />
+
+  <Section>
+   <div class="grid items-center gap-[30px] sm:grid-cols-[640px_1fr]">
+      <div class="flex flex-col items-start ">
+        <Badge>
+          {" "}
+          <svg
+            width="6"
+            height="6"
+            viewBox="0 0 6 6"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="3" cy="3" r="3" fill="#0C111D" />
+          </svg>
+          Tired of chasing your cleaner?
+        </Badge>
+        <h2 class="mt-[20px] text-3xl font-semibold text-navy md:text-[38px] leading-[52px]">
+          <RichTitle text="Discover the Spark Behind *WeClean4U!*" />
+        </h2>
+        <p class="mt-[15px] text-base leading-[28px] text-[#555861]">
+          Welcome to WeClean4U, Limassol's premier professional cleaning company
+          dedicated to creating spotless spaces for homes and businesses. With a
+          focus on delivering exceptional results and outstanding customer
+          service, we pride ourselves on being the trusted partner for all your
+          cleaning needs in Cyprus.
+        </p>
+        <p class="mt-[15px] mb-[30px] text-base leading-[28px] text-[#555861]">
+          Our team of experienced cleaners is fully trained, insured, and
+          committed to providing you with a consistently high-quality clean -
+          every single time. We do the cleaning, so you don't have to.
+        </p>
+        <Button href="/about-us" variant="secondary">
+          Learn More
+        </Button>
+      </div>
+      <div class="h-[510px]">
+      <img
+        src="/images/group.png"
+        alt="WeClean4U team"
+        class="h-full w-full rounded-2xl bg-soft object-cover"
+      />
+      </div>
+    </div>
+  </Section>
+
+  <ClientsSection  />
+  <ServicesSlider dark />
+  <WhyStandsOut rows={benefits} />
+  <Testimonials />
+  <FeaturesSection
+    badge="The WeClean4U advantage"
+    title="*Cleaning Made* Simple, Reliable & ~Hassle-Free~"
+    subtitle="From expert cleaners to easy booking and complete peace of mind, we make keeping your home and business clean effortless."
+    items={advantages}
+  />
+  <AreasSection />
+  <GuaranteeBanner />
+  <SectorsSection
+    bg="white"
+    badge="Our cleaning solutions"
+    title="~Professional Cleaning~ for Homes & Businesses"
+    subtitle="From spotless homes to productive workspaces, discover reliable cleaning services tailored to your needs across Limassol."
+    items={homeCards}
+  />
+</BaseLayout>

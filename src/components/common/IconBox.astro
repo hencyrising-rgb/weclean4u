@@ -1,0 +1,9 @@
+---
+import { Icon } from 'astro-icon/components';
+interface Props { icon: string; tone?: 'primary' | 'secondary'; class?: string }
+const { icon, tone = 'primary', class: className = '' } = Astro.props;
+const tones = { primary: 'bg-primary/15 text-primary', secondary: 'bg-secondary/15 text-secondary' };
+---
+<span class:list={['grid size-10 shrink-0 place-items-center rounded-lg', tones[tone], className]}>
+  <Icon name={icon} class="size-5" />
+</span>

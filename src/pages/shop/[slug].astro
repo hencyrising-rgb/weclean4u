@@ -1,0 +1,46 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/common/Section.astro';
+import Button from '@/components/common/Button.astro';
+import QuantityControl from '@/components/common/QuantityControl.astro';
+import ProductCard from '@/components/common/ProductCard.astro';
+import { products } from '@/data/products';
+import { formatPrice } from '@/utils/format';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+---
+<BaseLayout title={product.name}>
+  <Section>
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div class="grid grid-cols-3 gap-4">
+        <img src={product.image} alt={product.name} class="col-span-3 aspect-square w-full rounded-xl border border-line bg-soft object-contain p-8" />
+        {[1, 2, 3].map(() => <img src={product.image} alt="" class="aspect-square w-full rounded-xl border border-line bg-soft object-contain p-3" />)}
+      </div>
+      <div class="flex h-fit flex-col items-start gap-4 rounded-xl border border-line p-6">
+        <h1 class="text-3xl font-semibold text-navy">{product.name}</h1>
+        <p class="text-sm leading-7">{product.description}</p>
+        <p class="text-2xl font-semibold text-primary">{formatPrice(product.price)}</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <QuantityControl />
+          <Button href="/cart" size="lg"><Icon name="lucide:shopping-cart" class="size-5" />Add to Cart</Button>
+        </div>
+        <span class="rounded-lg border border-line px-4 py-2 text-sm">{product.category}</span>
+      </div>
+    </div>
+
+    <div class="mt-12 rounded-xl border border-line">
+      <h2 class="flex items-center gap-2 border-b border-line bg-soft px-6 py-3 text-sm font-medium text-primary"><Icon name="lucide:file-text" class="size-4" />Product Description</h2>
+      <div class="p-6"><h3 class="mb-3 text-2xl font-semibold text-navy">{product.name}</h3><p class="text-sm leading-7">{product.description}</p></div>
+    </div>
+
+    <h2 class="mb-6 mt-14 text-3xl font-semibold text-navy">Related products</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {related.map((p) => <ProductCard product={p} />)}
+    </div>
+  </Section>
+</BaseLayout>

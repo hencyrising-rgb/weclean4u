@@ -1,0 +1,27 @@
+---
+import RichTitle from '@/components/common/RichTitle.astro';
+---
+
+<section class="bg-navy py-12 md:py-[52px]">
+  <div class="container-custom flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+
+    <div class="flex max-w-[851px] flex-col gap-[15px]">
+      <h2 class="text-3xl font-semibold leading-[42px] md:text-[42px]">
+        <RichTitle text="*200%*" />
+        <span class="text-white"> Happiness Guarantee</span>
+      </h2>
+
+      <p class=" text-[16px] leading-[30px] md:text-[20px] md:leading-[34px] text-[#CECFD2]">
+        If you're not happy. We're not happy. It's simple, if you're not
+        satisfied with the quality of the service. We'll come back and make it right!
+      </p>
+    </div>
+
+    <img
+      src="/images/guarantee.png"
+      alt="Guarantee"
+      class="w-[180px] self-center object-contain md:w-[220px] md:self-auto"
+    />
+
+  </div>
+</section>

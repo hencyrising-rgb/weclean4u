@@ -1,0 +1,124 @@
+---
+import { Icon } from "astro-icon/components";
+import Container from "@/components/common/Container.astro";
+import Badge from "@/components/common/Badge.astro";
+import Button from "@/components/common/Button.astro";
+import RichTitle from "@/components/common/RichTitle.astro";
+import QuoteForm from "@/components/common/QuoteForm.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  text: string;
+  bullets?: string[];
+  cta?: string;
+  image?: string;
+  formTitle: string;
+  formSubtitle?: string;
+  formBadge?: string;
+  formNotes?: string[];
+  serviceOptions?: string[];
+}
+const {
+  eyebrow,
+  title,
+  text,
+  bullets = [],
+  cta,
+  image,
+  formTitle,
+  formSubtitle = "Tell us about your space. We'll call you back within 1 hour.",
+  formBadge = "Free quote · Limassol",
+  formNotes = [
+    "Not happy with a clean? Tell us and we put it right.",
+    "No long-term lock-in.",
+  ],
+  serviceOptions,
+} = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-navy py-12 md:py-20">
+  {image && (
+    <img
+      src={image}
+      alt=""
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+  )}
+  <Container class="grid grid-cols-1 items-center gap-y-8 lg:grid-cols-[662px_minmax(0,1fr)] lg:gap-x-[146px]">
+    <div class="flex flex-col items-start text-white max-w-[652px]">
+      <Badge dark>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g clip-path="url(#clip0_1182_1018)">
+            <path
+              d="M8 0C6.40931 0.00198464 4.88434 0.634763 3.75955 1.75955C2.63476 2.88434 2.00198 4.40931 2 6C2 10.3075 7.59 15.7025 7.8275 15.93C7.8737 15.9749 7.93558 16 8 16C8.06442 16 8.1263 15.9749 8.1725 15.93C8.41 15.7025 14 10.3075 14 6C13.998 4.40931 13.3652 2.88434 12.2404 1.75955C11.1157 0.634763 9.59069 0.00198464 8 0ZM8 8.75C7.4561 8.75 6.92442 8.58871 6.47218 8.28654C6.01995 7.98437 5.66747 7.55488 5.45933 7.05238C5.25119 6.54988 5.19673 5.99695 5.30284 5.4635C5.40895 4.93005 5.67086 4.44005 6.05546 4.05546C6.44005 3.67086 6.93005 3.40895 7.4635 3.30284C7.99695 3.19673 8.54988 3.25119 9.05238 3.45933C9.55488 3.66747 9.98437 4.01995 10.2865 4.47218C10.5887 4.92442 10.75 5.4561 10.75 6C10.7495 6.7292 10.4597 7.42841 9.94403 7.94403C9.42841 8.45966 8.7292 8.74954 8 8.75Z"
+              fill="white"
+            />
+          </g>
+          <defs>
+            <clipPath id="clip0_1182_1018">
+              <rect width="16" height="16" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+        {eyebrow}
+      </Badge>
+      <h1 class="mt-[20px] text-4xl font-semibold leading-[40px] md:leading-[62px] md:text-[42px]">
+        <RichTitle text={title} />
+      </h1>
+      <p class="mt-[15px] mb-[45px] text-sm text-[#B6B8BB] md:text-base leading-[28px]">
+        {text}
+      </p>
+      {cta && (
+        <Button href="#quote" variant="secondary">
+          {cta}
+        </Button>
+      )}
+      <ul class="mt-[20px] flex flex-col gap-[15px] text-base leading-[16px]">
+        {bullets.map((b) => (
+          <li class="flex items-center gap-[10px]">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="8" cy="8" r="8" fill="#68A5C4" />
+              <g clip-path="url(#clip0_1224_817)">
+                <path
+                  d="M5.4744 7.73075C5.34888 7.7311 5.22603 7.76699 5.12006 7.83425C5.01408 7.90151 4.92931 7.9974 4.87556 8.11082C4.82181 8.22425 4.80127 8.35058 4.81632 8.47519C4.83137 8.5998 4.88139 8.71761 4.9606 8.81498L6.64913 10.8834C6.70934 10.9582 6.78651 11.0175 6.87424 11.0564C6.96197 11.0954 7.05772 11.1128 7.15355 11.1073C7.3585 11.0963 7.54353 10.9867 7.66151 10.8064L11.169 5.15758C11.1696 5.15663 11.1702 5.1557 11.1708 5.15478C11.2037 5.10425 11.193 5.00411 11.1251 4.9412C11.1065 4.92392 11.0845 4.91065 11.0605 4.90219C11.0365 4.89374 11.011 4.89029 10.9857 4.89205C10.9603 4.89381 10.9355 4.90074 10.913 4.91243C10.8904 4.92411 10.8704 4.94029 10.8543 4.95998C10.8531 4.96153 10.8518 4.96305 10.8504 4.96456L7.31306 8.96126C7.2996 8.97647 7.28325 8.98885 7.26497 8.99769C7.24668 9.00653 7.22682 9.01164 7.20654 9.01274C7.18626 9.01384 7.16596 9.01089 7.14683 9.00408C7.1277 8.99726 7.11011 8.98672 7.09509 8.97305L5.9211 7.90471C5.79917 7.79294 5.63981 7.73088 5.4744 7.73075Z"
+                  fill="white"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_1224_817">
+                  <rect
+                    width="7.27273"
+                    height="7.27273"
+                    fill="white"
+                    transform="translate(4.36365 4.36377)"
+                  />
+                </clipPath>
+              </defs>
+            </svg>
+            {b}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <QuoteForm
+      title={formTitle}
+      subtitle={formSubtitle}
+      badge={formBadge}
+      notes={formNotes}
+      serviceOptions={serviceOptions}
+    />
+  </Container>
+</section>

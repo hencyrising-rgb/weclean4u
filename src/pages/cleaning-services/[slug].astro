@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServicePage from '@/components/sections/ServicePage.astro';
+import { services } from '@/data/services';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+---
+<BaseLayout title={`${service.name} in Limassol`}>
+  <ServicePage service={service} office={service.slug === 'office-cleaning'} />
+</BaseLayout>

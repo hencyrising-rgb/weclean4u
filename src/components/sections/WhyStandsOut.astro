@@ -1,0 +1,82 @@
+---
+import Section from "@/components/common/Section.astro";
+import SectionHeading from "@/components/common/SectionHeading.astro";
+
+const { rows } = Astro.props as { rows: [string, boolean, boolean][] };
+
+// icons defined once, reused in every row
+const chevron = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.8541 8.31959L6.07808 0.559822C5.89824 0.380203 5.65815 0.28125 5.40216 0.28125C5.14616 0.28125 4.90608 0.380203 4.72623 0.559822L4.15358 1.13114C3.78096 1.50342 3.78096 2.10849 4.15358 2.4802L10.6833 8.99638L4.14634 15.5198C3.96649 15.6994 3.86719 15.9389 3.86719 16.1942C3.86719 16.4498 3.96649 16.6892 4.14634 16.869L4.71899 17.4402C4.89898 17.6198 5.13892 17.7188 5.39491 17.7188C5.65091 17.7188 5.89099 17.6198 6.07084 17.4402L13.8541 9.67332C14.0344 9.49314 14.1334 9.25256 14.1328 8.99681C14.1334 8.74007 14.0344 8.49963 13.8541 8.31959Z" fill="#68A5C4"/></svg>`;
+
+const check = `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.8202 2.03125C19.4471 2.09832 22.9034 3.61989 25.4452 6.26851C27.9871 8.91712 29.4112 12.4811 29.4112 16.1934C29.4112 19.9057 27.9871 23.4697 25.4452 26.1183C22.9034 28.7669 19.4471 30.2885 15.8202 30.3555C12.1932 30.2885 8.73688 28.7669 6.19507 26.1183C3.65327 23.4697 2.22913 19.9057 2.22913 16.1934C2.22913 12.4811 3.65327 8.91712 6.19507 6.26851C8.73688 3.61989 12.1932 2.09832 15.8202 2.03125ZM12.9462 20.7939L9.55709 17.3225C9.27968 17.0376 9.1239 16.6518 9.1239 16.2497C9.1239 15.8475 9.27968 15.4617 9.55709 15.1768C9.83592 14.8932 10.2131 14.734 10.6062 14.734C10.9993 14.734 11.3765 14.8932 11.6553 15.1768L14.0428 17.6231L19.985 11.542C20.2634 11.2581 20.6404 11.0987 21.0334 11.0987C21.4264 11.0987 21.8033 11.2581 22.0817 11.542C22.3588 11.8271 22.5143 12.2128 22.5143 12.6149C22.5143 13.017 22.3588 13.4027 22.0817 13.6878L15.0896 20.8432C14.9477 20.9877 14.7787 21.1014 14.5928 21.1774C14.4068 21.2535 14.2078 21.2903 14.0076 21.2857C13.8075 21.2811 13.6103 21.2351 13.4279 21.1506C13.2455 21.0661 13.0816 20.9448 12.9462 20.7939Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFA47B"/><path d="M12.9462 20.7939L9.55709 17.3225C9.27967 17.0376 9.1239 16.6519 9.1239 16.2497C9.1239 15.8475 9.27967 15.4617 9.55709 15.1768C9.83591 14.8932 10.2131 14.734 10.6062 14.734C10.9993 14.734 11.3765 14.8932 11.6553 15.1768L14.0428 17.6231L19.985 11.5421C20.2634 11.2582 20.6404 11.0988 21.0334 11.0988C21.4264 11.0988 21.8033 11.2582 22.0817 11.5421C22.3588 11.8271 22.5143 12.2129 22.5143 12.6149C22.5143 13.017 22.3588 13.4027 22.0817 13.6878L15.0896 20.8432C14.9477 20.9877 14.7787 21.1014 14.5927 21.1774C14.4068 21.2535 14.2078 21.2903 14.0076 21.2857C13.8075 21.2811 13.6103 21.2351 13.4279 21.1506C13.2455 21.0661 13.0816 20.9448 12.9462 20.7939Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0C111D"/></svg>`;
+
+const cross = `<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.667 0C22.7545 0 29.334 6.57947 29.334 14.667C29.334 22.7545 22.7545 29.334 14.667 29.334C6.57947 29.334 4.23454e-06 22.7545 0 14.667C0 6.57947 6.57947 1.77786e-07 14.667 0ZM20.5557 8.77148C20.034 8.25008 19.1906 8.25003 18.6689 8.77148L14.6611 12.7803L10.6523 8.77148C10.1307 8.25041 9.28823 8.25031 8.7666 8.77148C8.24513 9.29315 8.24513 10.1365 8.7666 10.6582L12.7754 14.666L8.7666 18.6748C8.24513 19.1965 8.24513 20.0398 8.7666 20.5615C8.89029 20.6855 9.03746 20.7836 9.19922 20.8506C9.36107 20.9176 9.53478 20.9523 9.70996 20.9521C9.88506 20.9523 10.0589 20.9176 10.2207 20.8506C10.3822 20.7836 10.5288 20.6853 10.6523 20.5615L14.6611 16.5527L18.6689 20.5615C18.9291 20.8216 19.2709 20.9521 19.6123 20.9521C19.7875 20.9523 19.9612 20.9177 20.123 20.8506C20.2848 20.7836 20.432 20.6855 20.5557 20.5615C21.0771 20.0399 21.0771 19.1965 20.5557 18.6748L16.5469 14.666L20.5557 10.6582C21.0771 10.1365 21.0771 9.29322 20.5557 8.77148Z" fill="#CECFD2"/></svg>`;
+
+// measurements taken from the Figma image (small-screen values first, md: = your current values)
+const head =
+  "flex pb-[30px] items-start border-b border-line pt-[26px] text-xl font-semibold leading-9 text-navy md:text-2xl";
+const row =
+  "flex h-[94px] items-center border-b border-line last:h-[90px] last:border-0";
+---
+
+<Section class="pb-[48px] md:pb-[110px]">
+  <SectionHeading
+    badge="Why choose WeClean4U?"
+    title="Why ~WeClean4U~ Stands Out"
+    subtitle="Trusted cleaners, transparent pricing, and reliable service make us a preferred choice for cleaning in Limassol."
+  />
+
+  <!-- overflow-x-auto = horizontal scroll on small screens; py-[25px] leaves room for the center card overhang -->
+  <div class="mx-auto max-w-[1242px] overflow-x-auto px-4 py-[25px]">
+    <div
+      class="mx-auto grid min-w-[820px] max-w-[1210px] grid-cols-[1fr_280px_1fr] gap-x-5 rounded-[20px] border border-line bg-white px-5 md:min-w-[1000px] md:grid-cols-[1fr_330px_1fr] md:gap-x-[30px] md:px-[30px]"
+    >
+      <!-- Benefits -->
+      <div>
+        <div class={head}>Benefits</div>
+        {rows.map((r) => (
+          <div class={`${row} gap-3 text-[15px] leading-[18px] text-navy md:gap-4 md:text-[18px]`}>
+            <span class="shrink-0 [&>svg]:size-4 md:[&>svg]:size-[18px]" set:html={chevron} />
+            {r[0]}
+          </div>
+        ))}
+      </div>
+
+      <!-- WeClean4U: sticks out above and below the outer card -->
+      <div
+        class="relative z-10 -mb-[25px] -mt-[25px] overflow-hidden rounded-[20px] border border-primary bg-navy shadow-[0px_0px_36px_0px_#6366F140]"
+      >
+        <div class="flex h-[93px] items-center justify-center bg-[#232A36]">
+          <img
+            src="/images/logo.png"
+            alt="WeClean4U logo"
+            class="h-[54px] w-auto object-contain"
+          />
+        </div>
+        <div class="px-10 md:px-[50px]">
+          {rows.map(() => (
+            <div
+              class="flex h-[94px] items-center justify-center border-b border-white/20 last:border-0"
+            >
+              <span class="[&>svg]:size-7 md:[&>svg]:size-8" set:html={check} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Standard companies -->
+      <div>
+        <div class={`${head} justify-center text-center`}>
+          Standard Cleaning Companies
+        </div>
+        {rows.map((r) => (
+          <div class={`${row} justify-center`}>
+            <span
+              class={r[2] ? "[&>svg]:size-7 md:[&>svg]:size-8" : "[&>svg]:size-[26px] md:[&>svg]:size-[30px]"}
+              set:html={r[2] ? check : cross}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>

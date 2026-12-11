@@ -1,0 +1,23 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props { name: string; placeholder?: string; type?: string; icon?: string; label?: string; required?: boolean; textarea?: boolean; options?: string[]; class?: string }
+const { name, placeholder = '', type = 'text', icon, label, required = false, textarea = false, options, class: className = '' } = Astro.props;
+const field = ['w-full border border-line bg-white py-3 pr-4 text-sm outline-none transition focus:border-primary', icon ? 'pl-11' : 'pl-4', textarea ? 'rounded-2xl' : 'rounded-full'];
+---
+<label class:list={['block', className]}>
+  {label && <span class="mb-1 block text-sm font-medium text-navy">{label}{required && <span class="text-red-500"> *</span>}</span>}
+  <span class="relative block">
+    {icon && <Icon name={icon} class="absolute left-4 top-3.5 size-4 text-body/60" />}
+    {options ? (
+      <select name={name} required={required} class:list={[field, 'rounded-xl']}>
+        <option value="">{placeholder}</option>
+        {options.map((o) => <option value={o}>{o}</option>)}
+      </select>
+    ) : textarea ? (
+      <textarea name={name} rows="4" placeholder={placeholder} required={required} class:list={field}></textarea>
+    ) : (
+      <input type={type} name={name} placeholder={placeholder} required={required} class:list={field} />
+    )}
+  </span>
+</label>

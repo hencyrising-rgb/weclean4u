@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* All design tokens live here. Change once, updates everywhere. */
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #68a5c4;
+  --color-secondary: #ffa47b;
+  --color-body: #555861;
+  --color-line: #e7e7e8;
+  --color-navy: #0f1424;
+  --color-soft: #f0f6fa;
+
+  /* container: 1440 max, 135px gutter => 1170px content */
+  --container-site: 1440px;
+  --breakpoint-site: 1440px;
+  --spacing-gutter: 135px;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-body antialiased;
+  }
+}
+
+
+@layer components {
+  .container-custom {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+
+     @media (min-width: 320px) {
+      padding-inline: 18px;
+    }
+    /* Mobile */
+    @media (min-width: 480px) {
+      padding-inline: 20px;
+    }
+
+    /* Small tablet */
+    @media (min-width: 640px) {
+      padding-inline: 24px;
+    }
+
+    /* Tablet */
+    @media (min-width: 768px) {
+      padding-inline: 32px;
+    }
+
+    /* Small laptop */
+    @media (min-width: 1024px) {
+      padding-inline: 40px;
+    }
+
+    /* Desktop */
+    @media (min-width: 1200px) {
+      max-width: 1170px;
+      padding-inline: 0;
+    }
+
+    /* Large desktop */
+    @media (min-width: 1441px) {
+      max-width: 1440px;
+    }
+  }
+}

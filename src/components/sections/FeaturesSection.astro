@@ -1,0 +1,44 @@
+
+---
+import Section from '@/components/common/Section.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import Card from '@/components/common/Card.astro';
+
+interface Props {
+  badge: string;
+  title: string;
+  subtitle: string;
+  items: {
+    image: string;
+    title: string;
+    text: string;
+  }[];
+}
+
+const { badge, title, subtitle, items } = Astro.props;
+---
+
+<Section class='pb-[48px] md:pb-[110px]'>
+  <SectionHeading {badge} {title} {subtitle} />
+
+  <div class="grid gap-[20px] md:gap-[30px] sm:grid-cols-2 lg:grid-cols-3">
+    {items.map((item) => (
+      <Card class="flex flex-col rounded-[10px] border-0 bg-[#F4F7FA] px-[25px] py-[40px]">
+        <span class="grid size-10 shrink-0 place-items-center rounded-[10px] bg-transparent">
+          <img
+            src={item.image}
+            alt=""
+            draggable="false"
+            class="size-[30px] object-contain"
+          />
+        </span>
+
+        <h3 class="mt-[20px] text-[18px] leading-[20px] font-semibold text-[#0C111D]">
+          {item.title}
+        </h3>
+
+        <p class="mt-[10px] text-[14px] leading-[20px] text-[#555861]">{item.text}</p>
+      </Card>
+    ))}
+  </div>
+</Section>

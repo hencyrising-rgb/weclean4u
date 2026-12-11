@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/common/Section.astro';
+import Badge from '@/components/common/Badge.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import ServiceCard from '@/components/common/ServiceCard.astro';
+import RichTitle from '@/components/common/RichTitle.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import Testimonials from '@/components/sections/Testimonials.astro';
+import ContactSection from '@/components/sections/ContactSection.astro';
+import { services, sliderOrder } from '@/data/services';
+
+const orderedServices = sliderOrder
+  .map((slug) => services.find((service) => service.slug === slug))
+  .filter((service) => service !== undefined);
+---
+<BaseLayout title="Cleaning Services in Limassol">
+  <PageHero eyebrow="Our services" title="Full Cleaning Services in Limassol" text="WeClean4U offers trusted cleaning services across Limassol, delivering spotless results for homes and businesses of all sizes. From deep cleans to regular maintenance, we handle it all, so you don't have to!" cta="Get started now" image="/images/background3.png" class='max-w-[874px]' />
+  <Section bg="navy" class="pb-[48px] md:pb-[110px]">
+    <SectionHeading
+      badge="Our cleaning solutions"
+      title="Our *Cleaning Services* in ~Limassol~"
+      subtitle="From everyday cleaning to specialist deep cleans, we deliver reliable solutions to keep your home and workplace fresh, clean, and welcoming."
+      dark
+    />
+    <div class="mx-auto grid w-full  gap-4 sm:grid-cols-2 lg:grid-cols-4 [&_a]:!w-full [&_a]:!min-w-0 [&_a_img]:aspect-[2/1] [&_a_img]:!h-auto [&_a_span]:!py-3">
+      {orderedServices.map((service) => <ServiceCard service={service} dark />)}
+    </div>
+  </Section>
+  <Section class='pb-[48px] md:pb-[110px]'>
+    <div class="grid items-center gap-10 lg:grid-cols-[770px_1fr]">
+      <div class="relative">
+        <div class="h-[510px]">
+      <img
+        src="/images/group.png"
+        alt="WeClean4U team"
+        class="h-full w-full rounded-2xl bg-soft object-cover"
+      />
+    </div>
+        <div class="absolute bottom-[55px] left-4 rounded-[15px] bg-primary px-[25px] py-[20px] text-center text-white md:-left-[58px]">
+          <p class="text-[30px] leading-[26px] font-semibold">5500+</p><p class="text-base leading-[16px]">Happy Customers</p>
+        </div>
+      </div>
+      <div class="flex flex-col items-start ">
+        <Badge><svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="3" cy="3" r="3" fill="#0C111D"/>
+</svg>10 years of experience</Badge>
+        <h2 class="mt-[20px] text-3xl font-semibold text-navy md:text-[38px] leading-[52px]"><RichTitle text="Why Choose *WeClean4u* Cleaning Services?" /></h2>
+        <p class="mt-[15px] text-sm leading-7 md:text-base text-[#555861]">At WeClean4u, we prioritize quality, convenience, and customer satisfaction. Our experienced team uses top-notch cleaning products and techniques to deliver a deep, thorough clean every time.</p>
+        <ul class="mt-[15px] list-disc pl-5 text-base leading-[28px] text-[#555861]">
+          <li>Skilled and experienced cleaners for top-notch service.</li>
+          <li>Safe, sustainable cleaning solutions.</li>
+          <li>Competitive pricing without compromising quality.</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+  <Testimonials />
+  <ContactSection />
+</BaseLayout>
