@@ -1,5 +1,4 @@
 ---
-import { Icon } from "astro-icon/components";
 import Container from "@/components/common/Container.astro";
 import Badge from "@/components/common/Badge.astro";
 import Button from "@/components/common/Button.astro";
@@ -45,7 +44,7 @@ const {
       class="absolute inset-0 -z-10 size-full object-cover"
     />
   )}
-  <Container class="grid grid-cols-1 items-center gap-y-8 lg:grid-cols-[662px_minmax(0,1fr)] lg:gap-x-[146px]">
+  <Container class="container-custom grid grid-cols-1 items-center gap-y-8 gap-x-0 lg:grid-cols-2  lg:gap-x-12 xl:grid-cols-[minmax(0,662px)_minmax(0,1fr)] xl:gap-x-[80px] 2xl:gap-x-[146px]">
     <div class="flex flex-col items-start text-white max-w-[652px]">
       <Badge dark>
         <svg
@@ -77,12 +76,12 @@ const {
       </p>
       {cta && (
         <Button href="#quote" variant="secondary">
-          {cta}
+          {cta} 
         </Button>
       )}
       <ul class="mt-[20px] flex flex-col gap-[15px] text-base leading-[16px]">
         {bullets.map((b) => (
-          <li class="flex items-center gap-[10px]">
+          <li class="flex items-center text-[#B6B8BB] font-semibold gap-[10px]">
             <svg
               width="16"
               height="16"

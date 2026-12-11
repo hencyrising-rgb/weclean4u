@@ -13,7 +13,7 @@ const cross = `<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns
 
 // measurements taken from the Figma image (small-screen values first, md: = your current values)
 const head =
-  "flex pb-[30px] items-start border-b border-line pt-[26px] text-xl font-semibold leading-9 text-navy md:text-2xl";
+  "flex pb-[30px] items-start border-b border-[#181818] pt-[26px] text-xl font-semibold leading-9 text-navy md:text-2xl";
 const row =
   "flex h-[94px] items-center border-b border-line last:h-[90px] last:border-0";
 ---
@@ -34,7 +34,7 @@ const row =
       <div>
         <div class={head}>Benefits</div>
         {rows.map((r) => (
-          <div class={`${row} gap-3 text-[15px] leading-[18px] text-navy md:gap-4 md:text-[18px]`}>
+          <div class={`${row} gap-3 text-[15px] leading-[18px] text-[#0C111D] md:gap-4 md:text-[18px]`}>
             <span class="shrink-0 [&>svg]:size-4 md:[&>svg]:size-[18px]" set:html={chevron} />
             {r[0]}
           </div>

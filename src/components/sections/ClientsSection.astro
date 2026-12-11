@@ -1,3 +1,4 @@
+
 ---
 import Container from '@/components/common/Container.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
@@ -16,7 +17,8 @@ const defaultItems: Client[] = [
 
 const { items = defaultItems } = Astro.props as { items?: Client[] };
 ---
-<section class="overflow-x-clip bg-white pt-12 py-[48px] md:py-[110px]">
+
+<section class="overflow-x-clip bg-white py-12 md:py-20 xl:py-[110px]">
   <Container>
     <SectionHeading
       badge="Trusted by our customers"
@@ -28,18 +30,19 @@ const { items = defaultItems } = Astro.props as { items?: Client[] };
   <div class="w-full overflow-hidden">
     <div class="clients-swiper swiper">
       <div class="swiper-wrapper">
-      {items.map((c) => (
-  <div class="swiper-slide !h-[160px] !w-[230px]">
-    <div class="flex h-full w-full items-center justify-center rounded-xl border border-line bg-[linear-gradient(146.52deg,#F6FCFF_0%,#E9F2F8_100%)] px-6 py-[30px] md:px-8 md:py-[50px]">
-      <img
-        src={c.image}
-        alt={c.name}
-        draggable="false"
-        class=" w-[100px] md:w-full object-contain"
-      />
-    </div>
-  </div>
-))}
+        {items.map((c) => (
+          <div class="swiper-slide !h-[90px] !w-[140px] md:!h-[120px] md:!w-[190px] xl:!h-[160px] xl:!w-[230px]">
+            <div class="flex h-full w-full items-center justify-center rounded-[12px] border border-line bg-[linear-gradient(146.52deg,#F6FCFF_0%,#E9F2F8_100%)] p-4 md:p-6 xl:px-8 xl:py-[50px]">
+              <img
+                src={c.image}
+                alt={c.name}
+                loading="lazy"
+                draggable="false"
+                class="max-h-full max-w-full object-contain"
+              />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </div>
@@ -50,26 +53,71 @@ const { items = defaultItems } = Astro.props as { items?: Client[] };
   import { FreeMode, Mousewheel } from 'swiper/modules';
   import 'swiper/css';
 
-  const getOffset = () => {
-    if (window.innerWidth >= 1200) return 240;
-    if (window.innerWidth >= 768) return 40;
-    return 16;
+  const initClientsSwiper = () => {
+    const element = document.querySelector<HTMLElement>('.clients-swiper');
+
+    if (!element || element.classList.contains('swiper-initialized')) return;
+
+    const getOffset = () => {
+      if (window.innerWidth >= 1280) return 120;
+      if (window.innerWidth >= 768) return 32;
+      return 16;
+    };
+
+    const getSpacing = () => {
+      if (window.innerWidth >= 1280) return 30;
+      if (window.innerWidth >= 768) return 24;
+      return 16;
+    };
+
+    const swiper = new Swiper(element, {
+      modules: [FreeMode, Mousewheel],
+      slidesPerView: 'auto',
+      spaceBetween: getSpacing(),
+      slidesOffsetBefore: getOffset(),
+      slidesOffsetAfter: getOffset(),
+      freeMode: {
+        enabled: true,
+        momentum: true,
+      },
+      grabCursor: true,
+      mousewheel: {
+        forceToAxis: true,
+      },
+      observer: true,
+      observeParents: true,
+      breakpoints: {
+        768: {
+          spaceBetween: 24,
+        },
+        1280: {
+          spaceBetween: 30,
+        },
+      },
+    });
+
+    let resizeTimer: ReturnType<typeof setTimeout>;
+
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+
+      resizeTimer = setTimeout(() => {
+        const offset = getOffset();
+
+        swiper.params.slidesOffsetBefore = offset;
+        swiper.params.slidesOffsetAfter = offset;
+        swiper.params.spaceBetween = getSpacing();
+
+        swiper.update();
+      }, 150);
+    });
   };
 
-  const swiper = new Swiper('.clients-swiper', {
-    modules: [FreeMode, Mousewheel],
-    slidesPerView: 'auto',
-    spaceBetween: 30,
-    slidesOffsetBefore: getOffset(),
-    slidesOffsetAfter: getOffset(),
-    freeMode: true,
-    grabCursor: true,
-    mousewheel: { forceToAxis: true }, // trackpad / shift+wheel scrolls sideways
-  });
-
-  window.addEventListener('resize', () => {
-    swiper.params.slidesOffsetBefore = getOffset();
-    swiper.params.slidesOffsetAfter = getOffset();
-    swiper.update();
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initClientsSwiper, {
+      once: true,
+    });
+  } else {
+    initClientsSwiper();
+  }
 </script>

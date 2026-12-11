@@ -10,7 +10,7 @@ export const differences = [
 
 export const cleanerSteps = [
   {
-    image: '/images/icons/people.png',
+    image: '/images/icons/users.png',
     title: 'Experience',
     text: 'Our cleaners have at least 1 year experience in cleaning offices and houses',
   },

@@ -1,8 +1,7 @@
 ---
 import Badge from "./Badge.astro";
 import Button from "./Button.astro";
-import Input from "./Input.astro";
-import { User, ChevronDown } from "@lucide/astro";
+import { ChevronDown } from "@lucide/astro";
 
 interface Props {
   title: string;
@@ -17,9 +16,11 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
 
 <form
   id="quote"
+  data-quote-form
   action="#"
   method="post"
-  class="flex flex-col rounded-[16px] bg-white p-4 md:p-[30px] text-body border border-[#E7E7E8] shadow-[2px_6px_26px_0px_#0C111D14]"
+  novalidate
+  class="flex flex-col rounded-[16px] bg-white p-4 md:p-[35px] text-body border border-[#E7E7E8] shadow-[2px_6px_26px_0px_#0C111D14]"
 >
   <!-- Badge -->
   {badge && (
@@ -38,13 +39,13 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
   )}
 
   <!-- Title -->
-  <h2 class="mt-[20px] text-[20px] md:text-[24px] leading-[24px] font-medium text-[#000000]">
+  <h2 class=" text-[20px] md:text-[24px] leading-[24px] font-medium text-[#000000]">
     {title}
   </h2>
 
   <!-- Subtitle -->
   {subtitle && (
-    <p class="mt-[10px] text-[14px] md:text-[16px] leading-[16px] text-[#555861]">
+    <p class="mt-[20px] text-[14px] md:text-[16px] leading-[16px] text-[#555861]">
       {subtitle}
     </p>
   )}
@@ -59,7 +60,7 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
         viewBox="0 0 14 14"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        class="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2"
+        class="pointer-events-none absolute left-[16px] top-[28px] -translate-y-1/2"
       >
         <path
           d="M4.22915 4.08333C4.22915 2.55558 5.47223 1.3125 6.99998 1.3125C8.52773 1.3125 9.77081 2.55558 9.77081 4.08333C9.77081 5.61108 8.52773 6.85417 6.99998 6.85417C5.47223 6.85417 4.22915 5.61108 4.22915 4.08333ZM8.74998 7.72917H5.24998C3.40081 7.72917 1.89581 9.23417 1.89581 11.0833C1.89581 11.5088 2.06482 11.9168 2.36566 12.2177C2.6665 12.5185 3.07453 12.6875 3.49998 12.6875H10.5C10.9254 12.6875 11.3335 12.5185 11.6343 12.2177C11.9351 11.9168 12.1041 11.5088 12.1041 11.0833C12.1041 9.23417 10.5991 7.72917 8.74998 7.72917Z"
@@ -72,8 +73,15 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
         name="name"
         placeholder="Full Name"
         required
+        data-validate="name"
         class="h-[56px] w-full rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[20px] text-[16px] leading-[16px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
       />
+      <p
+        data-error-for="name"
+        class="mt-[5px] text-[12px] leading-[16px] text-[#DC2626]"
+        role="alert"
+        hidden
+      ></p>
     </div>
 
     <!-- Email and Phone -->
@@ -86,7 +94,7 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
           viewBox="0 0 14 14"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          class="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2"
+          class="pointer-events-none absolute left-[16px] top-[28px] -translate-y-1/2"
         >
           <path
             d="M7.40496 8.76848C7.27273 8.85113 7.12397 8.88418 6.99174 8.88418C6.8595 8.88418 6.71074 8.85113 6.57851 8.76848L0 4.75195V10.0908C0 11.2313 0.92562 12.1569 2.06612 12.1569H11.9339C13.0744 12.1569 14 11.2313 14 10.0908V4.75195L7.40496 8.76848Z"
@@ -103,8 +111,15 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
           name="email"
           placeholder="Email"
           required
+          data-validate="email"
           class="h-[56px] w-full rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[20px] text-[16px] leading-[16px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
         />
+        <p
+          data-error-for="email"
+          class="mt-[5px] text-[12px] leading-[16px] text-[#DC2626]"
+          role="alert"
+          hidden
+        ></p>
       </div>
 
       <!-- Phone -->
@@ -115,7 +130,7 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
           viewBox="0 0 14 14"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          class="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2"
+          class="pointer-events-none absolute left-[16px] top-[28px] -translate-y-1/2"
         >
           <path
             d="M13.619 10.2746L11.6652 8.32085C10.9675 7.62308 9.78126 7.90222 9.50215 8.80928C9.29282 9.4373 8.59506 9.78618 7.96707 9.6466C6.57154 9.29772 4.68758 7.48353 4.33869 6.01822C4.12936 5.39021 4.54802 4.69244 5.17601 4.48314C6.08311 4.20403 6.36221 3.01783 5.66445 2.32007L3.71071 0.366327C3.15249 -0.122109 2.31518 -0.122109 1.82674 0.366327L0.500987 1.69208C-0.824767 3.08761 0.64054 6.78576 3.92004 10.0653C7.19953 13.3448 10.8977 14.8799 12.2932 13.4843L13.619 12.1586C14.1074 11.6003 14.1074 10.763 13.619 10.2746Z"
@@ -127,48 +142,100 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
           type="tel"
           name="phone"
           placeholder="Phone / WhatsApp"
+          data-validate="phone"
           class="h-[56px] w-full rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[20px] text-[16px] leading-[16px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
         />
+        <p
+          data-error-for="phone"
+          class="mt-[5px] text-[12px] leading-[16px] text-[#DC2626]"
+          role="alert"
+          hidden
+        ></p>
       </div>
     </div>
 
     <!-- Service / Message -->
     {serviceOptions && serviceOptions.length > 0 ? (
-      <div class="relative">
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 14 14"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          class="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2"
-        >
-          <path
-            d="M4.22915 4.08333C4.22915 2.55558 5.47223 1.3125 6.99998 1.3125C8.52773 1.3125 9.77081 2.55558 9.77081 4.08333C9.77081 5.61108 8.52773 6.85417 6.99998 6.85417C5.47223 6.85417 4.22915 5.61108 4.22915 4.08333ZM8.74998 7.72917H5.24998C3.40081 7.72917 1.89581 9.23417 1.89581 11.0833C1.89581 11.5088 2.06482 11.9168 2.36566 12.2177C2.6665 12.5185 3.07453 12.6875 3.49998 12.6875H10.5C10.9254 12.6875 11.3335 12.5185 11.6343 12.2177C11.9351 11.9168 12.1041 11.5088 12.1041 11.0833C12.1041 9.23417 10.5991 7.72917 8.74998 7.72917Z"
-            fill="#555861"
-          />
-        </svg>
+      <div data-service-field>
+        <div class="relative" data-service-dropdown>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="pointer-events-none absolute left-[16px] top-[28px] -translate-y-1/2"
+          >
+            <path
+              d="M4.22915 4.08333C4.22915 2.55558 5.47223 1.3125 6.99998 1.3125C8.52773 1.3125 9.77081 2.55558 9.77081 4.08333C9.77081 5.61108 8.52773 6.85417 6.99998 6.85417C5.47223 6.85417 4.22915 5.61108 4.22915 4.08333ZM8.74998 7.72917H5.24998C3.40081 7.72917 1.89581 9.23417 1.89581 11.0833C1.89581 11.5088 2.06482 11.9168 2.36566 12.2177C2.6665 12.5185 3.07453 12.6875 3.49998 12.6875H10.5C10.9254 12.6875 11.3335 12.5185 11.6343 12.2177C11.9351 11.9168 12.1041 11.5088 12.1041 11.0833C12.1041 9.23417 10.5991 7.72917 8.74998 7.72917Z"
+              fill="#555861"
+            />
+          </svg>
 
-        <select
-          name="service"
-          required
-          class="h-[56px] w-full appearance-none rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[45px] text-[16px] leading-[16px] text-[#898B94] outline-none focus:border-[#008577]"
-        >
-          <option value="" selected disabled>
-            Choose a service
-          </option>
-
-          {serviceOptions.map((service) => (
-            <option value={service}>{service}</option>
-          ))}
-        </select>
-
-        <ChevronDown
-          size={18}
-          color="#0C111D"
-          stroke-Width={2}
-          class="pointer-events-none absolute right-[16px] top-1/2 -translate-y-1/2"
-        />
+          <input type="hidden" name="service" value="" data-service-value />
+          <button
+            type="button"
+            data-service-trigger
+            data-validate="service"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            class="flex h-[56px] w-full items-center justify-between rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[45px] text-left text-[16px] leading-[16px] text-[#898B94] outline-none transition-colors focus:border-[#008577]"
+          >
+            <span data-service-label>Choose a service</span>
+            <ChevronDown
+              size={18}
+              color="#0C111D"
+              stroke-Width={2}
+              class="pointer-events-none absolute right-[16px] top-1/2 -translate-y-1/2"
+            />
+          </button>
+          <div
+            data-service-list
+            aria-hidden="true"
+            class="invisible pointer-events-none absolute left-0 right-0 top-[calc(100%+8px)] z-20 max-h-60 translate-y-[-4px] overflow-hidden rounded-[16px] border border-[#E5E5E5] bg-white opacity-0 shadow-[0_8px_24px_#0C111D1A] transition-all duration-150 ease-out"
+          >
+            <input
+              type="search"
+              data-service-search
+              aria-label="Search services"
+              placeholder="Search services..."
+              autocomplete="off"
+              class="h-[48px] w-full border-b border-[#E5E5E5] bg-white px-[40px] text-[16px] leading-[20px] text-[#0C111D] outline-none placeholder:text-[#898B94]"
+            />
+            <div
+              data-service-options-list
+              role="listbox"
+              aria-label="Services"
+              class="max-h-[176px] overflow-y-auto py-2"
+            >
+              {serviceOptions.map((service) => (
+                <div
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-service-option
+                  data-value={service}
+                  class="cursor-pointer px-[40px] py-3 text-[16px] leading-[20px] text-[#0C111D] transition-colors hover:bg-[#F5F7F7] focus:bg-[#F5F7F7] data-[selected=true]:bg-[#F5F7F7] data-[selected=true]:font-medium"
+                >
+                  {service}
+                </div>
+              ))}
+            </div>
+            <p
+              data-service-empty
+              class="px-[40px] py-3 text-[14px] text-[#898B94]"
+              hidden
+            >
+              No services found.
+            </p>
+          </div>
+        </div>
+        <p
+          data-error-for="service"
+          class="mt-[5px] text-[12px] leading-[16px] text-[#DC2626]"
+          role="alert"
+          hidden
+        ></p>
       </div>
     ) : (
       <div class="relative">
@@ -212,8 +279,15 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
           name="message"
           placeholder="Message"
           rows="4"
-          class="min-h-[120px] w-full rounded-[20px] border border-[#E5E5E5] bg-white py-[18px] pl-[40px] pr-[20px] text-[16px] leading-[22px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
+          data-validate="message"
+          class="min-h-[106px] w-full rounded-[20px] border border-[#E5E5E5] bg-white py-[18px] pl-[40px] pr-[20px] text-[16px] leading-[22px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
         ></textarea>
+        <p
+          data-error-for="message"
+          class="mt-[5px] text-[12px] leading-[16px] text-[#DC2626]"
+          role="alert"
+          hidden
+        ></p>
       </div>
     )}
   </div>
@@ -228,3 +302,312 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
     We respect your privacy. No spam, ever.
   </p>
 </form>
+
+<script>
+  const quoteForms = document.querySelectorAll<HTMLFormElement>(
+    "[data-quote-form]",
+  );
+
+  quoteForms.forEach((form, formIndex) => {
+    const dropdown = form.querySelector<HTMLElement>("[data-service-dropdown]");
+    const trigger = form.querySelector<HTMLButtonElement>(
+      "[data-service-trigger]",
+    );
+    const list = form.querySelector<HTMLElement>("[data-service-list]");
+    const search = form.querySelector<HTMLInputElement>(
+      "[data-service-search]",
+    );
+    const optionsList = form.querySelector<HTMLElement>(
+      "[data-service-options-list]",
+    );
+    const emptyMessage = form.querySelector<HTMLElement>(
+      "[data-service-empty]",
+    );
+    const hiddenService = form.querySelector<HTMLInputElement>(
+      "[data-service-value]",
+    );
+    const options = Array.from(
+      form.querySelectorAll<HTMLElement>("[data-service-option]"),
+    );
+
+    if (trigger && optionsList) {
+      optionsList.id = `quote-${formIndex}-service-options`;
+      trigger.setAttribute("aria-controls", optionsList.id);
+    }
+
+    const getVisibleOptions = () => options.filter((option) => !option.hidden);
+
+    const filterOptions = () => {
+      const query = search?.value.trim().toLocaleLowerCase() || "";
+      let visibleCount = 0;
+
+      options.forEach((option) => {
+        const matches = (option.dataset.value || "")
+          .toLocaleLowerCase()
+          .includes(query);
+        option.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      if (emptyMessage) emptyMessage.hidden = visibleCount > 0;
+    };
+
+    const getField = (name: string) =>
+      form.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>(
+        `[data-validate="${name}"]`,
+      );
+    const getError = (name: string) =>
+      form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+
+    const setError = (name: string, message: string) => {
+      const field = getField(name);
+      const error = getError(name);
+      if (!field || !error) return;
+
+      error.textContent = message;
+      error.hidden = !message;
+      field.setAttribute("aria-invalid", message ? "true" : "false");
+      field.style.borderColor = message ? "#DC2626" : "";
+      if (message) {
+        error.id = `quote-${formIndex}-${name}-error`;
+        field.setAttribute("aria-describedby", error.id);
+      } else {
+        field.removeAttribute("aria-describedby");
+      }
+    };
+
+    const validate = (name: string) => {
+      const field = getField(name);
+      if (!field) return true;
+
+      let message = "";
+      if (name === "name" && !field.value.trim()) {
+        message = "Please enter your full name.";
+      } else if (name === "email") {
+        if (!field.value.trim()) {
+          message = "Please enter your email address.";
+        } else if (!(field as HTMLInputElement).validity.valid) {
+          message = "Please enter a valid email address.";
+        }
+      } else if (name === "phone" && field.value.trim()) {
+        const phone = field.value.trim();
+        const digitCount = phone.replace(/\D/g, "").length;
+        if (!/^\+?[\d\s().-]+$/.test(phone) || digitCount < 7 || digitCount > 15) {
+          message = "Please enter a valid phone number.";
+        }
+      } else if (name === "service" && !hiddenService?.value) {
+        message = "Please choose a service.";
+      } else if (
+        name === "message" &&
+        field instanceof HTMLTextAreaElement &&
+        field.required &&
+        !field.value.trim()
+      ) {
+        message = "Please enter a message.";
+      }
+
+      setError(name, message);
+      return !message;
+    };
+
+    const validateOnInteraction = (field: HTMLElement) => {
+      const name = field.dataset.validate;
+      if (name && field.dataset.touched === "true") validate(name);
+    };
+
+    form.querySelectorAll<HTMLElement>("[data-validate]").forEach((field) => {
+      field.addEventListener("blur", () => {
+        field.dataset.touched = "true";
+        validate(field.dataset.validate || "");
+      });
+      field.addEventListener("input", () => validateOnInteraction(field));
+    });
+
+    const closeDropdown = (returnFocus = false) => {
+      if (!dropdown || !trigger || !list) return;
+      dropdown.dataset.open = "false";
+      trigger.setAttribute("aria-expanded", "false");
+      list.classList.remove(
+        "visible",
+        "pointer-events-auto",
+        "translate-y-0",
+        "opacity-100",
+      );
+      list.classList.add(
+        "invisible",
+        "pointer-events-none",
+        "translate-y-[-4px]",
+        "opacity-0",
+      );
+      list.setAttribute("aria-hidden", "true");
+      if (returnFocus) trigger.focus();
+    };
+
+    const openDropdown = (focusOption = false) => {
+      if (!dropdown || !trigger || !list) return;
+      if (dropdown.dataset.open !== "true" && search) {
+        search.value = "";
+        filterOptions();
+      }
+      dropdown.dataset.open = "true";
+      trigger.setAttribute("aria-expanded", "true");
+      list.classList.remove(
+        "invisible",
+        "pointer-events-none",
+        "translate-y-[-4px]",
+        "opacity-0",
+      );
+      list.classList.add(
+        "visible",
+        "pointer-events-auto",
+        "translate-y-0",
+        "opacity-100",
+      );
+      list.setAttribute("aria-hidden", "false");
+      if (focusOption) {
+        const visibleOptions = getVisibleOptions();
+        const selectedOption = visibleOptions.find(
+          (option) => option.dataset.selected === "true",
+        );
+        (selectedOption || visibleOptions[0])?.focus();
+      } else {
+        search?.focus();
+      }
+    };
+
+    const selectOption = (option: HTMLElement) => {
+      if (!trigger || !hiddenService) return;
+      const value = option.dataset.value || "";
+      hiddenService.value = value;
+      const label = trigger.querySelector<HTMLElement>("[data-service-label]");
+      if (label) label.textContent = option.textContent?.trim() || value;
+      trigger.classList.remove("text-[#898B94]");
+      trigger.classList.add("text-[#0C111D]");
+      options.forEach((item) => {
+        const selected = item === option;
+        item.dataset.selected = String(selected);
+        item.setAttribute("aria-selected", String(selected));
+      });
+      setError("service", "");
+      closeDropdown();
+      trigger.focus();
+    };
+
+    if (trigger && list && dropdown) {
+      trigger.addEventListener("click", () => {
+        if (dropdown.dataset.open === "true") closeDropdown();
+        else openDropdown();
+      });
+
+      trigger.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          openDropdown(true);
+          if (event.key === "ArrowUp") {
+            const visibleOptions = getVisibleOptions();
+            visibleOptions[visibleOptions.length - 1]?.focus();
+          }
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openDropdown(true);
+        } else if (event.key === "Escape") {
+          closeDropdown();
+        }
+      });
+
+      list.addEventListener("click", (event) => {
+        const option = (event.target as HTMLElement).closest<HTMLElement>(
+          "[data-service-option]",
+        );
+        if (option) selectOption(option);
+      });
+
+      search?.addEventListener("input", filterOptions);
+
+      list.addEventListener("keydown", (event) => {
+        const visibleOptions = getVisibleOptions();
+        const currentIndex = visibleOptions.indexOf(
+          document.activeElement as HTMLElement,
+        );
+        let nextIndex = currentIndex;
+
+        if (event.key === "ArrowDown") {
+          nextIndex =
+            currentIndex < 0 ? 0 : (currentIndex + 1) % visibleOptions.length;
+        } else if (event.key === "ArrowUp") {
+          nextIndex =
+            currentIndex < 0
+              ? visibleOptions.length - 1
+              : (currentIndex - 1 + visibleOptions.length) %
+                visibleOptions.length;
+        } else if (event.key === "Home" && currentIndex >= 0) {
+          nextIndex = 0;
+        } else if (event.key === "End" && currentIndex >= 0) {
+          nextIndex = visibleOptions.length - 1;
+        } else if (
+          document.activeElement === search &&
+          event.key === "Enter"
+        ) {
+          event.preventDefault();
+          return;
+        } else if (
+          document.activeElement === search &&
+          event.key === " "
+        ) {
+          return;
+        } else if (event.key === "Enter" || event.key === " ") {
+          const option = visibleOptions[currentIndex];
+          if (option) {
+            event.preventDefault();
+            selectOption(option);
+          }
+          return;
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          closeDropdown(true);
+          return;
+        } else if (event.key === "Tab") {
+          closeDropdown();
+          return;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+        visibleOptions[nextIndex]?.focus();
+      });
+
+      dropdown.addEventListener("focusout", () => {
+        window.setTimeout(() => {
+          if (!dropdown.contains(document.activeElement)) {
+            if (trigger.dataset.touched === "true") validate("service");
+            closeDropdown();
+          }
+        });
+      });
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!dropdown.contains(event.target as Node)) closeDropdown();
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      const fieldNames = ["name", "email", "phone", "service", "message"];
+      let firstInvalid: HTMLElement | undefined;
+
+      for (const name of fieldNames) {
+        const field = getField(name);
+        if (!field) continue;
+        field.dataset.touched = "true";
+        if (!validate(name) && !firstInvalid) firstInvalid = field;
+      }
+
+      if (firstInvalid) {
+        event.preventDefault();
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        firstInvalid.focus({ preventScroll: true });
+        if (firstInvalid === trigger) openDropdown();
+      }
+    });
+  });
+</script>

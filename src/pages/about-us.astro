@@ -60,7 +60,7 @@ import { differences, cleanerSteps } from '@/data/about';
         <img
           src={d.image}
           alt=""
-          class="h-[35px] w-[35px] object-contain"
+          class="w-[35px]  object-contain"
         />
         <p class="text-xs md:text-[14px] leading-[24px]" >{d.text}</p>
       </Card>
@@ -77,57 +77,56 @@ import { differences, cleanerSteps } from '@/data/about';
     subtitle="A trusted, trained, and reliable team that takes pride in delivering high-quality cleaning services."
   />
 
-  <div class="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[710px_1fr] lg:gap-x-[57px]">
-    <!-- Left: photo + text -->
-    <div class="flex flex-col">
-      <img
-        src="/images/group.png"
-        alt="WeClean4U team"
-        class="aspect-[710/520] w-full rounded-2xl object-cover"
-      />
-      <h3 class="mt-[26px] text-[28px] font-medium leading-[40px] text-navy lg:text-[36px] lg:leading-[51px]">
-        At <span class="text-primary">WeClean4U</span> our priority is the needs of
-        our customers and understanding how we can help them make a difference in
-        their lives.
-      </h3>
-      <p class="mt-[15px] text-[16px] leading-[26px] text-body lg:text-[18px] lg:leading-[28px]">
-        We make sure we hire the best and most experienced cleaners who enjoy and
-        excel at their job. All cleaners applying for a job with us are screened
-        and interviewed by our senior management, and all cleaners have to pass
-        our internal skills test.
-      </p>
-    </div>
-
-    <!-- Right: timeline -->
-    <ul class="relative flex flex-col gap-[21px]">
-      <!-- vertical line, from the first marker centre to the last (card height 158 / 2 = 79) -->
-     <span
-  aria-hidden="true"
-  class="absolute bottom-[79px] left-0 top-[79px] z-0 hidden -translate-x-1/2 border-l border-[#68A5C4] lg:block"
-></span>
-
-      {cleanerSteps.map((s) => (
-        <li class="relative flex min-h-[158px] items-center gap-[15px] rounded-[15px] bg-[#F4F7FA] p-[15px] lg:ml-[46px]">
-          <!-- round marker sitting on the line -->
-         
-          <span
-  class="absolute top-1/2 z-10 hidden size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#E3EBF2] lg:-left-[46px] lg:grid"
->
-  <img src="/images/icons/round.png" alt="" class="size-[26px] object-contain" />
-</span>
-
-          <!-- white icon box -->
-          <div class="grid size-[96px] shrink-0 place-items-center rounded-[25px] bg-white lg:size-[130px]">
-            <img src={s.image} alt="" class="size-12 object-contain lg:size-[60px]" />
-          </div>
-
-          <div>
-            <h4 class="text-[18px] font-semibold text-navy lg:text-[22px] leading-[28px]">{s.title}</h4>
-            <p class="mt-[10px] text-[14px] leading-[22px] text-body lg:text-[16px] lg:leading-[25px]">{s.text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
+  <div class="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-2 xl:grid-cols-[710px_1fr] xl:gap-x-[57px]">
+  <!-- Left: photo + text -->
+  <div class="flex flex-col">
+    <img
+      src="/images/group.png"
+      alt="WeClean4U team"
+      class="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[710/520]"
+    />
+    <h3 class="mt-5 text-[22px] font-medium leading-[32px] text-[#0C111D] sm:mt-[26px] sm:text-[26px] sm:leading-[38px] md:text-[28px] md:leading-[40px] lg:text-[36px] lg:leading-[51px]">
+      At <span class="text-primary">WeClean4U</span> our priority is the needs of
+      our customers and understanding how we can help them make a difference in
+      their lives.
+    </h3>
+    <p class="mt-[15px] text-[15px] leading-[24px] text-[#555861] sm:text-[16px] sm:leading-[26px] lg:text-[18px] lg:leading-[28px]">
+      We make sure we hire the best and most experienced cleaners who enjoy and
+      excel at their job. All cleaners applying for a job with us are screened
+      and interviewed by our senior management, and all cleaners have to pass
+      our internal skills test.
+    </p>
   </div>
+
+  <!-- Right: timeline -->
+  <ul class="relative flex flex-col gap-[20px]">
+    <!-- vertical line, from the first marker centre to the last (card height 158 / 2 = 79) -->
+    <span
+      aria-hidden="true"
+      class="absolute bottom-[79px] left-0 top-[79px] z-0 hidden -translate-x-1/2 border-l border-[#68A5C4] md:block"
+    ></span>
+
+    {cleanerSteps.map((s) => (
+      <li class="relative flex min-h-[158px] flex-col items-start gap-3 rounded-[15px] bg-[#F4F7FA] p-[15px] sm:flex-row sm:items-center sm:gap-[15px] md:ml-[46px]">
+        <!-- round marker sitting on the line -->
+        <span
+          class="absolute top-1/2 z-10 hidden size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#E3EBF2] md:-left-[46px] md:grid"
+        >
+          <img src="/images/icons/round.png" alt="" class="size-[26px] object-contain" />
+        </span>
+
+        <!-- white icon box -->
+        <div class="grid size-[72px] shrink-0 place-items-center rounded-[20px] bg-white sm:size-[96px] sm:rounded-[25px] lg:size-[130px]">
+          <img src={s.image} alt="" class="size-10 object-contain sm:size-12 lg:size-[60px]" />
+        </div>
+
+        <div>
+          <h4 class="text-[18px] font-semibold leading-[28px] text-[#0C111D] lg:text-[22px]">{s.title}</h4>
+          <p class="mt-[10px] text-[14px] leading-[22px] text-body lg:text-[16px] lg:leading-[25px]">{s.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
 </Section>
 </BaseLayout>

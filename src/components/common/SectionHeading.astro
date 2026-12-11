@@ -1,22 +1,72 @@
+
 ---
 import Badge from './Badge.astro';
 import RichTitle from './RichTitle.astro';
 
-interface Props { badge?: string; title?: string; subtitle?: string; align?: 'center' | 'left'; dark?: boolean; as?: 'h1' | 'h2' }
-const { badge, title, subtitle, align = 'center', dark = false, as: Tag = 'h2' } = Astro.props;
+interface Props {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  align?: 'center' | 'left';
+  dark?: boolean;
+  as?: 'h1' | 'h2';
+}
+
+const {
+  badge,
+  title,
+  subtitle,
+  align = 'center',
+  dark = false,
+  as: Tag = 'h2',
+} = Astro.props;
 ---
-<div class:list={['mb-7 md:mb-10 flex flex-col', align === 'center' ? 'items-center text-center' : 'items-start text-left']}>
-  {badge && <Badge dark={dark}> <svg
+
+<div
+  class:list={[
+    'mb-7 md:mb-10 flex flex-col',
+    align === 'center'
+      ? 'items-center text-center'
+      : 'items-start text-left',
+  ]}
+>
+  {badge && (
+    <Badge dark={dark}>
+      <svg
         width="6"
         height="6"
         viewBox="0 0 6 6"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <circle cx="3" cy="3" r="3" fill="#0C111D" />
-      </svg>{badge}</Badge>}
-  <Tag class:list={['mt-[20px] text-3xl font-semibold md:text-[38px] leading-[38px]', dark ? 'text-white' : 'text-navy']}>
+        <circle
+          cx="3"
+          cy="3"
+          r="3"
+          fill={dark ? '#FFFFFF' : '#0C111D'}
+        />
+      </svg>
+      {badge}
+    </Badge>
+  )}
+
+  <Tag
+    class:list={[
+      'mt-[20px] text-3xl font-semibold md:text-[38px] leading-[38px]',
+      dark ? 'text-white' : 'text-[#0C111D]',
+    ]}
+  >
     <RichTitle text={title} />
   </Tag>
-  {subtitle && <p class:list={['mt-[15px] text-sm md:text-base', dark ? 'text-white/70' : 'text-body']}>{subtitle}</p>}
+
+  {subtitle && (
+    <p
+      class:list={[
+        'mt-[15px] text-sm md:text-base',
+        dark ? 'text-[#CECFD2]' : 'text-body',
+      ]}
+    >
+      {subtitle}
+    </p>
+  )}
 </div>

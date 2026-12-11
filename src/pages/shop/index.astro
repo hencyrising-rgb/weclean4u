@@ -27,7 +27,7 @@ const categories = [
 const count = (c: string) => products.filter((p) => p.category === c).length;
 
 const pill =
-  "cursor-pointer rounded-[10px] border border-[#E2E8F0] bg-white px-[24px] py-[12px] text-xs md:text-[16px] leading-[30px] font-medium text-[#85888E] transition-colors hover:border-primary hover:text-primary data-[active=true]:border-primary data-[active=true]:bg-primary data-[active=true]:text-white";
+  "cursor-pointer rounded-[10px] border border-[#E2E8F0] bg-white px-[24px] py-[12px] text-xs md:text-[16px] leading-[28px] font-medium text-[#85888E] transition-colors hover:border-primary hover:text-primary data-[active=true]:border-primary data-[active=true]:bg-primary data-[active=true]:text-white";
 
 const perks = [
   {
@@ -36,12 +36,12 @@ const perks = [
     text: "EU certified professional formulations and commercial grade paper products.",
   },
   {
-    image: "/images/icons/call2.png",
+    image: "/images/icons/thunder.png",
     title: "Same & Next-Day Delivery",
     text: "Prompt doorstep delivery across Agios Tychons, Germasogeia, and all Limassol.",
   },
   {
-    image: "/images/icons/thunder.png",
+    image: "/images/icons/call2.png",
     title: "Support on Call",
     text: "Direct advice on suitable chemicals for specific surfaces from experienced technicians.",
   },
@@ -54,7 +54,7 @@ const perks = [
     title="Shop Professional Cleaning Products"
     image="/images/shopbackground.png"
   >
-    <label class="relative mt-2 flex w-full max-w-[864px] items-center">
+    <label class="relative mt-[32px] flex w-full max-w-[864px] items-center">
       <svg
         width="24"
         height="24"
@@ -76,12 +76,12 @@ const perks = [
         type="search"
         autocomplete="off"
         placeholder="Search product here..."
-        class="w-full max-h-[59px] rounded-[12px] border border-[#E7E7E8] bg-white py-4 pl-[56px] pr-4 text-lg text-[#555861] shadow-[0px_1.5px_3px_0px_#0000000D] outline-none focus:border-primary"
+        class=" w-full max-h-[59px] rounded-[12px] border border-[#E7E7E8] bg-white py-4 pl-[56px] pr-4 text-lg text-[#555861] shadow-[0px_1.5px_3px_0px_#0000000D] outline-none focus:border-primary"
       />
     </label>
   </PageHero>
 
-  <section class="container-custom ">
+  <section class="container-custom pb-[48px] md:pb-[90px]">
     <div id="category-filters" class=" py-[48px] md:py-[60px] flex flex-wrap gap-[20px]">
       <button type="button" data-filter="all" data-active="true" class={pill}>
         All Products ({products.length})
@@ -95,7 +95,7 @@ const perks = [
       }
     </div>
 
-    <div id="product-grid" class="grid gap-[20px] sm:grid-cols-2 lg:grid-cols-3">
+    <div id="product-grid" class="grid gap-x-[20px] gap-y-[30px] sm:grid-cols-2 lg:grid-cols-3">
       {products.map((p) => <ProductCard product={p} />)}
     </div>
 
@@ -104,7 +104,7 @@ const perks = [
     </p>
   </section>
 
-  <Section bg="soft" class="pb-[48px] md:pb-[110px]">
+  <Section bg="soft" class="pb-[48px] md:pb-[110px] mb-[90px]">
     <SectionHeading
       badge="Why buy from WeClean4U"
       title="Hassle-Free Cleaning *Supplies in Limassol*"

@@ -24,16 +24,16 @@ const {
 } = Astro.props;
 ---
 
-<section class="relative isolate overflow-hidden py-20 text-center text-white md:py-[178px]">
+<section class="relative isolate overflow-hidden py-20 text-center text-white md:py-[90px]">
   {image && <img src={image} alt="" class="absolute inset-0 -z-10 size-full object-cover" />}
 
   <Container class:list={[
-    'flex flex-col items-center gap-[35px] ',
+    'flex flex-col items-center  ',
     className
   ]}>
     <Badge dark>{eyebrow}</Badge>
 
-    <h1 class="text-4xl leading-[40px] font-semibold md:leading-[64px] md:text-5xl">{title}</h1>
+    <h1 class="mt-[30px] text-4xl leading-[40px] font-semibold md:leading-[64px] md:text-5xl">{title}</h1>
 
     {text && <p class="text-sm leading-[28px] text-[#B6B8BB] md:text-base">{text}</p>}
 

@@ -10,8 +10,8 @@ const { badge, title, subtitle, items, bg = 'white' } = Astro.props;
   <SectionHeading {badge} {title} {subtitle} />
   <div class:list={['grid gap-[30px] sm:grid-cols-2', items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4']}>
     {items.map((i) => (
-      <div class="flex flex-col px-[20px] pt-[20px] pb-[35px] bg-[linear-gradient(146.84deg,#F6FCFF_0%,#E9F2F8_137%)] rounded-[14px]">
-        <img src={i.image} alt="" loading="lazy" class=" w-full rounded-lg bg-soft object-cover" />
+      <div class="flex flex-col px-[20px] pt-[20px] pb-[35px] border border-[#E7E7E8] bg-[linear-gradient(146.84deg,#F6FCFF_0%,#E9F2F8_137%)] rounded-[14px]">
+        <img src={i.image} alt="" loading="lazy" class=" w-full rounded-[14px] bg-soft object-cover" />
         <h3 class="mt-[25px] px-1 text-[18px] leading-[22px] md:leading-[18px] font-semibold text-[#0C111D]"><RichTitle text={i.title} /></h3>
         <p class="mt-[10px] px-1 pb-2 text-[14px] leading-[20px] text-[#555861]">{i.text}</p>
       </div>
