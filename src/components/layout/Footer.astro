@@ -15,11 +15,20 @@ const photos = [
 <!-- Newsletter: top half sits on white, bottom half overlaps the navy footer -->
 <section class="bg-linear-to-b from-white from-50% to-navy to-50%">
   <Container>
-    <div
-      class="mx-auto grid conta grid-cols-1 items-center gap-6 rounded-[30px] bg-primary px-5 py-8 text-white md:gap-8 md:px-[44px] md:py-[50px] lg:grid-cols-2"
-    >
+    <div class="mx-auto grid mt-[30px] md:mt-[90px] conta grid-cols-1 items-center gap-6 rounded-[30px] bg-primary px-5 py-8 text-white md:gap-8 md:px-[44px] md:py-[50px] lg:grid-cols-2">
       <div class="flex min-w-0 max-w-[581px] flex-col items-start [&>*]:max-w-full">
-        <Badge dark>Your office. One less thing to manage.</Badge>
+        <Badge dark class="!bg-[#FFFFFF26]">
+          <svg
+            width="6"
+            height="6"
+            viewBox="0 0 6 6"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="3" cy="3" r="3" fill="white" />
+          </svg>
+          Your office. One less thing to manage.
+        </Badge>
         <h2 class="mt-[20px] text-[26px] font-light leading-tight md:text-[32px]">
           Join the <strong class="font-semibold">WeClean4U</strong> Family!
         </h2>
@@ -39,7 +48,11 @@ const photos = [
           placeholder="Enter your email address..."
           class="w-full min-w-0 bg-transparent px-4 py-3 text-[13px] text-body outline-none placeholder:text-body/50 md:w-auto md:flex-1 md:py-0"
         />
-        <Button type="submit" variant="secondary" class="w-full shrink-0 md:w-auto">
+        <Button
+          type="submit"
+          variant="secondary"
+          class="w-full shrink-0 md:w-auto"
+        >
           Get My Free Quote
         </Button>
       </form>
@@ -58,7 +71,7 @@ const photos = [
             alt="WeClean4U logo"
             class="h-[54px] w-auto self-start object-contain"
           />
-          <p class="mt-[25px] max-w-[459px] ">
+          <p class="mt-[25px] max-w-[459px]">
             WeClean4U – Your Trusted Cleaning Company in Limassol 🏡✨
           </p>
           <p class="mt-[15px] max-w-[459px]">
@@ -67,25 +80,41 @@ const photos = [
             residential, commercial.
           </p>
 
-          <p class=" mt-[35px] flex items-center gap-[10px] leading-[16px] ">
-            <img src="/images/footer/pin.png" alt="" class="size-4 object-contain  leading-[16px]" />
+          <p class="mt-[35px] flex items-center gap-[10px] leading-[16px]">
+            <img
+              src="/images/footer/pin.png"
+              alt=""
+              class="size-4 object-contain leading-[16px]"
+            />
             Serving Limassol and surrounding areas
           </p>
           <p class="mt-[20px] flex items-center gap-[10px] leading-[16px]">
-            <img src="/images/footer/phone.png" alt="" class="size-4 object-contain " />
-            <span><strong >Call us:</strong> {site.phone}</span>
+            <img
+              src="/images/footer/phone.png"
+              alt=""
+              class="size-4 object-contain"
+            />
+            <span>
+              <strong>Call us:</strong> {site.phone}
+            </span>
           </p>
 
-          <ul class=" mt-[35px] flex flex-wrap gap-x-[20px] gap-y-2 leading-[16px]">
+          <ul class="mt-[35px] flex flex-wrap gap-x-[20px] gap-y-2 leading-[16px]">
             {footerLinks.map((l) => (
-              <li><a href="#" class="hover:text-secondary">{l}</a></li>
+              <li>
+                <a href="#" class="hover:text-secondary">
+                  {l}
+                </a>
+              </li>
             ))}
           </ul>
         </div>
 
         <!-- Instagram box -->
         <div class="flex flex-col gap-3 rounded-[12px] bg-[#1A1E32] p-[18px] md:p-[25px]">
-          <h3 class="text-[18px] md:text-[22px] font-medium text-white">Follow Us on Instagram</h3>
+          <h3 class="text-[18px] md:text-[22px] font-medium text-white">
+            Follow Us on Instagram
+          </h3>
           <p class="mt-[15px] text-[14px] md:text-[16px] leading-[26px] text-[#85888E]">
             See our latest cleaning work, before-after results, and tips.
           </p>
@@ -99,59 +128,75 @@ const photos = [
                 <img
                   src={src}
                   alt="WeClean4U cleaning work"
-                  class=" w-full rounded-[4.89px] object-cover"
+                  class="w-full rounded-[4.89px] object-cover"
                 />
               ))}
             </div>
-          <a
-  href="https://www.instagram.com/weclean4u.com.cy/"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="mt-[20px] flex items-center gap-[10px] rounded-lg p-[15px] text-[14px] md:text-[18px] font-medium text-white"
-  style="background: linear-gradient(120.63deg, #653AA0 -16.77%, #85298D 9.62%, #BC2E6E 38.15%, #DA4957 61.41%, #EF713F 84.66%, #F48C32 110.74%);"
->
-  <img src="/images/footer/instagram.png" alt="" class="size-5 object-contain" />
-  Follow {site.instagram}
-</a>
+            <a
+              href="https://www.instagram.com/weclean4u.com.cy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-[20px] flex items-center gap-[10px] rounded-lg p-[15px] text-[14px] md:text-[18px] font-medium text-white"
+              style="background: linear-gradient(120.63deg, #653AA0 -16.77%, #85298D 9.62%, #BC2E6E 38.15%, #DA4957 61.41%, #EF713F 84.66%, #F48C32 110.74%);"
+            >
+              <img
+                src="/images/footer/instagram.png"
+                alt=""
+                class="size-5 object-contain"
+              />
+              Follow {site.instagram}
+            </a>
           </div>
         </div>
 
         <!-- Facebook + Trustpilot box -->
         <div class="flex flex-col gap-3 rounded-[12px] bg-[#1A1E32] p-[18px] md:p-[25px]">
-          <h3 class="text-[18px] md:text-[22px] font-medium text-white">Connect With Us on Facebook</h3>
+          <h3 class="text-[18px] md:text-[22px] font-medium text-white">
+            Connect With Us on Facebook
+          </h3>
           <p class="text-[14px] md:text-[16px] leading-[26px] text-[#85888E]">
             Get updates, offers, and real customer experiences.
           </p>
 
           <div class="mt-2 overflow-hidden rounded-lg mt-[34px]">
-           <a
-  href="https://www.facebook.com/WeClean4U.com.cy/"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="flex items-center gap-3 bg-[#253565] px-[20px] py-[18px] text-[14px] md:text-[18px] leading-[18px] font-medium text-white"
->
-  <img src="/images/footer/facebook.png" alt="" class="size-6 object-contain" />
-  Visit Our Facebook Page
-</a>  
+            <a
+              href="https://www.facebook.com/WeClean4U.com.cy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 bg-[#253565] px-[20px] py-[18px] text-[14px] md:text-[18px] leading-[18px] font-medium text-white"
+            >
+              <img
+                src="/images/footer/facebook.png"
+                alt=""
+                class="size-6 object-contain"
+              />
+              Visit Our Facebook Page
+            </a>
 
             <div class="mt-[20px] flex flex-col text-white">
-             
-                <img src="/images/footer/star.png" alt="" class="w-[112px] h-[27px] object-contain" />
-               
-             
+              <img
+                src="/images/footer/star.png"
+                alt=""
+                class="w-[112px] h-[27px] object-contain"
+              />
+
               <div class="flex gap-[6px] mt-[10px]">
                 {Array.from({ length: 5 }).map(() => (
-                  <img src="/images/footer/yellowstar.png" alt="" class="size-[16.86px] object-contain" />
+                  <img
+                    src="/images/footer/yellowstar.png"
+                    alt=""
+                    class="size-[16.86px] object-contain"
+                  />
                 ))}
               </div>
-             <a
-  href="https://www.trustpilot.com/review/weclean4u.com.cy"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="mt-[15px] rounded-[10px] bg-[#2D8D80] px-[15px] py-[16px] text-center text-[14px] md:text-[16px] font-medium text-white"
->
-  Write a Review on Trustpilot
-</a>
+              <a
+                href="https://www.trustpilot.com/review/weclean4u.com.cy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-[15px] rounded-[10px] bg-[#2D8D80] px-[15px] py-[16px] text-center text-[14px] md:text-[16px] font-medium text-white"
+              >
+                Write a Review on Trustpilot
+              </a>
             </div>
           </div>
         </div>

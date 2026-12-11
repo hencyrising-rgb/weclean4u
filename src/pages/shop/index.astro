@@ -12,13 +12,25 @@ import { products } from '@/data/products';
 const categories = [...new Set(products.map((p) => p.category))];
 const count = (c: string) => products.filter((p) => p.category === c).length;
 const perks = [
-  { icon: 'lucide:shield-check', title: '100% Quality Genuine', text: 'EU certified professional formulations and commercial grade paper products.' },
-  { icon: 'lucide:zap', title: 'Same & Next-Day Delivery', text: 'Prompt doorstep delivery across Agios Tychons, Germasogeia, and all Limassol.' },
-  { icon: 'lucide:phone', title: 'Support on Call', text: 'Direct advice on suitable chemicals for specific surfaces from experienced technicians.' },
+  {
+    image: '/images/icons/bluecheck.png',
+    title: '100% Quality Genuine',
+    text: 'EU certified professional formulations and commercial grade paper products.',
+  },
+  {
+    image: '/images/icons/call2.png',
+    title: 'Same & Next-Day Delivery',
+    text: 'Prompt doorstep delivery across Agios Tychons, Germasogeia, and all Limassol.',
+  },
+  {
+    image: '/images/icons/thunder.png',
+    title: 'Support on Call',
+    text: 'Direct advice on suitable chemicals for specific surfaces from experienced technicians.',
+  },
 ];
 ---
 <BaseLayout title="Shop">
-  <PageHero eyebrow="WeClean4U Store" title="Shop Professional Cleaning Products" image="/images/hero/shop.jpg">
+  <PageHero eyebrow="WeClean4U Store" title="Shop Professional Cleaning Products" image="/images/shopbackground.png">
     <label class="relative mt-2 block w-full max-w-xl">
       <Icon name="lucide:search" class="absolute left-4 top-3.5 size-4 text-body" />
       <input type="search" placeholder="Search product here..." class="w-full rounded-lg bg-white py-3 pl-11 pr-4 text-sm text-body outline-none" />
@@ -35,12 +47,25 @@ const perks = [
     </div>
   </Section>
 
-  <Section bg="soft">
-    <SectionHeading badge="Why buy from WeClean4U" title="Hassle-Free Cleaning *Supplies in Limassol*" />
-    <div class="grid gap-4 md:grid-cols-3">
-      {perks.map((p) => (
-        <Card class="flex flex-col gap-3"><IconBox icon={p.icon} tone="secondary" /><h3 class="font-semibold text-navy">{p.title}</h3><p class="text-sm">{p.text}</p></Card>
-      ))}
-    </div>
-  </Section>
+ <Section bg="soft" class='pb-[48px] md:pb-[110px]'>
+  <SectionHeading
+    badge="Why buy from WeClean4U"
+    title="Hassle-Free Cleaning *Supplies in Limassol*"
+  />
+
+  <div class="grid gap-[20px] md:grid-cols-3">
+    {perks.map((p) => (
+      <Card class="flex flex-col gap-[10px] rounded-[10px] border border-[#E2E8F0] bg-white p-5 md:p-[30px]" >
+        <img
+          src={p.image}
+          alt={p.title}
+          class="h-[30px] w-[30px] object-contain"
+          loading="lazy"
+        />
+        <h3 class="font-medium text-[#0C111D] text-[18px] leading-[25px]">{p.title}</h3>
+        <p class="text-[18px] leading-[30px] text-[#85888E]">{p.text}</p>
+      </Card>
+    ))}
+  </div>
+</Section>
 </BaseLayout>

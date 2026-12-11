@@ -1,121 +1,127 @@
 ---
-import { Icon } from 'astro-icon/components';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Section from '@/components/common/Section.astro';
-import SectionHeading from '@/components/common/SectionHeading.astro';
-import Badge from '@/components/common/Badge.astro';
-import Button from '@/components/common/Button.astro';
-import IconBox from '@/components/common/IconBox.astro';
-import QuoteHero from '@/components/sections/QuoteHero.astro';
-import AreasSection from '@/components/sections/AreasSection.astro';
-import GuaranteeBanner from '@/components/sections/GuaranteeBanner.astro';
-import { site } from '@/data/site';
-
-const contacts = [
-  {
-    icon: "/images/icons/location.png",
-    title: "Our Location",
-    text: "Serving <strong>Limassol and surrounding areas</strong>, Cyprus",
-    href: "",
-  },
-  {
-    icon: "/images/icons/call.png",
-    title: "Call Us",
-    text: site.phone,
-    href: `tel:${String(site.phone).replace(/\s/g, "")}`,
-  },
-  {
-    icon: "/images/icons/mail.png",
-    title: "Email Us",
-    text: "info@weclean4u.com.cy",
-    href: "mailto:info@weclean4u.com.cy",
-  },
-];
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/common/Section.astro";
+import Badge from "@/components/common/Badge.astro";
+import ContactCards from "@/components/common/ContactCards.astro";
+import QuoteHero from "@/components/sections/QuoteHero.astro";
+import AreasSection from "@/components/sections/AreasSection.astro";
+import GuaranteeBanner from "@/components/sections/GuaranteeBanner.astro";
+import { site } from "@/data/site";
 ---
+
 <BaseLayout title="Contact Us">
-  <QuoteHero eyebrow="Contact us" title="*Let's Talk* – We're Here to Help" text="A dedicated, supervised cleaning team for your Limassol office, working to a site-specific checklist, so nothing gets missed and you never have to chase a cleaner again." bullets={['Fast Response', 'Personalized Cleaning Solutions']} image="/images/contactbackground.png" formTitle="Send your Queries" formSubtitle="Fill in the form below and we'll get back to you shortly." formBadge="" formNotes={['We respect your privacy. No spam, ever.']} />
+  <QuoteHero
+    eyebrow="Contact us"
+    title="*Let's Talk* – We're Here to Help"
+    text="A dedicated, supervised cleaning team for your Limassol office, working to a site-specific checklist, so nothing gets missed and you never have to chase a cleaner again."
+    bullets={["Fast Response", "Personalized Cleaning Solutions"]}
+    image="/images/contactbackground.png"
+    formTitle="Send your Queries"
+    formSubtitle="Fill in the form below and we'll get back to you shortly."
+    formBadge=""
+    formNotes={["We respect your privacy. No spam, ever."]}
+  />
 
- <Section class="pb-[75px] pt-[60px] md:pt-[100px]">
-  <div class="mx-auto grid   items-center gap-10 lg:grid-cols-[1fr_625px] lg:gap-x-[60px]">
-    <!-- Left -->
-    <div class="flex flex-col items-start">
-      <Badge>Offices</Badge>
+  <Section class="pb-[48px] md:pb-[110px]">
+    <div class="mx-auto grid items-center gap-10 lg:grid-cols-[1fr_625px] lg:gap-x-[60px]">
+      <!-- Left -->
+      <div class="flex flex-col items-start">
+        <Badge>
+          <svg
+            width="6"
+            height="6"
+            viewBox="0 0 6 6"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="3" cy="3" r="3" fill="#0C111D" />
+          </svg>
+          Offices
+        </Badge>
 
-      <h2 class="mt-[20px] text-[28px] font-medium leading-tight text-navy md:text-[32px]">
-        Get in Touch with <span class="text-primary">WeClean4U</span> 📞✨
-      </h2>
+        <h2 class="mt-[25px] text-[28px] font-medium leading-tight text-navy md:text-[38px] md:leading-[52px]">
+          Get in Touch with <span class="text-primary">WeClean4U</span> 📞✨
+        </h2>
 
-      <div class="mt-[20px] max-w-[533px] text-[14px] leading-[22px] text-body">
-        <p>
-          Have a question? Need a professional cleaning service?
-          <strong class="font-semibold text-navy">We’re here to help!</strong>
-          Whether it’s for your
-          <strong class="font-semibold text-navy">home, office, or business</strong>,
-          our expert cleaning team is ready to make your space spotless.
-        </p>
-        <p class="mt-[22px]">
-          Reach out to us for
-          <strong class="font-semibold text-navy">bookings, inquiries, or custom cleaning requests</strong>—we’d
-          love to hear from you!
-        </p>
+        <div class="mt-[25px] max-w-[533px] text-[14px] leading-[22px] text-[#555861] md:text-[16px] md:leading-[28px]">
+          <p>
+            Have a question? Need a professional cleaning service?
+            <strong class="font-semibold text-navy">We’re here to help!</strong>
+            Whether it’s for your
+            <strong class="font-semibold text-navy">
+              home, office, or business
+            </strong>
+            , our expert cleaning team is ready to make your space spotless.
+          </p>
+          <p class="mt-[22px]">
+            Reach out to us for
+            <strong class="font-semibold text-navy">
+              bookings, inquiries, or custom cleaning requests
+            </strong>
+            —we’d love to hear from you!
+          </p>
+        </div>
+
+        <h3 class="mt-[30px] text-[18px] font-semibold leading-[28px] text-navy md:text-[22px]">
+          Connect With Us
+        </h3>
+
+        <div class="mt-[23px] flex flex-wrap items-center gap-[20px]">
+          <a
+            href="https://www.facebook.com/WeClean4U.com.cy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          >
+            <img src="/images/icons/Bfacebook.png" alt="" class="size-[60px] object-contain" />
+          </a>
+          <a
+            href="https://www.instagram.com/weclean4u.com.cy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <img src="/images/icons/Binstagram.png" alt="" class="size-[60px] object-contain" />
+          </a>
+          <a
+            href="https://www.trustpilot.com/review/weclean4u.com.cy"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex h-[54px] items-center gap-[10px] rounded-full bg-[#2E9E5B] px-[30px] text-[16px] font-medium text-white"
+          >
+            <img src="/images/icons/whitestar.png" alt="" class="size-[20px] object-contain" />
+            Leave a review on Trustpilot
+          </a>
+        </div>
       </div>
 
-      <h3 class="mt-[30px] text-[18px] font-semibold text-navy">Connect With Us</h3>
-
-      <div class="mt-[15px] flex flex-wrap items-center gap-[12px]">
-        <a
-          href="https://www.facebook.com/WeClean4U.com.cy/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Facebook"
-        >
-          <img src="/images/icons/Bfacebook.png" alt="" class="size-[46px] object-contain" />
-        </a>
-        <a
-          href="https://www.instagram.com/weclean4u.com.cy/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-        >
-          <img src="/images/icons/Binstagram.png" alt="" class="size-[46px] object-contain" />
-        </a>
-        <a
-          href="https://www.trustpilot.com/review/weclean4u.com.cy"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex h-[40px] items-center gap-2 rounded-full bg-[#2E9E5B] px-[18px] text-[14px] font-medium text-white"
-        >
-          <img src="/images/icons/whitestar.png" alt="" class="size-4 object-contain" />
-          Leave a review on Trustpilot
-        </a>
-      </div>
+      <!-- Right: contact cards -->
+      <ContactCards />
     </div>
-
-    <!-- Right: contact cards -->
-    <ul class="flex flex-col gap-[16px]">
-      {contacts.map((c) => (
-        <li class="flex min-h-[97px] items-center gap-[20px] rounded-[12px] bg-[#F3F6F9] px-[10px] py-[11px]">
-          <div class="grid size-[75px] shrink-0 place-items-center rounded-[10px] bg-white">
-            <img src={c.icon} alt="" class="size-[38px] object-contain" />
-          </div>
-          <div>
-            <h3 class="text-[18px] font-semibold leading-[24px] text-navy">{c.title}</h3>
-            {c.href ? (
-              <a href={c.href} class="mt-[6px] block text-[13px] leading-[18px] text-[#2D4BE0]">
-                {c.text}
-              </a>
-            ) : (
-              <p class="mt-[6px] text-[13px] leading-[18px] text-body" set:html={c.text} />
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-  </div>
-</Section>
+  </Section>
 
   <AreasSection />
 
   <GuaranteeBanner />
-  <iframe title="Map" src={site.mapEmbed} loading="lazy" class="h-[622px] mb-[100px] w-full border-0"></iframe>
+
+ <!-- Map with contact card on right side -->
+<div class="relative mb-[100px]">
+  <iframe
+    title="Map"
+    src={site.mapEmbed}
+    loading="lazy"
+    class="block h-[622px] w-full border-0"
+  ></iframe>
+
+  <!-- Card on the right side of the map -->
+  <div class="pointer-events-none px-4 pt-6 lg:absolute lg:inset-0 lg:p-0">
+    <div class="relative mx-auto h-full max-w-[1440px]">
+      <div
+        class="pointer-events-auto mx-auto w-full max-w-[588px] rounded-[16px] bg-white p-[17px] shadow-[0_10px_40px_rgba(0,0,0,0.15)] lg:absolute lg:right-0 lg:top-1/2 lg:mx-0 lg:-translate-y-1/2"
+      >
+        <ContactCards />
+      </div>
+    </div>
+  </div>
+</div>
 </BaseLayout>
