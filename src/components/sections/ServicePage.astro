@@ -1,6 +1,6 @@
 ---
 import type { Service } from '@/data/types';
-import { trustItems, managedItems, steps, comparison } from '@/data/common';
+import {  managedItems, steps, comparison } from '@/data/common';
 import { sectors } from '@/data/home';
 import QuoteHero from './QuoteHero.astro';
 import TrustBar from './TrustBar.astro';
@@ -30,7 +30,7 @@ const lower = name.toLowerCase();
   image={service.image}
   formTitle={`Get Your Free ${name} Quote`}
 />
-<TrustBar items={trustItems} />
+<TrustBar />
 {!office && <ServiceIntro name={name} {...service.intro} />}
 <ProblemsSection
   badge={office ? 'Tired of chasing your cleaner?' : `Is your space due for ${lower}?`}
