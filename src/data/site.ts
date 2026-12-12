@@ -9,8 +9,8 @@ export const site = {
   vatRate: 0.19,
   mapEmbed: 'https://www.google.com/maps?q=Limassol,Cyprus&output=embed',
   ratings: [
-    { brand: 'Google', score: '4.9', icon: 'simple-icons:google' },
-    { brand: 'Facebook', score: '5.0', icon: 'simple-icons:facebook' },
+    { brand: 'Google', score: '4.9', icon: '/images/icons/google.png' },
+    { brand: 'Facebook', score: '5.0', icon: '/images/icons/Bfacebook.png' },
   ],
   areas: ['Agios Tychon', 'Germasogeia', 'Pyrgos', 'Agios Athanasios', 'Kato Polemidia', 'Neapolis', 'Linopetra', 'Mesa Geitonia'],
   countries: ['Cyprus', 'Greece', 'United Kingdom'],

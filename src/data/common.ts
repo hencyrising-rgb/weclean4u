@@ -1,7 +1,11 @@
 import type { Item } from './types';
 
 const items = (rows: [string, string, string][]): Item[] =>
-  rows.map(([icon, title, text]) => ({ icon, title, text }));
+  rows.map(([icon, title, text]) => ({
+    icon: `/images/icons/${icon.replace(/^lucide:/, '').replace(/\//g, '-')}.png`,
+    title,
+    text,
+  }));
 
 
 export const managedItems = items([

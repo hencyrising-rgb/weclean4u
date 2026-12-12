@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/common/Section.astro';
 import Button from '@/components/common/Button.astro';
@@ -27,14 +26,14 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
         <p class="text-2xl font-semibold text-primary">{formatPrice(product.price)}</p>
         <div class="flex flex-wrap items-center gap-4">
           <QuantityControl />
-          <Button href="/cart" size="lg"><Icon name="lucide:shopping-cart" class="size-5" />Add to Cart</Button>
+          <Button href="/cart" size="lg"><img src="/images/icons/shopping-cart.png" alt="" loading="lazy" class="size-5" />Add to Cart</Button>
         </div>
         <span class="rounded-lg border border-line px-4 py-2 text-sm">{product.category}</span>
       </div>
     </div>
 
     <div class="mt-12 rounded-xl border border-line">
-      <h2 class="flex items-center gap-2 border-b border-line bg-soft px-6 py-3 text-sm font-medium text-primary"><Icon name="lucide:file-text" class="size-4" />Product Description</h2>
+      <h2 class="flex items-center gap-2 border-b border-line bg-soft px-6 py-3 text-sm font-medium text-primary"><img src="/images/icons/file-text.png" alt="" loading="lazy" class="size-4" />Product Description</h2>
       <div class="p-6"><h3 class="mb-3 text-2xl font-semibold text-navy">{product.name}</h3><p class="text-sm leading-7">{product.description}</p></div>
     </div>
 

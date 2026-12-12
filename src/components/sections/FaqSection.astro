@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import Section from '@/components/common/Section.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
 import type { Faq } from '@/data/types';
@@ -14,7 +13,7 @@ const { subtitle, items } = Astro.props as { subtitle: string; items: Faq[] };
         <details class="group border-b border-line py-4">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-navy [&::-webkit-details-marker]:hidden">
             {f.q}
-            <Icon name="lucide:chevron-down" class="size-4 shrink-0 transition group-open:rotate-180" />
+            <img src="/images/icons/chevron-down.png" alt="" loading="lazy" class="size-4 shrink-0 transition group-open:rotate-180" />
           </summary>
           <p class="mt-3 text-sm">{f.a}</p>
         </details>

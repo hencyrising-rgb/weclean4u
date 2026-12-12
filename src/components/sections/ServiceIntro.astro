@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import Section from '@/components/common/Section.astro';
 import Badge from '@/components/common/Badge.astro';
 import Button from '@/components/common/Button.astro';
@@ -12,10 +11,10 @@ const { name, paragraphs, bullets, images } = Astro.props;
   <div class="grid items-center gap-10 lg:grid-cols-2">
     <div class="flex flex-col items-start gap-5">
       <Badge>Give your space a fresh start</Badge>
-      <h2 class="text-3xl font-semibold text-navy md:text-4xl"><RichTitle text={`What is *${name}*?`} /></h2>
+      <h2 class="text-3xl font-semibold text-navy md:text-4xl"><RichTitle text={`What is a *${name}* Service?`} /></h2>
       {paragraphs.map((p) => <p class="text-sm leading-7">{p}</p>)}
       <ul class="flex flex-col gap-2 text-sm">
-        {bullets.map((b) => <li class="flex gap-2"><Icon name="lucide:check" class="mt-0.5 size-4 shrink-0 text-primary" />{b}</li>)}
+        {bullets.map((b) => <li class="flex gap-2"><img src="/images/icons/check.png" alt="" loading="lazy" class="mt-0.5 size-4 shrink-0 text-primary" />{b}</li>)}
       </ul>
       <Button href="#quote" variant="secondary">Book A Service</Button>
     </div>

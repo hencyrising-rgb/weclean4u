@@ -13,7 +13,7 @@ const subtotal = cart.reduce((sum, i) => sum + i.product.price * i.qty, 0);
 const vat = subtotal * site.vatRate;
 ---
 <BaseLayout title="Checkout">
-  <Section>
+  <Section class='!pt-[90px]'>
     <h1 class="text-4xl font-semibold text-navy">Checkout</h1>
     <p class="mb-8 mt-2 text-sm"><a href="/">Home</a> &gt; Checkout</p>
 

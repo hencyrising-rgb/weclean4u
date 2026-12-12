@@ -8,11 +8,9 @@ import RichTitle from '@/components/common/RichTitle.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import Testimonials from '@/components/sections/Testimonials.astro';
 import ContactSection from '@/components/sections/ContactSection.astro';
-import { services, sliderOrder } from '@/data/services';
+import { services } from '@/data/services';
 
-const orderedServices = sliderOrder
-  .map((slug) => services.find((service) => service.slug === slug))
-  .filter((service) => service !== undefined);
+const orderedServices = services;
 ---
 <BaseLayout title="Cleaning Services in Limassol">
   <PageHero eyebrow="Our services" title="Full Cleaning Services in Limassol" text="WeClean4U offers trusted cleaning services across Limassol, delivering spotless results for homes and businesses of all sizes. From deep cleans to regular maintenance, we handle it all, so you don't have to!" cta="Get started now" image="/images/background3.png" class='max-w-[874px]' />

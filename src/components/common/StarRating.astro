@@ -1,8 +1,7 @@
 ---
-import { Icon } from 'astro-icon/components';
 interface Props { count?: number; class?: string }
 const { count = 5, class: className = 'size-4' } = Astro.props;
 ---
 <span class="flex text-secondary">
-  {Array.from({ length: count }).map(() => <Icon name="lucide:star" class:list={['fill-current', className]} />)}
+  {Array.from({ length: count }).map(() => <img src="/images/icons/star.png" alt="" loading="lazy" class:list={['fill-current', className]} />)}
 </span>

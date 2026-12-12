@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/common/Section.astro';
 import Button from '@/components/common/Button.astro';
@@ -37,7 +36,7 @@ const vat = subtotal * site.vatRate;
             <span class="text-sm font-medium text-primary">{formatPrice(product.price)}</span>
             <QuantityControl value={qty} />
             <span class="text-sm font-medium text-primary">{formatPrice(product.price * qty)}</span>
-            <button type="button" aria-label="Remove" class="grid size-10 place-items-center rounded-lg border border-line text-primary"><Icon name="lucide:trash-2" class="size-4" /></button>
+            <button type="button" aria-label="Remove" class="grid size-10 place-items-center rounded-lg border border-line text-primary"><img src="/images/icons/trash-2.png" alt="" loading="lazy" class="size-4" /></button>
           </div>
         ))}
         <div class="flex items-center justify-between p-6">

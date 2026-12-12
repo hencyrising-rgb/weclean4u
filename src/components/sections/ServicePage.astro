@@ -1,6 +1,6 @@
 ---
 import type { Service } from '@/data/types';
-import {  managedItems, steps, comparison } from '@/data/common';
+import { managedItems, steps, comparison } from '@/data/common';
 import { sectors } from '@/data/home';
 import QuoteHero from './QuoteHero.astro';
 import TrustBar from './TrustBar.astro';
@@ -15,53 +15,78 @@ import ServicesSlider from './ServicesSlider.astro';
 import Testimonials from './Testimonials.astro';
 import FaqSection from './FaqSection.astro';
 
-/** One template for the office page and every service page. Content comes from data/. */
-interface Props { service: Service; office?: boolean }
-const { service, office = false } = Astro.props;
-const { name } = service;
-const lower = name.toLowerCase();
+/**
+ * ONE template for all 13 service pages.
+ * Every word comes from src/data/services.ts.
+ * Only the office page is different: no intro, a sectors section and another order.
+ */
+interface Props { service: Service }
+const { service } = Astro.props;
+
+const { name, problems, included, managed } = service;
+const short = service.shortName ?? name;
+const office = service.variant === 'office';
+const stepList = service.steps ?? steps;
+const compareRows = service.comparison ?? comparison;
 ---
+
 <QuoteHero
   eyebrow={`${name} · Limassol, Cyprus`}
   title={service.heroTitle}
   text={service.heroText}
   cta={service.heroCta}
   bullets={service.heroBullets}
-  image={service.image}
+  image={service.heroImage}
   formTitle={`Get Your Free ${name} Quote`}
 />
+
 <TrustBar />
-{!office && <ServiceIntro name={name} {...service.intro} />}
+
+{service.intro && <ServiceIntro name={name} {...service.intro} />}
+
 <ProblemsSection
-  badge={office ? 'Tired of chasing your cleaner?' : `Is your space due for ${lower}?`}
-  title={`Common *${name}* Problems`}
-  subtitle={`If your Limassol space has dealt with any of these, our service was built to fix them.`}
-  items={service.problems}
+  badge={problems.badge}
+  title={`Common *${short}* Problems`}
+  subtitle={problems.subtitle}
+  items={problems.items}
 />
+
 <IncludedSection
-  badge="The everyday details, taken care of"
+  badge={included.badge}
   title={`What's Included in Our *${name}*`}
-  subtitle="A cleaner, healthier and more productive space. Every checklist is built around your needs."
-  items={service.included}
+  subtitle={included.subtitle}
+  items={included.items}
 />
+
 <ManagedSection
-  badge="A service, a system, peace of mind."
-  title={`A Managed *${name}* Service, Not Just a Cleaner`}
-  subtitle="A structured, hands-off service, so you never have to supervise the cleaning yourself."
-  items={managedItems}
+  badge={managed.badge}
+  title={`A Managed *${short}* Service, Not Just a Cleaner`}
+  subtitle={managed.subtitle}
+  items={managed.items ?? managedItems}
 />
+
 {office ? (
   <>
-    <ComparisonSection rows={comparison} />
-    <SectorsSection badge="Who we clean for" title="*Office Cleaning* for Every Kind of ~Limassol Business~" subtitle="Your checklist is built around how your office is used. These are the sectors we set up most often." items={sectors} />
-    <HowItWorks steps={steps} />
+    <ComparisonSection rows={compareRows} />
+    <SectorsSection
+      badge="Who we clean for"
+      title="*Office Cleaning* for Every Kind of ~Limassol Business~"
+      subtitle="Your checklist is built around how your office is used. These are the sectors we set up most often."
+      items={sectors}
+    />
+    <HowItWorks steps={stepList} />
   </>
 ) : (
   <>
-    <HowItWorks steps={steps} />
-    <ComparisonSection rows={comparison} />
+    <HowItWorks steps={stepList} />
+    <ComparisonSection rows={compareRows} />
     <ServicesSlider />
   </>
 )}
+
 <Testimonials />
-<FaqSection subtitle={`Quick answers to common questions about ${lower} in Limassol.`} items={service.faqs} />
+
+<FaqSection
+  subtitle={service.faqSubtitle ?? `Find answers to common questions about our professional ${name} services.`}
+  items={service.faqs}
+/>
