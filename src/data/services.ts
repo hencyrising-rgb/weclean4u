@@ -588,6 +588,7 @@ export const services: Service[] = [
     ...base('disinfection-services'),
     name: 'Disinfection Services',
     shortName: 'Disinfection',
+    hideInSlider: true,
     heroTitle: 'Professional *Disinfection Services* in Limassol',
     heroText:
       'Keep your home or workplace cleaner with professional disinfection services targeting high-touch surfaces and frequently used areas.',

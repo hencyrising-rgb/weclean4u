@@ -29,7 +29,8 @@ export interface Service {
   name: string;               // used in headings: "What's Included in Our *{name}*"
   shortName?: string;         // used in "Common *{shortName}* Problems" and "A Managed *{shortName}* Service" (defaults to name)
   image: string;              // card / slider thumbnail
-  heroImage: string;          // hero background, different on every page
+  heroImage: string;  
+  hideInSlider?: boolean;        // hero background, different on every page
   variant?: 'office';         // only the office page sets this
 
   heroTitle: string;          // *blue words*  ~orange words~

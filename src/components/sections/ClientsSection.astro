@@ -32,13 +32,12 @@ const { items = defaultItems } = Astro.props as { items?: Client[] };
       <div class="swiper-wrapper">
         {items.map((c) => (
           <div class="swiper-slide !h-[90px] !w-[140px] md:!h-[120px] md:!w-[190px] xl:!h-[160px] xl:!w-[230px]">
-            <div class="flex h-full w-full items-center justify-center rounded-[12px] border border-line bg-[linear-gradient(146.52deg,#F6FCFF_0%,#E9F2F8_100%)] p-4 md:p-6 xl:px-8 xl:py-[50px]">
+            <div class="flex h-full w-full items-center justify-center rounded-[12px] border border-line bg-[linear-gradient(146.52deg,#F6FCFF_0%,#E9F2F8_100%)]">
               <img
                 src={c.image}
                 alt={c.name}
                 loading="lazy"
                 draggable="false"
-                class="max-h-full max-w-full object-contain"
               />
             </div>
           </div>
