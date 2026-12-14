@@ -1,0 +1,54 @@
+---
+import Badge from './Badge.astro';
+import RichTitle from './RichTitle.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  layout?: 'centered' | 'split';
+}
+
+const { eyebrow, title, text, layout = 'centered' } = Astro.props;
+const split = layout === 'split';
+---
+
+<div
+  class:list={[
+    'flex flex-col',
+    split
+      ? 'items-start text-white max-w-[652px]'
+      : 'items-center text-center',
+  ]}
+>
+  {eyebrow && (
+    <Badge dark>
+      <slot name="badge-icon" />
+      {eyebrow}
+    </Badge>
+  )}
+
+  <h1
+    class:list={[
+      split
+        ? 'mt-[20px] text-4xl font-semibold leading-[40px] md:text-[42px] md:leading-[62px]'
+        : 'mt-[30px] text-4xl leading-[40px] font-semibold md:text-5xl md:leading-[64px]',
+    ]}
+  >
+    <RichTitle text={title} />
+  </h1>
+
+  {text && (
+    <p
+      class:list={[
+        split
+          ? 'mt-[15px] mb-[45px] text-sm leading-[28px] text-[#B6B8BB] md:text-base'
+          : 'text-sm leading-[28px] text-[#B6B8BB] md:text-base',
+      ]}
+    >
+      {text}
+    </p>
+  )}
+
+  <slot />
+</div>

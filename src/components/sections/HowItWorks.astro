@@ -5,7 +5,7 @@ import Card from '@/components/common/Card.astro';
 
 const { steps } = Astro.props as { steps: { title: string; text: string }[] };
 ---
-<Section>
+<Section class='pb-[48px] md:pb-[110px]'>
   <SectionHeading badge="Let's get started" title="How It *Works*" subtitle="From first message to first clean in 3 simple steps." />
   <div class="grid gap-[40px] md:grid-cols-3">
     {steps.map((s, i) => (
@@ -13,7 +13,7 @@ const { steps } = Astro.props as { steps: { title: string; text: string }[] };
         <span class="inline-flex w-fit items-center rounded-[60px] bg-white px-[20px] py-[10px] text-[#68A5C4] text-[14px] leading-[14px]">
   Step {i + 1}
 </span>
-        <h3 class="mt-[20px] font-semibold text-navy text-[16px] md:text-[20px]">{s.title}</h3>
+        <h3 class="mt-[20px] font-semibold text-navy text-[16px] md:text-[20px] md:leading-[20px]">{s.title}</h3>
         <p class=" mt-[15px] text-sm md:text-base md:leading-[28px] text-[#555861]">{s.text}</p>
       </Card>
     ))}

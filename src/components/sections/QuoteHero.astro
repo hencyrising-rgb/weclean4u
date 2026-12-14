@@ -2,7 +2,7 @@
 import Container from "@/components/common/Container.astro";
 import Badge from "@/components/common/Badge.astro";
 import Button from "@/components/common/Button.astro";
-import RichTitle from "@/components/common/RichTitle.astro";
+import HeroSectionHeading from "@/components/common/HeroSectionHeading.astro";
 import QuoteForm from "@/components/common/QuoteForm.astro";
 
 interface Props {
@@ -68,12 +68,7 @@ const {
         </svg>
         {eyebrow}
       </Badge>
-      <h1 class="mt-[20px] text-4xl font-semibold leading-[40px] md:leading-[62px] md:text-[42px]">
-        <RichTitle text={title} />
-      </h1>
-      <p class="mt-[15px] mb-[45px] text-sm text-[#B6B8BB] md:text-base leading-[28px]">
-        {text}
-      </p>
+      <HeroSectionHeading title={title} text={text} layout="split">
       {cta && (
         <Button href="#quote" variant="secondary">
           {cta} 
@@ -111,6 +106,7 @@ const {
           </li>
         ))}
       </ul>
+      </HeroSectionHeading>
     </div>
     <QuoteForm
       title={formTitle}

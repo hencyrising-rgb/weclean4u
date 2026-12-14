@@ -15,40 +15,87 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
   <Section class="!pt-[48px] pb-[48px] md:!pt-[70px] md:pb-[90px]">
     <div class="grid gap-[20px] lg:grid-cols-2">
       <div>
-        <div class="flex aspect-[1.18] w-full items-center justify-center rounded-[10px] border border-[#E2E8F0] bg-white p-[24px]">
-          <img src={product.image} alt={product.name} class="h-full w-full object-contain" />
+        <div class="flex aspect-[1.18] w-[710px] h-[562px] items-center justify-center rounded-[9px] border border-[#E2E8F0] bg-white p-[30px]">
+          <img data-product-main-image src={product.image} alt={product.name} class="h-full w-full object-contain" />
         </div>
-        <div class="mt-[20px] grid grid-cols-3 gap-[20px]">
-          {[1, 2, 3].map(() => (
-            <div class="flex aspect-square items-center justify-center rounded-[10px] border border-line bg-white p-[16px]">
-              <img src={product.image} alt="" loading="lazy" class="h-full w-full object-contain" />
-            </div>
-          ))}
+       <div data-product-gallery class="mt-[20px] w-full min-w-0">
+  <div class="product-thumbnail-swiper swiper w-full overflow-hidden">
+    <div class="swiper-wrapper">
+      {[1, 2, 3, 4, 5, 6].map((index) => (
+        <div class="swiper-slide !h-auto !w-[223px]">
+          <button
+            type="button"
+            data-gallery-image={product.image}
+            aria-label={`Show product image ${index}`}
+            aria-pressed={index === 1 ? 'true' : 'false'}
+            class:list={[
+              'flex h-[150px] w-full items-center justify-center rounded-[10px] border bg-white p-[10px] transition-colors',
+              index === 1 ? 'border-primary' : 'border-line',
+            ]}
+          >
+            <img
+              src={product.image}
+              alt=""
+              loading="lazy"
+              class="h-full w-full object-contain"
+            />
+          </button>
         </div>
-      </div>
+      ))}
+    </div>
+  </div>
 
-      <div data-product-detail class="h-fit rounded-[10px] border border-line p-[24px]">
-        <h1 class="max-w-[430px] text-[20px] leading-[24px] font-semibold text-navy">{product.name}</h1>
-        <p class="mt-[14px] max-w-[480px] text-[11px] leading-[18px] text-body">
+  
+</div>
+      </div>
+      <div data-product-detail data-product-slug={product.slug} class="h-fit rounded-[10px] border border-line p-[30px]">
+        <h1 class=" text-[20px] md:leading-[42px] md:text-[36px] font-semibold text-navy">{product.name}</h1>
+        <p class="mt-[20px]  text-[11px] md:text-base md:leading-[30px] text-body">
           {product.description}
         </p>
-        <p class="mt-[12px] text-[16px] leading-[16px] font-semibold text-primary">{formatPrice(product.price)}</p>
-        <div class="mt-[20px] flex items-center gap-[12px]">
-          <div data-product-quantity-control class="flex h-[48px] w-[130px] items-center justify-around rounded-full border border-line px-[10px]">
-            <button type="button" data-product-quantity-action="decrease" aria-label="Decrease" class="grid size-[28px] place-items-center text-[18px] text-navy">−</button>
-            <span data-product-quantity-value class="w-[24px] text-center text-[14px] font-medium text-navy">1</span>
-            <button type="button" data-product-quantity-action="increase" aria-label="Increase" class="grid size-[28px] place-items-center text-[18px] text-navy">+</button>
-          </div>
-          <a href="/cart" data-cart-add={product.slug} data-cart-add-quantity class="inline-flex h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[13px] font-medium text-white transition hover:bg-primary/90">
+        <p class="mt-[20px] text-[16px] md:text-[28px] md:leading-[30px] font-semibold text-primary">{formatPrice(product.price)}</p>
+        <div class="mt-[40px] flex items-center gap-[18px]">
+         
+<div
+  data-product-quantity-control
+  class="flex h-[68px] w-[206px] items-center justify-between rounded-full border border-[#E5E5E5] bg-white px-[20px]"
+>
+  <button
+    type="button"
+    data-product-quantity-action="decrease"
+    aria-label="Decrease quantity"
+    class="flex size-[20px] shrink-0 items-center justify-center text-[22px] leading-none font-normal text-[#70787D] transition-colors hover:text-navy"
+  >
+    −
+  </button>
+
+  <span
+    data-product-quantity-value
+    class="w-[24px] text-center text-[26px] leading-none font-medium text-[#101828]"
+  >
+    1
+  </span>
+
+  <button
+    type="button"
+    data-product-quantity-action="increase"
+    aria-label="Increase quantity"
+    class="flex size-[20px] shrink-0 items-center justify-center text-[22px] leading-none font-normal text-[#70787D] transition-colors hover:text-navy"
+  >
+    +
+  </button>
+</div>
+
+          <button type="button" data-cart-add={product.slug} class="inline-flex h-[68px] flex-1 items-center justify-center gap-[12px] rounded-[150px] bg-primary px-6 text-[13px] md:text-[21px] leading-[30px] font-medium text-white transition hover:bg-primary/90">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="9" cy="20" r="1"></circle>
               <circle cx="19" cy="20" r="1"></circle>
               <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H7"></path>
             </svg>
             Add to Cart
-          </a>
+          </button>
         </div>
-        <span class="mt-[18px] inline-flex rounded-[8px] border border-line px-[14px] py-[8px] text-[12px] leading-[12px] text-body">
+        <span class="mt-[40px] inline-flex rounded-[10px] border border-line px-[20px] py-[6px] text-[18px] text-body">
           {product.category}
         </span>
       </div>
@@ -62,17 +109,21 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
         </svg>
         Product Description
       </h2>
-      <div class="px-[20px] py-[20px]">
-        <h3 class="text-[14px] leading-[18px] font-semibold text-navy">{product.name}</h3>
-        <p class="mt-[10px] text-[11px] leading-[22px] text-body">
-          Clean, hygienic spaces start with dependable equipment and well-designed consumables. This professional product is made for everyday use in commercial washrooms, kitchens, offices, and high-traffic facilities.
-        </p>
-        <ul class="mt-[10px] space-y-[6px] text-[11px] leading-[18px] text-body">
-          <li>Ideal for commercial washrooms and high-traffic areas.</li>
-          <li>Durable construction for reliable, long-term service.</li>
-          <li>Easy to refill and simple to maintain for your cleaning team.</li>
-          <li>Designed for a clean, professional appearance.</li>
-        </ul>
+      <div class="p-[30px]">
+        <h3 class="text-[14px] md:text-[34px] md:leading-[32px] font-semibold text-navy">{product.name}</h3>
+       <p class="mt-[20px] text-[16px] leading-[30.39px] font-normal text-[#555861]">
+  Toilet paper dispenser of Elegance, manufactured by Losdi in ABS, makes it a very resistant dispenser with anti-vandalism features.
+  <br /><br />
+  Ideal for toilets with high and intense traffic.
+  <br /><br />
+  Jumbo Toilet Paper Dispenser of Elegance Line, with polyvalent design, fits any space.
+  <br /><br />
+  It has an standard security Losdi key supplied with the product.
+  <br /><br />
+  It presents easy cleaning due to its curved shapes, without sharp edges.
+  <br /><br />
+  Losdi paper dispensers can be found in hotels, restaurants, hospitals, canteens, kitchens, service stations, petrol stations, clinics, offices, etc.
+</p>
       </div>
     </div>
 
@@ -82,3 +133,59 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
     </div>
   </Section>
 </BaseLayout>
+
+<script>
+  import Swiper from 'swiper';
+  import { Navigation } from 'swiper/modules';
+  import 'swiper/css';
+
+  const gallery = document.querySelector<HTMLElement>(
+    '[data-product-gallery]'
+  );
+
+  const mainImage = document.querySelector<HTMLImageElement>(
+    '[data-product-main-image]'
+  );
+
+  if (gallery && mainImage) {
+    new Swiper(
+      gallery.querySelector('.product-thumbnail-swiper')!,
+      {
+        modules: [Navigation],
+
+        slidesPerView: 'auto',
+        spaceBetween: 20,
+
+        speed: 500,
+        watchOverflow: true,
+
+        navigation: {
+          prevEl: gallery.querySelector('[data-gallery-prev]'),
+          nextEl: gallery.querySelector('[data-gallery-next]'),
+        },
+      }
+    );
+
+    gallery
+      .querySelectorAll<HTMLButtonElement>('[data-gallery-image]')
+      .forEach((thumbnail) => {
+        thumbnail.addEventListener('click', () => {
+          const image = thumbnail.dataset.galleryImage;
+
+          if (!image) return;
+
+          mainImage.src = image;
+
+          gallery
+            .querySelectorAll<HTMLButtonElement>('[data-gallery-image]')
+            .forEach((item) => {
+              const selected = item === thumbnail;
+
+              item.setAttribute('aria-pressed', String(selected));
+              item.classList.toggle('border-primary', selected);
+              item.classList.toggle('border-line', !selected);
+            });
+        });
+      });
+  }
+</script>

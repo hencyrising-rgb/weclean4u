@@ -14,12 +14,16 @@ const { title, description = site.description } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <title>{title} | {site.name}</title>
-  </head>
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <title>{title} | {site.name}</title>
+</head>
   <body>
     <TopBar />
     <Header />
@@ -90,38 +94,77 @@ const { title, description = site.description } = Astro.props;
         document.querySelectorAll<HTMLElement>('[data-cart-products-label]').forEach((label) => {
           label.textContent = `${itemCount} ${itemCount === 1 ? 'Product' : 'Products'}`;
         });
+        document.querySelectorAll<HTMLElement>('[data-order-count]').forEach((label) => {
+          label.textContent = `${itemCount} ${itemCount === 1 ? 'Item' : 'Items'} in Your Order`;
+        });
+        document.querySelectorAll<HTMLElement>('[data-product-detail]').forEach((detail) => {
+          const slug = detail.dataset.productSlug;
+          const item = cart.find((entry) => entry.slug === slug);
+          const value = detail.querySelector<HTMLElement>('[data-product-quantity-value]');
+          if (value) value.textContent = String(item?.quantity ?? 0);
+        });
 
         const rows = document.querySelector<HTMLElement>('[data-cart-items]');
-        if (!rows) return;
-
-        rows.innerHTML = cart.map(({ slug, quantity }) => {
-          const product = productBySlug.get(slug)!;
-          const name = escapeHtml(product.name);
-          const image = escapeHtml(product.image);
-          return `
-            <div class="grid min-h-[112px] items-center gap-[4px] border-b border-line px-[20px] py-[16px] md:grid-cols-[245px_80px_130px_85px_40px]">
-              <div class="flex h-[80px] items-center gap-[14px]">
-                <img src="${image}" alt="${name}" class="size-[76px] shrink-0 rounded-[9px] border border-line object-contain p-[7px]" />
-                <span class="max-w-[135px] text-[14px] leading-[20px] font-medium text-navy">${name}</span>
+        if (rows) {
+          rows.innerHTML = cart.map(({ slug, quantity }) => {
+            const product = productBySlug.get(slug)!;
+            const name = escapeHtml(product.name);
+            const image = escapeHtml(product.image);
+            return `
+              <div class="grid min-h-[112px] items-center gap-[4px] border-b border-line px-[20px] py-[16px] md:grid-cols-[245px_80px_130px_85px_40px]">
+                <div class="flex h-[80px] items-center gap-[14px]">
+                  <img src="${image}" alt="${name}" class="size-[76px] shrink-0 rounded-[9px] border border-line object-contain p-[7px]" />
+                  <span class="max-w-[135px] text-[14px] leading-[20px] font-medium text-navy">${name}</span>
+                </div>
+                <span class="text-[14px] leading-[20px] font-medium text-primary">${formatPrice(product.price)}</span>
+                <div class="flex h-[48px] w-[130px] items-center justify-around rounded-full border border-line px-[10px]">
+                  <button type="button" data-cart-action="decrease" data-cart-slug="${slug}" aria-label="Decrease quantity" class="grid size-[28px] place-items-center text-[18px] text-navy">−</button>
+                  <span class="w-[24px] text-center text-[14px] font-medium text-navy">${quantity}</span>
+                  <button type="button" data-cart-action="increase" data-cart-slug="${slug}" aria-label="Increase quantity" class="grid size-[28px] place-items-center text-[18px] text-navy">+</button>
+                </div>
+                <span class="text-[14px] leading-[20px] font-medium text-primary">${formatPrice(product.price * quantity)}</span>
+                <button type="button" data-cart-action="remove" data-cart-slug="${slug}" aria-label="Remove ${name}" class="grid size-[38px] place-items-center rounded-[9px] border border-line text-primary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path>
+                  </svg>
+                </button>
               </div>
-              <span class="text-[14px] leading-[20px] font-medium text-primary">${formatPrice(product.price)}</span>
-              <div class="flex h-[48px] w-[130px] items-center justify-around rounded-full border border-line px-[10px]">
-                <button type="button" data-cart-action="decrease" data-cart-slug="${slug}" aria-label="Decrease quantity" class="grid size-[28px] place-items-center text-[18px] text-navy">−</button>
-                <span class="w-[24px] text-center text-[14px] font-medium text-navy">${quantity}</span>
-                <button type="button" data-cart-action="increase" data-cart-slug="${slug}" aria-label="Increase quantity" class="grid size-[28px] place-items-center text-[18px] text-navy">+</button>
-              </div>
-              <span class="text-[14px] leading-[20px] font-medium text-primary">${formatPrice(product.price * quantity)}</span>
-              <button type="button" data-cart-action="remove" data-cart-slug="${slug}" aria-label="Remove ${name}" class="grid size-[38px] place-items-center rounded-[9px] border border-line text-primary">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path>
-                </svg>
-              </button>
-            </div>
-          `;
-        }).join('');
+            `;
+          }).join('');
+        }
 
         const emptyMessage = document.querySelector<HTMLElement>('[data-cart-empty]');
         if (emptyMessage) emptyMessage.classList.toggle('hidden', cart.length > 0);
+
+        const checkoutRows = document.querySelector<HTMLElement>('[data-checkout-items]');
+        if (checkoutRows) {
+          checkoutRows.innerHTML = cart.map(({ slug, quantity }) => {
+            const product = productBySlug.get(slug)!;
+            const name = escapeHtml(product.name);
+            const image = escapeHtml(product.image);
+            return `
+              <li class="flex items-center gap-3 border-b border-line py-3 last:border-0">
+                <img src="${image}" alt="${name}" class="size-16 shrink-0 rounded-lg border border-line bg-soft object-contain p-2" />
+                <div class="flex min-w-0 flex-1 flex-col gap-2 text-xs">
+                  <span class="line-clamp-2 font-medium text-navy">${name}</span>
+                  <span class="text-primary">${formatPrice(product.price)}</span>
+                  <div class="flex h-8 w-24 items-center justify-around rounded-full border border-line">
+                    <button type="button" data-cart-action="decrease" data-cart-slug="${slug}" aria-label="Decrease ${name} quantity" class="grid size-7 place-items-center text-navy">−</button>
+                    <span class="text-center font-medium text-navy">${quantity}</span>
+                    <button type="button" data-cart-action="increase" data-cart-slug="${slug}" aria-label="Increase ${name} quantity" class="grid size-7 place-items-center text-navy">+</button>
+                  </div>
+                </div>
+                <button type="button" data-cart-action="remove" data-cart-slug="${slug}" aria-label="Remove ${name}" class="grid size-8 shrink-0 place-items-center rounded-lg border border-line text-primary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path>
+                  </svg>
+                </button>
+              </li>
+            `;
+          }).join('');
+        }
+        const checkoutEmpty = document.querySelector<HTMLElement>('[data-order-empty]');
+        if (checkoutEmpty) checkoutEmpty.classList.toggle('hidden', cart.length > 0);
 
         const subtotal = cart.reduce((total, item) => {
           return total + productBySlug.get(item.slug)!.price * item.quantity;
@@ -129,13 +172,45 @@ const { title, description = site.description } = Astro.props;
         const vat = subtotal * site.vatRate;
         const vatElement = document.querySelector<HTMLElement>('[data-cart-vat]');
         const totalElement = document.querySelector<HTMLElement>('[data-cart-total]');
+        const orderSubtotal = document.querySelector<HTMLElement>('[data-order-subtotal]');
+        const orderVat = document.querySelector<HTMLElement>('[data-order-vat]');
+        const orderTotal = document.querySelector<HTMLElement>('[data-order-total]');
         if (vatElement) vatElement.textContent = formatPrice(vat);
         if (totalElement) totalElement.textContent = formatPrice(subtotal + vat);
+        if (orderSubtotal) orderSubtotal.textContent = formatPrice(subtotal);
+        if (orderVat) orderVat.textContent = formatPrice(vat);
+        if (orderTotal) orderTotal.textContent = formatPrice(subtotal + vat);
       }
 
       function updateCart() {
         saveCart();
         renderCart();
+      }
+
+      function addToCart(slug: string) {
+        if (!productBySlug.has(slug)) return;
+        const existing = cart.find((item) => item.slug === slug);
+        if (existing) existing.quantity += 1;
+        else cart.push({ slug, quantity: 1 });
+        updateCart();
+      }
+
+      function changeCartQuantity(slug: string, change: 1 | -1) {
+        if (!productBySlug.has(slug)) return;
+        const item = cart.find((entry) => entry.slug === slug);
+        if (change > 0) {
+          if (item) item.quantity += 1;
+          else cart.push({ slug, quantity: 1 });
+        } else if (item) {
+          item.quantity -= 1;
+          cart = cart.filter((entry) => entry.quantity > 0);
+        }
+        updateCart();
+      }
+
+      function removeFromCart(slug: string) {
+        cart = cart.filter((entry) => entry.slug !== slug);
+        updateCart();
       }
 
       document.addEventListener('click', (event) => {
@@ -145,35 +220,20 @@ const { title, description = site.description } = Astro.props;
         const addButton = target.closest<HTMLElement>('[data-cart-add]');
         if (addButton) {
           const slug = addButton.dataset.cartAdd;
-          if (!slug || !productBySlug.has(slug)) return;
-          const detail = addButton.closest('[data-product-detail]');
-          const selectedQuantity = detail?.querySelector<HTMLElement>('[data-product-quantity-value]')?.textContent;
-          const quantity = addButton.hasAttribute('data-cart-add-quantity')
-            ? Math.max(1, Number(selectedQuantity) || 1)
-            : 1;
-          const existing = cart.find((item) => item.slug === slug);
-          if (existing) existing.quantity += quantity;
-          else cart.push({ slug, quantity });
-          updateCart();
-
-          if (addButton instanceof HTMLButtonElement) {
-            event.preventDefault();
-          }
+          if (!slug) return;
+          addToCart(slug);
           return;
         }
 
         const productQuantityButton = target.closest<HTMLElement>('[data-product-quantity-action]');
         if (productQuantityButton) {
-          const control = productQuantityButton.closest('[data-product-quantity-control]');
-          const value = control?.querySelector<HTMLElement>('[data-product-quantity-value]');
-          if (value) {
-            const current = Math.max(1, Number(value.textContent) || 1);
-            value.textContent = String(
-              productQuantityButton.dataset.productQuantityAction === 'increase'
-                ? current + 1
-                : Math.max(1, current - 1),
-            );
-          }
+          const detail = productQuantityButton.closest<HTMLElement>('[data-product-detail]');
+          const slug = detail?.dataset.productSlug;
+          if (!slug) return;
+          changeCartQuantity(
+            slug,
+            productQuantityButton.dataset.productQuantityAction === 'increase' ? 1 : -1,
+          );
           return;
         }
 
@@ -187,15 +247,10 @@ const { title, description = site.description } = Astro.props;
         }
 
         const slug = actionButton.dataset.cartSlug;
-        const item = cart.find((entry) => entry.slug === slug);
-        if (!item) return;
-        if (action === 'increase') item.quantity += 1;
-        else if (action === 'decrease') item.quantity -= 1;
-        else if (action === 'remove') {
-          cart = cart.filter((entry) => entry.slug !== slug);
-        }
-        cart = cart.filter((entry) => entry.quantity > 0);
-        updateCart();
+        if (!slug) return;
+        if (action === 'increase') changeCartQuantity(slug, 1);
+        else if (action === 'decrease') changeCartQuantity(slug, -1);
+        else if (action === 'remove') removeFromCart(slug);
       });
 
       window.addEventListener('storage', (event) => {

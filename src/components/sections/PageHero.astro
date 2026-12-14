@@ -1,7 +1,7 @@
 ---
 import Container from '@/components/common/Container.astro';
-import Badge from '@/components/common/Badge.astro';
 import Button from '@/components/common/Button.astro';
+import HeroSectionHeading from '@/components/common/HeroSectionHeading.astro';
 
 interface Props {
   eyebrow: string;
@@ -31,14 +31,9 @@ const {
     'flex flex-col items-center  ',
     className
   ]}>
-    <Badge dark>{eyebrow}</Badge>
-
-    <h1 class="mt-[30px] text-4xl leading-[40px] font-semibold md:leading-[64px] md:text-5xl">{title}</h1>
-
-    {text && <p class="text-sm leading-[28px] text-[#B6B8BB] md:text-base">{text}</p>}
-
-    {cta && <Button href={ctaHref} variant="secondary">{cta}</Button>}
-
-    <slot />
+    <HeroSectionHeading eyebrow={eyebrow} title={title} text={text}>
+      {cta && <Button href={ctaHref} variant="secondary">{cta}</Button>}
+      <slot />
+    </HeroSectionHeading>
   </Container>
 </section>

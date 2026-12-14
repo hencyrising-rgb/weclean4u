@@ -12,10 +12,9 @@ interface Props {
   bullets: string[];
   closing?: string;
   bookLine?: string;
-  images: string[]; 
+  images: string[];
 }
 const { name, badge, paragraphs, bullets, closing, bookLine, images } = Astro.props;
-
 
 const plural = /services$/i.test(name);
 const title = plural
@@ -28,8 +27,11 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong class="fon
 
 const twoImages = images.length > 1;
 
+// LIGHT text (grey): paragraphs
 const para = 'text-[15px] leading-[26px] text-[#555861] xl:text-[16px] xl:leading-[28px]';
-const small = 'text-[14px] leading-[24px] text-[#555861]';
+// DARK text (near-black): bullet lists, closing line, book line
+const paraDark = 'text-[15px] font-medium leading-[26px] text-[#0C111D] xl:text-[16px] xl:leading-[28px]';
+const smallDark = 'text-[14px] leading-[24px] text-[#0C111D]';
 ---
 
 <Section>
@@ -39,12 +41,11 @@ const small = 'text-[14px] leading-[24px] text-[#555861]';
       twoImages ? 'xl:grid-cols-[640fr_770fr]' : 'xl:grid-cols-2 xl:items-center',
     ]}
   >
-   
     <div class="flex flex-col items-start">
       <Badge>{badge}</Badge>
-      <h1 class="mt-[20px] text-[32px] leading-[42px] font-semibold text-[#0C111D] md:text-[38px] md:leading-[52px]">
+      <h2 class="mt-[20px] text-[32px] leading-[42px] font-semibold text-[#0C111D] md:text-[38px] md:leading-[52px]">
         <RichTitle text={title} />
-      </h1>
+      </h2>
 
       <div class="mt-[15px] flex flex-col gap-[20px]">
         {paragraphs.map((p) => <p class={para}>{p}</p>)}
@@ -52,47 +53,49 @@ const small = 'text-[14px] leading-[24px] text-[#555861]';
 
       {!twoImages && (
         <>
-          <ul class="mt-4 flex list-disc flex-col gap-2 pl-5 marker:text-[#0C111D]">
-            {bullets.map((b) => <li class={para} set:html={rich(b)} />)}
+          <ul class="mt-4 flex list-disc flex-col gap-3 pl-5 marker:text-[#0C111D]">
+            {bullets.map((b) => <li class={paraDark} set:html={rich(b)} />)}
           </ul>
           <Button href={site.whatsapp} variant="secondary" class="mt-6">Book A Service</Button>
         </>
       )}
     </div>
 
-    <!-- Row 1 right: image 1 (Figma 770 x 460) / the only image on the one-image layout -->
-    <img
-      src={images[0]}
-      alt={name}
-      loading="lazy"
-      class:list={[
-        'w-full self-start rounded-[15px] object-cover',
-        twoImages ? 'aspect-[770/460]' : 'aspect-[4/3]',
-      ]}
-    />
-
+   
+   {/* Image 1. Two-image layout: 770 x 460 top right. One-image layout: fills the full height of the text block. */}
+<img
+  src={images[0]}
+  alt={name}
+  loading="lazy"
+  class:list={[
+    'w-full rounded-[14px] object-cover',
+    twoImages
+      ? 'aspect-[770/460] self-start'
+      : 'aspect-[770/593] self-start',
+  ]}
+/>
     {twoImages && (
       <>
-        <!-- Row 2 left: image 2 (Figma 640 x 386). Below xl it moves under the text block. -->
+        {/* Row 2 left: image 2 (Figma 640 x 386). Below xl it moves under the text block. */}
         <img
           src={images[1]}
           alt={name}
           loading="lazy"
-          class="order-last aspect-[640/386] w-full self-start rounded-[15px] object-cover xl:order-none"
+          class="order-last aspect-[640/386] w-full self-start rounded-[14px] object-cover xl:order-none"
         />
 
-        <!-- Row 2 right: What's Included? -->
+        {/* Row 2 right: What's Included? */}
         <div class="flex flex-col items-start">
           <h3 class="text-[22px] font-medium leading-[32px] text-[#0C111D] xl:text-[26px] xl:leading-[36px]">
             What’s Included?
           </h3>
 
           <ul class="mt-[20px] flex list-disc flex-col gap-3 pl-5 marker:text-[#0C111D] xl:gap-[14px]">
-            {bullets.map((b) => <li class={small} set:html={rich(b)} />)}
+            {bullets.map((b) => <li class={smallDark} set:html={rich(b)} />)}
           </ul>
 
-          {closing && <p class:list={[small, 'mt-5']} set:html={rich(closing)} />}
-          {bookLine && <p class:list={[small, 'mt-3 font-medium text-[#0C111D]']}>{bookLine}</p>}
+          {closing && <p class:list={[smallDark, 'mt-5']} set:html={rich(closing)} />}
+          {bookLine && <p class:list={[smallDark, 'mt-3 font-medium']}>{bookLine}</p>}
 
           <Button href={site.whatsapp} variant="secondary" class="mt-5">Book A Service</Button>
         </div>

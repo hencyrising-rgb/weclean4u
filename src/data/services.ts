@@ -123,8 +123,8 @@ included: {
       items: list([
         ['/images/services/deep-cleaning/built-up-dirt.png', 'Built-Up Dirt', 'Remove accumulated dirt and grime from frequently used areas.'],
         ['/images/services/deep-cleaning/hidden-dust.png', 'Hidden Dust', 'Clean overlooked spaces where dust and debris build up.'],
-        ['/images/services/deep-cleaning/grease-and-stains.png', 'Grease & Stains', 'Target stubborn grease, marks, and difficult surface stains.'],
-        ['/images/services/deep-cleaning/hard-to-reach-areas.png', 'Hard-to-Reach Areas', 'Thorough cleaning for corners, edges, and often-missed spaces.'],
+        ['/images/services/deep-cleaning/hard-to-reach-areas.png', 'Grease & Stains', 'Target stubborn grease, marks, and difficult surface stains.'],
+        ['/images/services/deep-cleaning/grease-and-stains.png', 'Hard-to-Reach Areas', 'Thorough cleaning for corners, edges, and often-missed spaces.'],
         ['/images/services/deep-cleaning/lack-of-time.png', 'Lack of Time', 'Get a complete clean without spending your valuable time.'],
       ]),
     },

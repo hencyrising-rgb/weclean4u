@@ -1,8 +1,8 @@
 export const sectors = [
-  { image: '/images/sectors/law.jpg', title: 'Law & accounting firms', text: 'Client-facing, document-heavy offices need a cleaning team you can trust with access and paperwork.' },
-  { image: '/images/sectors/medical.jpg', title: 'Medical & dental clinics', text: 'Patients judge a clinic by its waiting room and washroom before they meet you.' },
-  { image: '/images/sectors/coworking.jpg', title: 'Co-working & shared offices', text: 'Dozens of people share the same kitchen and meeting rooms. Cleaning has to be frequent, visible and predictable.' },
-  { image: '/images/sectors/fintech.jpg', title: 'Shipping, forex & fintech', text: 'Multi-floor offices with international teams need cleaning that works around trading hours and visiting clients.' },
+  { image: '/images/services/office-cleaning/law-accounting-firms.png', title: 'Law & accounting firms', text: 'Client-facing, document-heavy offices need a cleaning team you can trust with access and paperwork.' },
+  { image: '/images/services/office-cleaning/medical-dental-clinics.png', title: 'Medical & dental clinics', text: 'Patients judge a clinic by its waiting room and washroom before they meet you. Tell us which areas are in scope; clinical rooms are agreed separately.' },
+  { image: '/images/services/office-cleaning/coworking-shared-offices.png', title: 'Co-working & shared offices', text: 'Dozens of people share the same kitchen and meeting rooms. Cleaning has to be frequent, visible and predictable.' },
+  { image: '/images/services/office-cleaning/shipping-forex-fintech.png', title: 'Shipping, forex & fintech', text: 'Multi-floor offices with international teams need cleaning that works around trading hours and visiting clients.' },
 ];
 
 /** [benefit, WeClean4U has it, standard companies have it] */
