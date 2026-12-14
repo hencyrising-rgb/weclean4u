@@ -3,23 +3,81 @@ import Section from '@/components/common/Section.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
 
 const { rows } = Astro.props as { rows: string[][] };
-const cell = 'flex h-16 items-center gap-2 border-b border-line px-4 text-sm last:border-0';
+
+/* Icon paths from Figma (one source of truth) */
+const chevronPath =
+  'M13.8541 8.31959L6.07808 0.559822C5.89824 0.380203 5.65815 0.28125 5.40216 0.28125C5.14616 0.28125 4.90608 0.380203 4.72623 0.559822L4.15358 1.13114C3.78096 1.50342 3.78096 2.10849 4.15358 2.4802L10.6833 8.99638L4.14634 15.5198C3.96649 15.6994 3.86719 15.9389 3.86719 16.1942C3.86719 16.4498 3.96649 16.6892 4.14634 16.869L4.71899 17.4402C4.89898 17.6198 5.13892 17.7188 5.39491 17.7188C5.65091 17.7188 5.89099 17.6198 6.07084 17.4402L13.8541 9.67332C14.0344 9.49314 14.1334 9.25256 14.1328 8.99681C14.1334 8.74007 14.0344 8.49963 13.8541 8.31959Z';
+
+const checkCirclePath =
+  'M10.1933 0C12.9135 0.0503055 15.5057 1.19148 17.4121 3.17794C19.3184 5.1644 20.3866 7.83736 20.3866 10.6216C20.3866 13.4058 19.3184 16.0788 17.4121 18.0653C15.5057 20.0517 12.9135 21.1929 10.1933 21.2432C7.47303 21.1929 4.88082 20.0517 2.97446 18.0653C1.0681 16.0788 0 13.4058 0 10.6216C0 7.83736 1.0681 5.1644 2.97446 3.17794C4.88082 1.19148 7.47303 0.0503055 10.1933 0ZM8.0378 14.072L5.49597 11.4684C5.28791 11.2548 5.17108 10.9654 5.17108 10.6638C5.17108 10.3622 5.28791 10.0728 5.49597 9.85916C5.70509 9.64645 5.98796 9.52706 6.28281 9.52706C6.57766 9.52706 6.86053 9.64645 7.06965 9.85916L8.86023 11.6939L13.3169 7.13309C13.5257 6.92017 13.8084 6.80062 14.1032 6.80062C14.3979 6.80062 14.6807 6.92017 14.8894 7.13309C15.0972 7.3469 15.2139 7.63619 15.2139 7.93774C15.2139 8.23928 15.0972 8.52857 14.8894 8.74238L9.64537 14.109C9.53891 14.2173 9.41216 14.3026 9.27272 14.3596C9.13328 14.4167 8.98401 14.4443 8.83389 14.4408C8.68376 14.4374 8.53586 14.4029 8.39906 14.3395C8.26227 14.2761 8.13939 14.1851 8.0378 14.072Z';
+const checkMarkPath =
+  'M8.03786 14.0721L5.49603 11.4686C5.28797 11.2549 5.17114 10.9656 5.17114 10.664C5.17114 10.3623 5.28797 10.073 5.49603 9.85933C5.70515 9.64662 5.98802 9.52722 6.28287 9.52722C6.57772 9.52722 6.86059 9.64662 7.06971 9.85933L8.86029 11.694L13.317 7.13326C13.5257 6.92034 13.8085 6.80078 14.1032 6.80078C14.398 6.80078 14.6807 6.92034 14.8895 7.13326C15.0973 7.34707 15.2139 7.63635 15.2139 7.9379C15.2139 8.23945 15.0973 8.52873 14.8895 8.74254L9.64543 14.1091C9.53897 14.2175 9.41222 14.3028 9.27278 14.3598C9.13334 14.4168 8.98407 14.4444 8.83395 14.441C8.68382 14.4375 8.53592 14.4031 8.39912 14.3397C8.26232 14.2763 8.13945 14.1853 8.03786 14.0721Z';
+
+const crossPath =
+  'M12 1C18.0656 1 23 5.93436 23 12C23 18.0656 18.0656 23 12 23C5.93436 23 1 18.0656 1 12C1 5.93436 5.93436 1 12 1ZM16.416 7.57812C16.0248 7.18753 15.3931 7.18743 15.002 7.57812L11.9951 10.585L8.98926 7.57812C8.59796 7.18728 7.96543 7.18712 7.57422 7.57812C7.1832 7.9693 7.18336 8.60185 7.57422 8.99316L10.5811 12L7.57422 15.0059C7.18336 15.3972 7.18326 16.0297 7.57422 16.4209C7.66702 16.5139 7.77802 16.5874 7.89941 16.6377C8.02074 16.6879 8.15091 16.714 8.28223 16.7139C8.41355 16.714 8.54372 16.688 8.66504 16.6377C8.7863 16.5874 8.89653 16.5138 8.98926 16.4209L11.9951 13.4141L15.002 16.4209C15.197 16.6158 15.4531 16.7139 15.709 16.7139C15.8403 16.714 15.9704 16.6879 16.0918 16.6377C16.213 16.5875 16.3233 16.5138 16.416 16.4209C16.8071 16.0296 16.8071 15.3972 16.416 15.0059L13.4102 12L16.416 8.99316C16.8071 8.60186 16.8071 7.96942 16.416 7.57812Z';
+
+/* Shared sizes. Small screens use the small value, xl (Figma) uses the big one. */
+const header = 'flex h-14 items-center border-b border-[#E4E7EC] text-[18px] font-semibold text-[#0C111D] xl:h-[82px] xl:text-[24px]';
+const row = 'flex h-[60px] items-center gap-3 border-b border-[#E4E7EC] last:border-0 text-[14px] leading-[20px] text-[#0C111D] xl:h-[94px] xl:gap-[14px] xl:text-[18px] xl:leading-[26px]';
 ---
-<Section bg="soft">
-  <SectionHeading badge="Why not just hire a cleaner?" title="A ~Managed Service~ vs a *Single Cleaner*" subtitle="Hiring one person is cheaper on paper. This is what you take on in return." />
-  <div class="overflow-x-auto">
-    <div class="grid min-w-[760px] grid-cols-3 items-start">
-      <div class="rounded-l-xl bg-white">
-        <div class="flex h-16 items-center border-b border-line px-4 font-semibold text-navy">Key Comparison</div>
-        {rows.map((r) => <div class={cell}><img src="/images/icons/chevron-right.png" alt="" loading="lazy" class="size-4" />{r[0]}</div>)}
+
+<Section class='pb-[48px] md:pb-[110px]'>
+  <SectionHeading 
+    badge="Why not just hire a cleaner?"
+    title="A ~Managed Service~ vs a *Single Cleaner*"
+    subtitle="Hiring one person is cheaper on paper. This is what you take on in return."
+  />
+
+  {/* Below xl the table scrolls sideways. The padding keeps the raised middle card from being clipped. */}
+  <div class="-mx-4 overflow-x-auto px-4 pb-10 pt-8 xl:mx-0 xl:overflow-visible xl:px-0 xl:pb-0 xl:pt-0">
+    <div class="relative min-w-[760px] rounded-[16px] border border-[#E4E7EC] bg-white xl:min-w-0">
+      <div class="grid grid-cols-3">
+        <!-- Left: Key comparison -->
+        <div class="px-4 xl:px-5">
+          <div class={header}>Key Comparison</div>
+          {rows.map((r) => (
+            <div class={row}>
+              <svg viewBox="0 0 18 18" fill="none" class="size-3 shrink-0 xl:size-[14px]" xmlns="http://www.w3.org/2000/svg">
+                <path d={chevronPath} fill="#68A5C4" />
+              </svg>
+              {r[0]}
+            </div>
+          ))}
+        </div>
+
+        <!-- Middle spacer (the real middle card is raised and sits on top of this) -->
+        <div aria-hidden="true"></div>
+
+        <!-- Right: A single cleaner -->
+        <div class="px-4 xl:px-5">
+          <div class={header}>A single cleaner</div>
+          {rows.map((r) => (
+            <div class={row}>
+              <svg viewBox="0 0 24 24" fill="none" class="size-[18px] shrink-0 xl:size-[22px]" xmlns="http://www.w3.org/2000/svg">
+                <path d={crossPath} fill="#FF8077" />
+              </svg>
+              {r[2]}
+            </div>
+          ))}
+        </div>
       </div>
-      <div class="-mt-4 rounded-xl border-2 border-secondary/60 bg-white shadow-lg">
-        <div class="flex h-20 items-center justify-center rounded-t-xl bg-secondary font-semibold text-white">WeClean4U managed service</div>
-        {rows.map((r) => <div class={cell}><img src="/images/icons/circle-check.png" alt="" loading="lazy" class="size-4 shrink-0 text-secondary" />{r[1]}</div>)}
-      </div>
-      <div class="rounded-r-xl bg-white">
-        <div class="flex h-16 items-center border-b border-line px-4 font-semibold text-navy">A single cleaner</div>
-        {rows.map((r) => <div class={cell}><img src="/images/icons/circle-x.png" alt="" loading="lazy" class="size-4 shrink-0 text-red-500" />{r[2]}</div>)}
+
+      <!-- Middle: WeClean4U managed service (raised card) -->
+      <div class="absolute -top-4 left-1/3 z-10 w-1/3 rounded-[22px] border-2 border-[#FFA47B] bg-white pb-8 shadow-[0_0_30px_rgba(124,104,255,0.12)] xl:-top-[25px] xl:rounded-[28px] xl:pb-[49px]">
+        <div class="flex h-16 items-center justify-center rounded-t-[20px] bg-[#FFA47B] px-3 text-center text-[16px] font-semibold text-[#0C111D] xl:h-[95px] xl:rounded-t-[26px] xl:text-[24px]">
+          WeClean4U managed service
+        </div>
+        <div class="px-4 xl:px-[30px]">
+          {rows.map((r) => (
+            <div class={row}>
+              <svg viewBox="0 0 21 22" fill="none" class="h-[18px] w-[17px] shrink-0 xl:h-[21px] xl:w-5" xmlns="http://www.w3.org/2000/svg">
+                <path d={checkCirclePath} fill="#FFA47B" fill-rule="evenodd" clip-rule="evenodd" />
+                <path d={checkMarkPath} fill="#0C111D" fill-rule="evenodd" clip-rule="evenodd" />
+              </svg>
+              {r[1]}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </div>

@@ -1,25 +1,100 @@
 ---
 import Section from '@/components/common/Section.astro';
-import Badge from '@/components/common/Badge.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
 import Button from '@/components/common/Button.astro';
-import RichTitle from '@/components/common/RichTitle.astro';
+import { site } from '@/data/site';
 
-interface Props { name: string; paragraphs: string[]; bullets: string[]; images: string[] }
-const { name, paragraphs, bullets, images } = Astro.props;
+interface Props {
+  name: string;
+  badge: string;
+  paragraphs: string[];
+  bullets: string[];
+  closing?: string;
+  bookLine?: string;
+  images: string[]; // 2 images -> Figma two-image layout, 1 image -> Deep Cleaning layout
+}
+const { name, badge, paragraphs, bullets, closing, bookLine, images } = Astro.props;
+
+// "What is a *Carpet Cleaning* Service?"  /  "What is an *Air Conditioner Cleaning* Service?"
+// "What are *Disinfection Services*?"   (*...* = highlighted words in SectionHeading)
+const plural = /services$/i.test(name);
+const title = plural
+  ? `What are *${name}*?`
+  : `${/^[aeiou]/i.test(name) ? 'What is an' : 'What is a'} *${name}* Service?`;
+
+// **bold** inside data strings -> <strong>
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong class="font-medium text-[#0C111D]">$1</strong>');
+
+const twoImages = images.length > 1;
+
+const para = 'text-[15px] leading-[26px] text-[#555861] xl:text-[16px] xl:leading-[28px]';
+const small = 'text-[14px] leading-[24px] text-[#555861]';
 ---
+
 <Section>
-  <div class="grid items-center gap-10 lg:grid-cols-2">
-    <div class="flex flex-col items-start gap-5">
-      <Badge>Give your space a fresh start</Badge>
-      <h2 class="text-3xl font-semibold text-navy md:text-4xl"><RichTitle text={`What is a *${name}* Service?`} /></h2>
-      {paragraphs.map((p) => <p class="text-sm leading-7">{p}</p>)}
-      <ul class="flex flex-col gap-2 text-sm">
-        {bullets.map((b) => <li class="flex gap-2"><img src="/images/icons/check.png" alt="" loading="lazy" class="mt-0.5 size-4 shrink-0 text-primary" />{b}</li>)}
-      </ul>
-      <Button href="#quote" variant="secondary">Book A Service</Button>
+  <div
+    class:list={[
+      'mx-auto grid gap-x-[30px] gap-y-8 xl:gap-y-[36px]',
+      // Figma (1440 wide): left column 640, gap 30, right column 770
+      twoImages ? 'xl:grid-cols-[640fr_770fr]' : 'xl:grid-cols-2 xl:items-center',
+    ]}
+  >
+    <!-- Row 1 left: badge + heading (SectionHeading), paragraphs -->
+    <div class="flex flex-col items-start">
+      <SectionHeading {badge} {title} align="left" />
+
+      <div class="mt-4 flex flex-col gap-4">
+        {paragraphs.map((p) => <p class={para}>{p}</p>)}
+      </div>
+
+      {!twoImages && (
+        <>
+          <ul class="mt-4 flex list-disc flex-col gap-2 pl-5 marker:text-[#0C111D]">
+            {bullets.map((b) => <li class={para} set:html={rich(b)} />)}
+          </ul>
+          <Button href={site.whatsapp} variant="secondary" class="mt-6">Book A Service</Button>
+        </>
+      )}
     </div>
-    <div class="flex flex-col gap-4">
-      {images.map((src) => <img src={src} alt={name} loading="lazy" class="aspect-[4/3] w-full rounded-2xl bg-soft object-cover" />)}
-    </div>
+
+    <!-- Row 1 right: image 1 (Figma 770 x 460) / the only image on the one-image layout -->
+    <img
+      src={images[0]}
+      alt={name}
+      loading="lazy"
+      class:list={[
+        'w-full self-start rounded-[15px] object-cover',
+        twoImages ? 'aspect-[770/460]' : 'aspect-[4/3]',
+      ]}
+    />
+
+    {twoImages && (
+      <>
+        <!-- Row 2 left: image 2 (Figma 640 x 386). Below xl it moves under the text block. -->
+        <img
+          src={images[1]}
+          alt={name}
+          loading="lazy"
+          class="order-last aspect-[640/386] w-full self-start rounded-[15px] object-cover xl:order-none"
+        />
+
+        <!-- Row 2 right: What's Included? -->
+        <div class="flex flex-col items-start">
+          <h3 class="text-[22px] font-medium leading-[32px] text-[#0C111D] xl:text-[24px] xl:leading-[36px]">
+            What’s Included?
+          </h3>
+
+          <ul class="mt-4 flex list-disc flex-col gap-3 pl-5 marker:text-[#0C111D] xl:gap-[14px]">
+            {bullets.map((b) => <li class={small} set:html={rich(b)} />)}
+          </ul>
+
+          {closing && <p class:list={[small, 'mt-5']} set:html={rich(closing)} />}
+          {bookLine && <p class:list={[small, 'mt-3 font-medium text-[#0C111D]']}>{bookLine}</p>}
+
+          <Button href={site.whatsapp} variant="secondary" class="mt-5">Book A Service</Button>
+        </div>
+      </>
+    )}
   </div>
 </Section>

@@ -2,6 +2,7 @@ import type { managedItems, steps, comparison } from './common';
 
 export interface Item {
   /** PNG path, for example /images/icons/dust.png */
+  
   icon: string;
   title: string;
   text: string;

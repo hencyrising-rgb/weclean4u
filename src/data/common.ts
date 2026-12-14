@@ -2,17 +2,19 @@ import type { Item } from './types';
 
 const items = (rows: [string, string, string][]): Item[] =>
   rows.map(([icon, title, text]) => ({
-    icon: `/images/icons/${icon.replace(/^lucide:/, '').replace(/\//g, '-')}.png`,
+    icon: icon.startsWith('/images/')
+      ? icon
+      : `/images/icons/${icon.replace(/^lucide:/, '').replace(/\//g, '-')}.png`,
     title,
     text,
   }));
 
 
 export const managedItems = items([
-  ['lucide:users', 'Assigned Team', 'Your own dedicated cleaning team, not whoever is free that day.'],
-  ['lucide:clipboard-check', 'Cleaning Checklist', 'Site-specific tasks and schedules agreed for your space.'],
-  ['lucide:eye', 'Supervisor Oversight', 'Regular site visits and check-ins, so standards dont slip.'],
-  ['lucide:badge-check', 'Quality Control', 'Consistent results you can rely on, visit after visit.'],
+  ['/images/icons/user3.png', 'Assigned Team', 'Your own dedicated cleaning team, not whoever is free that day.'],
+  ['/images/icons/file.png', 'Cleaning Checklist', 'Site-specific tasks and schedules agreed for your space.'],
+  ['/images/icons/user (2).png', 'Supervisor Oversight', 'Regular site visits and check-ins, so standards dont slip.'],
+  ['/images/icons/check (2).png', 'Quality Control', 'Consistent results you can rely on, visit after visit.'],
 ]);
 
 export const steps = [

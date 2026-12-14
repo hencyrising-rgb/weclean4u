@@ -1,22 +1,61 @@
 ---
 import Section from '@/components/common/Section.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
-import Card from '@/components/common/Card.astro';
-import IconBox from '@/components/common/IconBox.astro';
 import type { Item } from '@/data/types';
 
-interface Props { badge: string; title: string; subtitle: string; items: Item[] }
+interface Props {
+  badge: string;
+  title: string;
+  subtitle: string;
+  items: Item[];
+}
+
 const { badge, title, subtitle, items } = Astro.props;
+
+/**
+ * Gradient border that keeps rounded corners (border-image would make them square).
+ * A ::before layer is painted as a 1px ring using a mask.
+ */
+const ringBase =
+  "relative before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:p-px before:content-[''] " +
+  'before:[mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] ' +
+  'before:[-webkit-mask-composite:xor] before:[mask-composite:exclude]';
+
+// Card: fill #FFFFFF 8% -> 4%, border #FFFFFF 15% -> 5%
+const card =
+  ringBase +
+  ' before:bg-[linear-gradient(180deg,rgba(255,255,255,0.15)_0%,rgba(255,255,255,0.05)_100%)]' +
+  ' bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.04)_100%)]';
+
+// Icon circle: fill #FFFFFF 8% -> 3%, border #FFFFFF 7% -> 4%
+const circle =
+  ringBase +
+  ' before:bg-[linear-gradient(180deg,rgba(255,255,255,0.07)_0%,rgba(255,255,255,0.04)_100%)]' +
+  ' bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.03)_100%)]';
 ---
-<Section bg="navy">
+
+<Section bg="navy" class='pb-[48px] md:pb-[110px]'>
   <SectionHeading {badge} {title} {subtitle} dark />
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+  <div class="grid gap-[20px] sm:grid-cols-2 lg:grid-cols-4">
     {items.map((i) => (
-      <Card dark class="flex flex-col gap-3">
-        <IconBox icon={i.icon} />
-        <h3 class="text-sm font-semibold text-secondary">{i.title}</h3>
-        <p class="text-xs text-white/70">{i.text}</p>
-      </Card>
+      <div
+        class:list={[
+          card,
+          'flex flex-col rounded-[14px] px-5 py-6 xl:min-h-[220px] xl:px-[25px] xl:py-[35px]',
+        ]}
+      >
+        <span class:list={[circle, 'flex size-12 shrink-0 items-center justify-center rounded-full']}>
+         <img src={i.icon} alt={i.title} loading="lazy" />
+        </span>
+
+        <h3 class="mt-5 text-[18px] font-medium leading-[28px] text-secondary xl:text-[20px]">
+          {i.title}
+        </h3>
+        <p class="mt-[10px] text-[14px] leading-[22px] text-white xl:text-[16px]">
+          {i.text}
+        </p>
+      </div>
     ))}
   </div>
 </Section>

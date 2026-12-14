@@ -7,11 +7,17 @@ import type { Faq, Item, Service } from './types';
 type Row = [icon: string, title: string, text: string];
 
 const list = (rows: Row[]): Item[] =>
-  rows.map(([icon, title, text]) => ({
-    icon: `/images/icons/${icon.substring(icon.lastIndexOf('/') + 1)}.png`,
-    title,
-    text,
-  }));
+  rows.map(([icon, title, text]) => {
+    const imagePath = icon.startsWith('/images/')
+      ? icon
+      : `/images/icons/${icon.substring(icon.lastIndexOf('/') + 1)}`;
+
+    return {
+      icon: imagePath.endsWith('.png') ? imagePath : `${imagePath}.png`,
+      title,
+      text,
+    };
+  });
 
 const qa = (rows: [q: string, a: string][]): Faq[] => rows.map(([q, a]) => ({ q, a }));
 
@@ -24,14 +30,14 @@ const base = (slug: string) => ({
 const photo = (slug: string, n: number) => `/images/services/${slug}-${n}.jpg`;
 
 /** Managed cards used by the Office and Deep Cleaning pages. */
+/** Managed cards used by the Office and Deep Cleaning pages. */
 const teamManaged = (space: string): Item[] =>
   list([
-    ['managed/team', 'Assigned Team', 'Your own dedicated cleaning team, not whoever is free that day.'],
-    ['managed/checklist', 'Cleaning Checklist', `Site-specific tasks and schedules agreed for your ${space}.`],
-    ['managed/supervisor', 'Supervisor Oversight', "Regular site visits and check-ins, so standards don't slip."],
-    ['managed/quality', 'Quality Control', 'Consistent results you can rely on, visit after visit.'],
+    ['user3', 'Assigned Team', 'Your own dedicated cleaning team, not whoever is free that day.'],
+    ['file', 'Cleaning Checklist', `Site-specific tasks and schedules agreed for your ${space}.`],
+    ['user (2)', 'Supervisor Oversight', "Regular site visits and check-ins, so standards don't slip."],
+    ['check (2)', 'Quality Control', 'Consistent results you can rely on, visit after visit.'],
   ]);
-
 const managedSubtitle = (what: string) =>
   `Professional ${what} with attention to detail, suitable cleaning methods, and reliable service.`;
 
@@ -49,29 +55,28 @@ export const services: Service[] = [
       'A dedicated, supervised cleaning team for your Limassol office, working to a site-specific checklist, so nothing gets missed and you never have to chase a cleaner again.',
     heroCta: 'Want To Know How?',
     heroBullets: ['Takes 30 seconds', 'No obligation'],
-    problems: {
-      badge: 'Tired of chasing your cleaner?',
-      subtitle: 'If your Limassol office has dealt with any of these, our service was built to fix them.',
-      items: list([
-        ['problems/consistency', 'Inconsistent Cleaning', 'Quality varies from visit to visit.'],
-        ['problems/staff', 'Unreliable Staff', 'Different cleaners every time.'],
-        ['problems/missed', 'Missed Areas', 'Important areas are often overlooked.'],
-        ['problems/communication', 'Poor Communication', 'Hard to get updates or support.'],
-        ['problems/cost', 'Hidden Costs', 'Unexpected charges and unclear pricing.'],
-      ]),
-    },
-    included: {
-      badge: 'The everyday details, taken care of',
-      subtitle:
-        'A cleaner, healthier and more productive workplace. Every office is different, so your checklist is built around your space.',
-      items: list([
-        ['included/desk', 'Desks & Workstations', 'Dusting, wiping work surfaces and keeping workstations clean and organised.'],
-        ['included/meeting', 'Meeting Rooms', 'Cleaning meeting tables, chairs and shared surfaces to keep rooms ready for your next meeting.'],
-        ['included/kitchen', 'Kitchens & Break Areas', 'Wiping countertops, cleaning sinks and keeping shared kitchen and break areas tidy.'],
-        ['included/bathroom', 'Washrooms', 'Cleaning toilets, basins and surfaces to keep washrooms fresh and hygienic.'],
-        ['included/floor', 'Floors & Entrance Areas', 'Vacuuming and mopping floors so reception and walkways always look welcoming.'],
-      ]),
-    },
+   problems: {
+  badge: 'Tired of chasing your cleaner?',
+  subtitle: 'If your Limassol office has dealt with any of these, our service was built to fix them.',
+  items: list([
+    ['/images/services/office-cleaning/problem.png', 'Inconsistent Cleaning', 'Quality varies from visit to visit.'],
+    ['/images/services/office-cleaning/problem2.png', 'Unreliable Staff', 'Different cleaners every time.'],
+    ['/images/services/office-cleaning/problem3.png', 'Missed Areas', 'Important areas are often overlooked.'],
+    ['/images/services/office-cleaning/problem4.png', 'Poor Communication', 'Hard to get updates or support.'],
+    ['/images/services/office-cleaning/problem5.png', 'Hidden Costs', 'Unexpected charges and unclear pricing.'],
+  ]),
+},
+
+included: {
+  badge: 'The everyday details, taken care of',
+  subtitle: 'A cleaner, healthier and more productive workplace. Every office is different, so your checklist is built around your space.',
+  items: list([
+    ['/images/services/office-cleaning/includes/desk.png', 'Desks & Workstations', 'Dusting, wiping work surfaces and keeping workstations clean and organised.'],
+    ['/images/services/office-cleaning/includes/room.png', 'Meeting Rooms', 'Cleaning meeting tables, chairs and shared surfaces to keep rooms ready for your next meeting.'],
+    ['/images/services/office-cleaning/includes/kitchen.png', 'Kitchens & Break Areas', 'Wiping countertops, cleaning sinks and keeping shared kitchen and break areas tidy.'],
+    ['/images/services/office-cleaning/includes/washroom.png', 'Washrooms', 'Cleaning toilets, basins and surfaces to keep washrooms fresh and hygienic.'],
+  ]),
+},
     managed: {
       badge: 'A service, a system, peace of mind.',
       subtitle: 'A structured, hands-off service, so you never have to supervise the cleaning yourself.',

@@ -1,22 +1,62 @@
 ---
-import Section from '@/components/common/Section.astro';
+import Container from '@/components/common/Container.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
-import Card from '@/components/common/Card.astro';
-import IconBox from '@/components/common/IconBox.astro';
 import type { Item } from '@/data/types';
 
 interface Props { badge: string; title: string; subtitle: string; items: Item[] }
 const { badge, title, subtitle, items } = Astro.props;
 ---
-<Section bg="soft">
-  <SectionHeading {badge} {title} {subtitle} />
-  <div class="flex snap-x gap-4 overflow-x-auto pb-4">
-    {items.map((i, index) => (
-      <Card class="flex min-w-72 shrink-0 snap-start flex-col gap-4 p-6 sm:min-w-80 lg:min-w-0 lg:flex-1">
-        <IconBox icon={i.icon} tone={index % 2 ? 'secondary' : 'primary'} />
-        <h3 class="font-semibold text-navy">{i.title}</h3>
-        <p class="text-sm">{i.text}</p>
-      </Card>
-    ))}
+
+<section class="overflow-x-clip bg-soft py-12 md:py-[110px]">
+  <Container>
+    <SectionHeading {badge} {title} {subtitle} />
+  </Container>
+
+  <div class="w-full overflow-hidden">
+    <div class="included-swiper swiper">
+      <div class="swiper-wrapper">
+        {items.map((i, index) => (
+          <div class="swiper-slide !h-auto !w-[300px] sm:!w-[380px] xl:!w-[480px]">
+            <div class="flex h-full flex-col rounded-[10px] bg-white px-5 py-8 xl:px-[25px] xl:py-[45px]">
+              
+                <img src={i.icon} alt="" loading="lazy" class="size-[56px]" />
+              <h3 class="mt-5 text-[18px] font-semibold leading-[28px] text-[#0C111D] xl:text-[20px]">
+                {i.title}
+              </h3>
+              <p class="mt-[10px] text-[14px] leading-[24px] text-[#555861] xl:text-[16px] xl:leading-[26px]">
+                {i.text}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
-</Section>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { FreeMode, Mousewheel } from 'swiper/modules';
+  import 'swiper/css';
+
+  // Start the first card where the page container starts (Figma: 240px on a 1920px screen)
+  const getOffset = () =>
+    Math.max(window.innerWidth >= 768 ? 40 : 16, (window.innerWidth - 1440) / 2);
+
+  const swiper = new Swiper('.included-swiper', {
+    modules: [FreeMode, Mousewheel],
+    slidesPerView: 'auto',
+    spaceBetween: 30,
+    slidesOffsetBefore: getOffset(),
+    slidesOffsetAfter: getOffset(),
+    freeMode: true,
+    grabCursor: true,
+    mousewheel: { forceToAxis: true },
+  });
+
+  window.addEventListener('resize', () => {
+    swiper.params.slidesOffsetBefore = getOffset();
+    swiper.params.slidesOffsetAfter = getOffset();
+    swiper.update();
+  });
+</script>
