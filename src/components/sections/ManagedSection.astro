@@ -42,17 +42,17 @@ const circle =
       <div
         class:list={[
           card,
-          'flex flex-col rounded-[14px] px-5 py-6 xl:min-h-[220px] xl:px-[25px] xl:py-[35px]',
+          'flex flex-col rounded-[14px] px-5 py-6 xl:min-h-[220px] xl:pr-[25px] xl:pl-[20px] xl:py-[35px]',
         ]}
       >
         <span class:list={[circle, 'flex size-12 shrink-0 items-center justify-center rounded-full']}>
          <img src={i.icon} alt={i.title} loading="lazy" />
         </span>
 
-        <h3 class="mt-5 text-[18px] font-medium leading-[28px] text-secondary xl:text-[20px]">
+        <h3 class="mt-[25px] text-[18px] font-medium leading-[28px] text-secondary xl:text-[20px]">
           {i.title}
         </h3>
-        <p class="mt-[10px] text-[14px] leading-[22px] text-white xl:text-[16px]">
+        <p class="mt-[15px] text-[14px] leading-[22px] text-white xl:text-[16px]">
           {i.text}
         </p>
       </div>

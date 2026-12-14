@@ -14,17 +14,35 @@ const vat = subtotal * site.vatRate;
 ---
 <BaseLayout title="Checkout">
   <Section class='!pt-[90px]'>
-    <h1 class="text-4xl font-semibold text-navy">Checkout</h1>
-    <p class="mb-8 mt-2 text-sm"><a href="/">Home</a> &gt; Checkout</p>
+    <h1 class="text-3xl font-bold text-navy md:text-[36px] md:leading-[36px]">Checkout</h1>
+    <p class="mb-[60px] mt-[20px] text-sm md:text-[18px] md:leading-[18px] text-[#555861]"><a href="/">Home</a> &gt; Checkout</p>
 
     <form action="#" method="post" class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-      <div class="flex flex-col gap-4 rounded-xl border border-line p-6">
-        <h2 class="text-2xl font-semibold text-navy">Billing details</h2>
+      <div class="flex flex-col gap-4 rounded-xl border border-line p-[30px] relative">
+        <!-- dotted blue left border decoration -->
+        <span class="absolute left-0 top-6 bottom-6 w-[3px] border-l-2 border-dashed border-primary rounded-full"></span>
+        <h2 class="text-2xl font-semibold text-navy md:text-[26px] md:leading-[26px] inline-block">
+          <span class="bg-primary/10 text-primary px-2 py-0.5 rounded">Billing details</span>
+        </h2>
         <div class="grid gap-4 sm:grid-cols-2">
           <Input name="first_name" label="First name" placeholder="Enter first name" required />
           <Input name="last_name" label="Last name" placeholder="Enter last name" required />
           <Input name="email" type="email" label="Email address" placeholder="Enter email address" required />
-          <Input name="phone" type="tel" label="Phone Number" placeholder="Enter phone number" required />
+          <!-- Phone with country code prefix -->
+          <label class="block">
+            <span class="mb-1 block text-sm font-medium text-navy">Phone Number <span class="text-red-500">*</span></span>
+            <span class="relative flex">
+              <select name="phone_code" class="border border-line bg-white py-3 pl-3 pr-6 text-sm outline-none transition focus:border-primary rounded-l-full border-r-0 text-navy appearance-none">
+                <option value="+00">+00</option>
+                <option value="+357">+357</option>
+                <option value="+44">+44</option>
+                <option value="+1">+1</option>
+                <option value="+49">+49</option>
+                <option value="+33">+33</option>
+              </select>
+              <input type="tel" name="phone" placeholder="Enter phone number" required class="w-full border border-line bg-white py-3 pl-4 pr-4 text-sm outline-none transition focus:border-primary rounded-r-full" />
+            </span>
+          </label>
         </div>
         <Input name="company" label="Company name" placeholder="Enter company name" />
         <Input name="country" label="Country / Region" placeholder="Select country" options={site.countries} required />
@@ -33,7 +51,10 @@ const vat = subtotal * site.vatRate;
           <Input name="city" label="Town / City" placeholder="Select city" options={site.cities} required />
           <Input name="postcode" label="Postcode / ZIP" placeholder="Enter postcode" required />
         </div>
-        <label class="flex items-center gap-3 text-lg font-semibold text-navy"><input type="checkbox" name="ship_different" class="size-4" />Ship to a different address?</label>
+        <label class="flex items-center gap-3 text-base font-medium text-navy cursor-pointer">
+          <input type="radio" name="ship_different" class="size-4 accent-primary" />
+          Ship to a different address?
+        </label>
         <Input name="notes" label="Order notes" placeholder="Notes about your order, e.g. special notes for delivery." textarea />
       </div>
 

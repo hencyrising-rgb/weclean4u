@@ -1,7 +1,8 @@
 ---
 import Section from '@/components/common/Section.astro';
-import SectionHeading from '@/components/common/SectionHeading.astro';
 import Button from '@/components/common/Button.astro';
+import Badge from '@/components/common/Badge.astro';
+import RichTitle from '@/components/common/RichTitle.astro';
 import { site } from '@/data/site';
 
 interface Props {
@@ -11,12 +12,11 @@ interface Props {
   bullets: string[];
   closing?: string;
   bookLine?: string;
-  images: string[]; // 2 images -> Figma two-image layout, 1 image -> Deep Cleaning layout
+  images: string[]; 
 }
 const { name, badge, paragraphs, bullets, closing, bookLine, images } = Astro.props;
 
-// "What is a *Carpet Cleaning* Service?"  /  "What is an *Air Conditioner Cleaning* Service?"
-// "What are *Disinfection Services*?"   (*...* = highlighted words in SectionHeading)
+
 const plural = /services$/i.test(name);
 const title = plural
   ? `What are *${name}*?`
@@ -36,15 +36,17 @@ const small = 'text-[14px] leading-[24px] text-[#555861]';
   <div
     class:list={[
       'mx-auto grid gap-x-[30px] gap-y-8 xl:gap-y-[36px]',
-      // Figma (1440 wide): left column 640, gap 30, right column 770
       twoImages ? 'xl:grid-cols-[640fr_770fr]' : 'xl:grid-cols-2 xl:items-center',
     ]}
   >
-    <!-- Row 1 left: badge + heading (SectionHeading), paragraphs -->
+   
     <div class="flex flex-col items-start">
-      <SectionHeading {badge} {title} align="left" />
+      <Badge>{badge}</Badge>
+      <h1 class="mt-[20px] text-[32px] leading-[42px] font-semibold text-[#0C111D] md:text-[38px] md:leading-[52px]">
+        <RichTitle text={title} />
+      </h1>
 
-      <div class="mt-4 flex flex-col gap-4">
+      <div class="mt-[15px] flex flex-col gap-[20px]">
         {paragraphs.map((p) => <p class={para}>{p}</p>)}
       </div>
 
@@ -81,11 +83,11 @@ const small = 'text-[14px] leading-[24px] text-[#555861]';
 
         <!-- Row 2 right: What's Included? -->
         <div class="flex flex-col items-start">
-          <h3 class="text-[22px] font-medium leading-[32px] text-[#0C111D] xl:text-[24px] xl:leading-[36px]">
+          <h3 class="text-[22px] font-medium leading-[32px] text-[#0C111D] xl:text-[26px] xl:leading-[36px]">
             What’s Included?
           </h3>
 
-          <ul class="mt-4 flex list-disc flex-col gap-3 pl-5 marker:text-[#0C111D] xl:gap-[14px]">
+          <ul class="mt-[20px] flex list-disc flex-col gap-3 pl-5 marker:text-[#0C111D] xl:gap-[14px]">
             {bullets.map((b) => <li class={small} set:html={rich(b)} />)}
           </ul>
 

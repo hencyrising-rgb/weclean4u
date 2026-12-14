@@ -160,6 +160,7 @@ const whatsappPath =
               />
             </svg>
             Cart
+            <span data-cart-count class="hidden min-w-5 rounded-full bg-primary px-1.5 py-0.5 text-center text-xs leading-4 text-white"></span>
           </a>
         </li>
 
@@ -178,7 +179,7 @@ const whatsappPath =
         <a
           href="/cart"
           aria-label="Cart"
-          class="grid size-[54px] place-items-center rounded-full border-[1.5px] border-line text-navy"
+          class="relative grid size-[54px] place-items-center rounded-full border-[1.5px] border-line text-navy"
         >
           <svg
             width="20"
@@ -195,6 +196,7 @@ const whatsappPath =
               stroke="#0C111D"
             />
           </svg>
+          <span data-cart-count class="absolute -right-1 -top-1 hidden min-w-5 rounded-full bg-primary px-1.5 py-0.5 text-center text-xs leading-4 text-white"></span>
         </a>
 
         <Button href={site.whatsapp} variant="whatsapp">

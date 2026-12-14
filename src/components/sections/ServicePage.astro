@@ -15,11 +15,7 @@ import ServicesSlider from './ServicesSlider.astro';
 import Testimonials from './Testimonials.astro';
 import FaqSection from './FaqSection.astro';
 
-/**
- * ONE template for all 13 service pages.
- * Every word comes from src/data/services.ts.
- * Only the office page is different: no intro, a sectors section and another order.
- */
+
 interface Props { service: Service }
 const { service } = Astro.props;
 
