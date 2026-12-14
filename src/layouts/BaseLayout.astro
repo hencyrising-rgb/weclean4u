@@ -111,52 +111,73 @@ const { title, description = site.description } = Astro.props;
             const name = escapeHtml(product.name);
             const image = escapeHtml(product.image);
        return `
-  <div class="grid items-center gap-[4px] border-b border-line px-[20px] py-[10px] md:grid-cols-[340px_80px_229px_85px_40px]">
+  <div class="flex flex-col gap-[14px] border-b border-line px-[16px] py-[16px] md:px-[20px] md:py-[20px] xl:grid xl:grid-cols-[340px_80px_229px_85px_40px] xl:items-center xl:gap-[4px] xl:py-[10px]">
 
     <!-- Product Details -->
-    <div class="flex min-w-0 items-center gap-[14px]">
+    <div class="flex min-w-0 items-center gap-[12px] xl:gap-[14px]">
       <img
         src="${image}"
         alt="${name}"
-        class="size-[120px] shrink-0 rounded-[9px] border border-line object-contain p-[7px]"
+        class="size-[80px] shrink-0 rounded-[9px] border border-line object-contain p-[7px] md:size-[100px] xl:size-[120px]"
       />
-      <span class="max-w-[189px] text-[16px] leading-[24px] font-medium text-navy">
+      <span class="min-w-0 flex-1 text-[14px] leading-[20px] font-medium text-navy xl:max-w-[189px] xl:flex-none xl:text-[16px] xl:leading-[24px]">
         ${name}
       </span>
+      <button
+        type="button"
+        data-cart-action="remove"
+        data-cart-slug="${slug}"
+        aria-label="Remove ${name}"
+        class="flex size-[36px] shrink-0 items-center justify-center rounded-[9px] border border-line xl:hidden"
+      >
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.74 9.00052L14.394 18.0005M9.606 18.0005L9.26 9.00052M15.75 5.39352C16.9138 5.48362 18.0739 5.61604 19.228 5.79052C19.57 5.84252 19.91 5.89752 20.25 5.95652M19.228 5.79052L18.16 19.6735C18.1164 20.2387 17.8611 20.7667 17.445 21.1518C17.029 21.5368 16.4829 21.7507 15.916 21.7505H8.084C7.5171 21.7507 6.97102 21.5368 6.55498 21.1518C6.13894 20.7667 5.88359 20.2387 5.84 19.6735L4.772 5.79052M4.772 5.79052C4.43 5.84152 4.09 5.89652 3.75 5.95552M4.772 5.79052C5.92613 5.61604 7.08623 5.48362 8.25 5.39352M15.75 5.39352V4.47752C15.75 3.29752 14.84 2.31352 13.66 2.27652C12.5536 2.24116 11.4464 2.24116 10.34 2.27652C9.16 2.31352 8.25 3.29852 8.25 4.47752V5.39352M15.75 5.39352C13.2537 5.2006 10.7463 5.2006 8.25 5.39352" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#68A5C4"/>
+</svg>
+        
+      </button>
     </div>
 
     <!-- Price -->
-    <span class="whitespace-nowrap text-[16px] font-medium text-primary">
-      ${formatPrice(product.price)}
-    </span>
+    <div class="flex items-center justify-between gap-[12px] text-[14px] md:gap-[8px] xl:block xl:text-[16px]">
+      <span class="text-body xl:hidden">Price</span>
+      <span class="whitespace-nowrap font-medium text-primary">
+        ${formatPrice(product.price)}
+      </span>
+    </div>
 
     <!-- Quantity -->
-    <div class="flex h-[62px] w-[160px] items-center justify-between rounded-full border border-line px-[16px]">
-      <button
-        type="button"
-        data-cart-action="decrease"
-        data-cart-slug="${slug}"
-        aria-label="Decrease quantity"
-        class="grid size-[28px] shrink-0 place-items-center text-[20px] text-navy"
-      >−</button>
+    <div class="flex items-center justify-between gap-[12px] md:gap-[8px] xl:block">
+      <span class="text-[14px] text-body xl:hidden">Quantity</span>
+      <div class="flex h-[52px] w-[150px] items-center justify-between rounded-full border border-line px-[12px] xl:h-[62px] xl:w-[160px] xl:px-[16px]">
+        <button
+          type="button"
+          data-cart-action="decrease"
+          data-cart-slug="${slug}"
+          aria-label="Decrease quantity"
+          class="flex size-[28px] shrink-0 items-center justify-center text-[20px] text-navy"
+        >−</button>
 
-      <span class="w-[24px] text-center text-[22px] leading-[30px] font-medium text-navy">
-        ${quantity}
-      </span>
+        <span class="w-[24px] text-center text-[20px] leading-[30px] font-medium text-navy xl:text-[22px]">
+          ${quantity}
+        </span>
 
-      <button
-        type="button"
-        data-cart-action="increase"
-        data-cart-slug="${slug}"
-        aria-label="Increase quantity"
-        class="grid size-[28px] shrink-0 place-items-center text-[20px] text-navy"
-      >+</button>
+        <button
+          type="button"
+          data-cart-action="increase"
+          data-cart-slug="${slug}"
+          aria-label="Increase quantity"
+          class="flex size-[28px] shrink-0 items-center justify-center text-[20px] text-navy"
+        >+</button>
+      </div>
     </div>
 
     <!-- Subtotal -->
-    <span class="whitespace-nowrap text-[16px] font-medium text-primary">
-      ${formatPrice(product.price * quantity)}
-    </span>
+    <div class="flex items-center justify-between gap-[12px] text-[14px] md:gap-[8px] xl:block xl:text-[16px]">
+      <span class="text-body xl:hidden">Subtotal</span>
+      <span class="whitespace-nowrap font-medium text-primary">
+        ${formatPrice(product.price * quantity)}
+      </span>
+    </div>
 
     <!-- Remove -->
     <button
@@ -164,7 +185,7 @@ const { title, description = site.description } = Astro.props;
       data-cart-action="remove"
       data-cart-slug="${slug}"
       aria-label="Remove ${name}"
-      class="grid size-[40px] shrink-0 place-items-center rounded-[9px] border border-line"
+      class="hidden size-[40px] shrink-0 items-center justify-center rounded-[9px] border border-line xl:flex"
     >
      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M14.74 9.00052L14.394 18.0005M9.606 18.0005L9.26 9.00052M15.75 5.39352C16.9138 5.48362 18.0739 5.61604 19.228 5.79052C19.57 5.84252 19.91 5.89752 20.25 5.95652M19.228 5.79052L18.16 19.6735C18.1164 20.2387 17.8611 20.7667 17.445 21.1518C17.029 21.5368 16.4829 21.7507 15.916 21.7505H8.084C7.5171 21.7507 6.97102 21.5368 6.55498 21.1518C6.13894 20.7667 5.88359 20.2387 5.84 19.6735L4.772 5.79052M4.772 5.79052C4.43 5.84152 4.09 5.89652 3.75 5.95552M4.772 5.79052C5.92613 5.61604 7.08623 5.48362 8.25 5.39352M15.75 5.39352V4.47752C15.75 3.29752 14.84 2.31352 13.66 2.27652C12.5536 2.24116 11.4464 2.24116 10.34 2.27652C9.16 2.31352 8.25 3.29852 8.25 4.47752V5.39352M15.75 5.39352C13.2537 5.2006 10.7463 5.2006 8.25 5.39352" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#68A5C4"/>
@@ -186,23 +207,23 @@ const { title, description = site.description } = Astro.props;
             const name = escapeHtml(product.name);
             const image = escapeHtml(product.image);
            return `
-  <li class="flex items-center gap-[12px] border-b border-line py-[15px] last:border-0">
+  <li class="flex items-center gap-[12px] border-b border-line py-[20px] last:border-0">
     <img
       src="${image}"
       alt="${name}"
-      class="size-[64px] shrink-0 rounded-[9px] border border-line bg-soft object-contain p-2"
+      class="size-[89px] shrink-0 rounded-[9px] border border-line object-contain p-2"
     />
 
-    <div class="flex min-w-0 flex-1 flex-col gap-[8px]">
-      <span class="line-clamp-2 text-[13px] leading-[18px] font-medium text-navy">
+    <div class="flex min-w-0 flex-1 flex-col">
+      <span class="line-clamp-2 text-[14px] leading-[14px] font-medium text-navy">
         ${name}
       </span>
 
-      <span class="text-[13px] font-medium text-primary">
+      <span class="mt-[10px] text-[12px] font-semibold text-primary">
         ${formatPrice(product.price)}
       </span>
 
-      <div class="flex h-[34px] w-[100px] shrink-0 items-center justify-between rounded-full border border-line px-[8px]">
+      <div class="mt-[15px] flex h-[34px] w-[100px] shrink-0 items-center justify-between rounded-full border border-line px-[8px]">
         <button
           type="button"
           data-cart-action="decrease"
@@ -232,22 +253,10 @@ const { title, description = site.description } = Astro.props;
       aria-label="Remove ${name}"
       class="grid size-[34px] shrink-0 place-items-center rounded-lg border border-line text-primary transition hover:bg-soft"
     >
-      <svg
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.7"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M3 6h18"></path>
-        <path d="M8 6V4h8v2"></path>
-        <path d="M19 6l-1 14H6L5 6"></path>
-        <path d="M10 11v5M14 11v5"></path>
-      </svg>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.82667 6.00035L9.596 12.0003M6.404 12.0003L6.17333 6.00035M10.5 3.59568C11.2758 3.65575 12.0492 3.74403 12.8187 3.86035C13.0467 3.89501 13.2733 3.93168 13.5 3.97101M12.8187 3.86035L12.1067 13.1157C12.0776 13.4925 11.9074 13.8445 11.63 14.1012C11.3527 14.3579 10.9886 14.5005 10.6107 14.5003H5.38933C5.0114 14.5005 4.64735 14.3579 4.36999 14.1012C4.09262 13.8445 3.92239 13.4925 3.89333 13.1157L3.18133 3.86035M3.18133 3.86035C2.95333 3.89435 2.72667 3.93101 2.5 3.97035M3.18133 3.86035C3.95076 3.74403 4.72416 3.65575 5.5 3.59568M10.5 3.59568V2.98501C10.5 2.19835 9.89333 1.54235 9.10667 1.51768C8.36908 1.49411 7.63092 1.49411 6.89333 1.51768C6.10667 1.54235 5.5 2.19901 5.5 2.98501V3.59568M10.5 3.59568C8.83581 3.46707 7.16419 3.46707 5.5 3.59568" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#68A5C4"/>
+</svg>
+
     </button>
   </li>
 `;

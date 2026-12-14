@@ -58,7 +58,7 @@ const { items = defaultItems } = Astro.props as { items?: Client[] };
     if (!element || element.classList.contains('swiper-initialized')) return;
 
     const getOffset = () => {
-      if (window.innerWidth >= 1280) return 120;
+      if (window.innerWidth >= 1200) return 240;
       if (window.innerWidth >= 768) return 32;
       return 16;
     };
