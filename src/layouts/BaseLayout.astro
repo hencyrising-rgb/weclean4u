@@ -110,26 +110,69 @@ const { title, description = site.description } = Astro.props;
             const product = productBySlug.get(slug)!;
             const name = escapeHtml(product.name);
             const image = escapeHtml(product.image);
-            return `
-              <div class="grid min-h-[112px] items-center gap-[4px] border-b border-line px-[20px] py-[16px] md:grid-cols-[245px_80px_130px_85px_40px]">
-                <div class="flex h-[80px] items-center gap-[14px]">
-                  <img src="${image}" alt="${name}" class="size-[76px] shrink-0 rounded-[9px] border border-line object-contain p-[7px]" />
-                  <span class="max-w-[135px] text-[14px] leading-[20px] font-medium text-navy">${name}</span>
-                </div>
-                <span class="text-[14px] leading-[20px] font-medium text-primary">${formatPrice(product.price)}</span>
-                <div class="flex h-[48px] w-[130px] items-center justify-around rounded-full border border-line px-[10px]">
-                  <button type="button" data-cart-action="decrease" data-cart-slug="${slug}" aria-label="Decrease quantity" class="grid size-[28px] place-items-center text-[18px] text-navy">−</button>
-                  <span class="w-[24px] text-center text-[14px] font-medium text-navy">${quantity}</span>
-                  <button type="button" data-cart-action="increase" data-cart-slug="${slug}" aria-label="Increase quantity" class="grid size-[28px] place-items-center text-[18px] text-navy">+</button>
-                </div>
-                <span class="text-[14px] leading-[20px] font-medium text-primary">${formatPrice(product.price * quantity)}</span>
-                <button type="button" data-cart-action="remove" data-cart-slug="${slug}" aria-label="Remove ${name}" class="grid size-[38px] place-items-center rounded-[9px] border border-line text-primary">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path>
-                  </svg>
-                </button>
-              </div>
-            `;
+       return `
+  <div class="grid items-center gap-[4px] border-b border-line px-[20px] py-[10px] md:grid-cols-[340px_80px_229px_85px_40px]">
+
+    <!-- Product Details -->
+    <div class="flex min-w-0 items-center gap-[14px]">
+      <img
+        src="${image}"
+        alt="${name}"
+        class="size-[120px] shrink-0 rounded-[9px] border border-line object-contain p-[7px]"
+      />
+      <span class="max-w-[189px] text-[16px] leading-[24px] font-medium text-navy">
+        ${name}
+      </span>
+    </div>
+
+    <!-- Price -->
+    <span class="whitespace-nowrap text-[16px] font-medium text-primary">
+      ${formatPrice(product.price)}
+    </span>
+
+    <!-- Quantity -->
+    <div class="flex h-[62px] w-[160px] items-center justify-between rounded-full border border-line px-[16px]">
+      <button
+        type="button"
+        data-cart-action="decrease"
+        data-cart-slug="${slug}"
+        aria-label="Decrease quantity"
+        class="grid size-[28px] shrink-0 place-items-center text-[20px] text-navy"
+      >−</button>
+
+      <span class="w-[24px] text-center text-[22px] leading-[30px] font-medium text-navy">
+        ${quantity}
+      </span>
+
+      <button
+        type="button"
+        data-cart-action="increase"
+        data-cart-slug="${slug}"
+        aria-label="Increase quantity"
+        class="grid size-[28px] shrink-0 place-items-center text-[20px] text-navy"
+      >+</button>
+    </div>
+
+    <!-- Subtotal -->
+    <span class="whitespace-nowrap text-[16px] font-medium text-primary">
+      ${formatPrice(product.price * quantity)}
+    </span>
+
+    <!-- Remove -->
+    <button
+      type="button"
+      data-cart-action="remove"
+      data-cart-slug="${slug}"
+      aria-label="Remove ${name}"
+      class="grid size-[40px] shrink-0 place-items-center rounded-[9px] border border-line"
+    >
+     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.74 9.00052L14.394 18.0005M9.606 18.0005L9.26 9.00052M15.75 5.39352C16.9138 5.48362 18.0739 5.61604 19.228 5.79052C19.57 5.84252 19.91 5.89752 20.25 5.95652M19.228 5.79052L18.16 19.6735C18.1164 20.2387 17.8611 20.7667 17.445 21.1518C17.029 21.5368 16.4829 21.7507 15.916 21.7505H8.084C7.5171 21.7507 6.97102 21.5368 6.55498 21.1518C6.13894 20.7667 5.88359 20.2387 5.84 19.6735L4.772 5.79052M4.772 5.79052C4.43 5.84152 4.09 5.89652 3.75 5.95552M4.772 5.79052C5.92613 5.61604 7.08623 5.48362 8.25 5.39352M15.75 5.39352V4.47752C15.75 3.29752 14.84 2.31352 13.66 2.27652C12.5536 2.24116 11.4464 2.24116 10.34 2.27652C9.16 2.31352 8.25 3.29852 8.25 4.47752V5.39352M15.75 5.39352C13.2537 5.2006 10.7463 5.2006 8.25 5.39352" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#68A5C4"/>
+</svg>
+    </button>
+
+  </div>
+`;
           }).join('');
         }
 
@@ -142,25 +185,72 @@ const { title, description = site.description } = Astro.props;
             const product = productBySlug.get(slug)!;
             const name = escapeHtml(product.name);
             const image = escapeHtml(product.image);
-            return `
-              <li class="flex items-center gap-3 border-b border-line py-3 last:border-0">
-                <img src="${image}" alt="${name}" class="size-16 shrink-0 rounded-lg border border-line bg-soft object-contain p-2" />
-                <div class="flex min-w-0 flex-1 flex-col gap-2 text-xs">
-                  <span class="line-clamp-2 font-medium text-navy">${name}</span>
-                  <span class="text-primary">${formatPrice(product.price)}</span>
-                  <div class="flex h-8 w-24 items-center justify-around rounded-full border border-line">
-                    <button type="button" data-cart-action="decrease" data-cart-slug="${slug}" aria-label="Decrease ${name} quantity" class="grid size-7 place-items-center text-navy">−</button>
-                    <span class="text-center font-medium text-navy">${quantity}</span>
-                    <button type="button" data-cart-action="increase" data-cart-slug="${slug}" aria-label="Increase ${name} quantity" class="grid size-7 place-items-center text-navy">+</button>
-                  </div>
-                </div>
-                <button type="button" data-cart-action="remove" data-cart-slug="${slug}" aria-label="Remove ${name}" class="grid size-8 shrink-0 place-items-center rounded-lg border border-line text-primary">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path>
-                  </svg>
-                </button>
-              </li>
-            `;
+           return `
+  <li class="flex items-center gap-[12px] border-b border-line py-[15px] last:border-0">
+    <img
+      src="${image}"
+      alt="${name}"
+      class="size-[64px] shrink-0 rounded-[9px] border border-line bg-soft object-contain p-2"
+    />
+
+    <div class="flex min-w-0 flex-1 flex-col gap-[8px]">
+      <span class="line-clamp-2 text-[13px] leading-[18px] font-medium text-navy">
+        ${name}
+      </span>
+
+      <span class="text-[13px] font-medium text-primary">
+        ${formatPrice(product.price)}
+      </span>
+
+      <div class="flex h-[34px] w-[100px] shrink-0 items-center justify-between rounded-full border border-line px-[8px]">
+        <button
+          type="button"
+          data-cart-action="decrease"
+          data-cart-slug="${slug}"
+          aria-label="Decrease ${name} quantity"
+          class="grid size-6 place-items-center text-[18px] text-navy"
+        >−</button>
+
+        <span class="text-[13px] font-medium text-navy">
+          ${quantity}
+        </span>
+
+        <button
+          type="button"
+          data-cart-action="increase"
+          data-cart-slug="${slug}"
+          aria-label="Increase ${name} quantity"
+          class="grid size-6 place-items-center text-[18px] text-navy"
+        >+</button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      data-cart-action="remove"
+      data-cart-slug="${slug}"
+      aria-label="Remove ${name}"
+      class="grid size-[34px] shrink-0 place-items-center rounded-lg border border-line text-primary transition hover:bg-soft"
+    >
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 6h18"></path>
+        <path d="M8 6V4h8v2"></path>
+        <path d="M19 6l-1 14H6L5 6"></path>
+        <path d="M10 11v5M14 11v5"></path>
+      </svg>
+    </button>
+  </li>
+`;
           }).join('');
         }
         const checkoutEmpty = document.querySelector<HTMLElement>('[data-order-empty]');

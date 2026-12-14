@@ -6,8 +6,8 @@ import { site } from "@/data/site";
 ---
 
 <BaseLayout title="Shopping Cart">
-  <Section class="!pt-[65px] pb-[48px] md:pb-[72px]">
-    <div class="mx-auto mb-[44px] flex max-w-[1128px] flex-wrap items-center justify-between gap-4">
+  <Section class="!pt-[90px] pb-[48px] md:pb-[110px]">
+    <div class=" mb-[44px] flex  flex-wrap items-center justify-between gap-4">
       <div>
         <h1 class="text-[36px] leading-[36px] font-bold text-navy">
           Shopping Cart
@@ -17,57 +17,57 @@ import { site } from "@/data/site";
           accessories before checkout.
         </p>
       </div>
-      <span class="flex h-[46px] items-center justify-center gap-[10px] rounded-full bg-[#F3F3F3] px-[24px] text-[14px] leading-[14px] text-navy">
+      <span class="flex h-[46px] items-center justify-center gap-[10px] rounded-[150px] bg-[#E7E7E8] px-[24px] text-[14px] leading-[14px] text-navy">
         <span class="size-[8px] rounded-full bg-primary"></span>
         <span data-cart-count-label>0 items in cart</span>
       </span>
     </div>
 
-    <div class="mx-auto grid max-w-[1128px] gap-[20px] lg:grid-cols-[minmax(0,2fr)_464px] xl:grid-cols-[645px_588px]">
-      <div class="h-fit overflow-hidden rounded-[10px] border border-line">
-        <div class="hidden h-[54px] grid-cols-[245px_80px_130px_85px_40px] items-center gap-[4px] rounded-t-[9px] bg-soft px-[20px] text-[16px] leading-[20px] font-semibold text-[#555861] md:grid">
-          <span>Product Details</span>
-          <span>Price</span>
-          <span>Quantity</span>
-          <span>Subtotal</span>
-          <span></span>
-        </div>
+    <div class="grid gap-[20px] lg:grid-cols-[minmax(0,2fr)_464px] xl:grid-cols-[832px_588px]">
+      <div class=" rounded-[10px] border border-line">
+      <div class="hidden grid-cols-[340px_80px_229px_85px_40px] items-center gap-[4px] rounded-t-[9px] bg-soft px-[20px] py-[23px] text-[16px] leading-[20px] font-semibold text-[#555861] md:grid">
+        <span>Product Details</span>
+  <span>Price</span>
+  <span>Quantity</span>
+  <span>Subtotal</span>
+  <span></span>
+</div>
         <div data-cart-items></div>
         <p data-cart-empty class="hidden px-[20px] py-8 text-center text-sm text-body">
           Your cart is empty.
         </p>
         <div class="flex h-[80px] items-center justify-between px-[20px]">
-          <a href="/shop" class="text-[14px] leading-[14px] font-medium text-primary">
+          <a href="/shop" class="text-[18px] leading-[30px] font-semibold text-primary">
             ← Continue Shopping
           </a>
-          <button type="button" data-cart-action="clear" class="inline-flex h-[32px] items-center justify-center rounded-full border border-primary px-[20px] text-[12px] font-medium text-primary transition hover:bg-primary hover:text-white">
+          <button type="button" data-cart-action="clear" class="inline-flex  items-center justify-center rounded-full border border-primary px-[25px] py-[10px] text-[16px] leading-[21px] font-medium text-primary transition hover:bg-primary hover:text-white">
             Clear Cart
           </button>
         </div>
       </div>
 
-      <aside class="h-[349px] rounded-[10px] border border-line px-[20px] pt-[22px]">
-        <div class="mb-[12px] flex h-[70px] items-start justify-between border-b border-line">
-          <h2 class="text-[26px] leading-[26px] font-semibold text-navy">Cart Totals</h2>
-          <span class="mt-[-2px] flex h-[40px] items-center rounded-full bg-[#68A5C41A] px-[16px] text-[12px] leading-[12px] text-navy">
+      <aside class=" rounded-[10px] border border-line p-[30px]">
+        <div class="mb-[25px] flex pb-[25px] items-start justify-between border-b border-line">
+          <h2 class="text-[26px] leading-[26px] md:text-[34px] leading-[42px] font-medium text-navy">Cart Totals</h2>
+          <span class="mt-[-2px] flex items-center rounded-[150px] bg-[#E7E7E8] px-[25px] py-[10px] text-[16px] leading-[21px] text-navy">
             <span data-cart-products-label>0 Products</span>
           </span>
         </div>
         <dl class="flex flex-col text-[13px] leading-[13px]">
-          <div class="flex h-[38px] items-start justify-between">
+          <div class="flex text-base text-[#555861] items-start leading-[30px] justify-between pb-[10px] border-b border-dashed border-[#E7E7E8]">
             <dt>Cyprus VAT ({site.vatRate * 100}%)</dt>
-            <dd data-cart-vat>€0,00</dd>
+            <dd class="text-semibold text-[#555861]">€0,00</dd>
           </div>
-          <div class="flex h-[49px] items-start justify-between border-b border-line">
+          <div class="flex pt-[10px] text-base text-[#555861] items-start justify-between">
             <dt>Shipping &amp; Delivery</dt>
-            <dd class="text-[12px] leading-[12px] font-medium text-primary">FREE</dd>
+            <dd class="text-[12px] leading-[30px] md:text-lg leading-[30px] font-medium text-primary">FREE</dd>
           </div>
-          <div class="flex h-[83px] items-center justify-between font-semibold text-navy">
+          <div class="mb-[40px] flex pt-[25px] mt-[25px] border-t border-[#E7E7E8] items-center text-base leading-[30px] justify-between font-semibold text-navy">
             <dt>Total</dt>
-            <dd data-cart-total class="text-[20px] leading-[20px] text-primary">€0,00</dd>
+            <dd  class="text-[24px] leading-[30px] text-primary">€0,00</dd>
           </div>
         </dl>
-        <Button href="/checkout" size="lg" class="h-[58px] w-full text-[16px]">
+        <Button href="/checkout" size="lg" class="h-[70px] w-full text-[21px] leading-[30px]">
           Proceed to Checkout
         </Button>
       </aside>
