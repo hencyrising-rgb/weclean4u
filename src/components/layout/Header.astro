@@ -22,14 +22,14 @@ const whatsappPath =
 ---
 
 <header class="relative z-30 border-b border-line bg-white">
-  <Container class="relative flex h-[104px] items-center justify-between gap-6">
+  <Container class="relative flex h-[72px] items-center justify-between gap-6 lg:h-[104px]">
 
     <!-- Logo -->
    <a href="/" aria-label="WeClean4U home" class="shrink-0">
   <img
     src="/images/logo.png"
     alt="Website Logo"
-    class="h-[54px] w-auto object-contain"
+    class="h-[42px] w-auto object-contain lg:h-[54px]"
   />
 </a>
 
@@ -45,19 +45,27 @@ const whatsappPath =
       <Menu color="#555861" size={26} />
     </label>
 
+    <!-- Mobile Backdrop -->
+    <label
+      for="menu-toggle"
+      aria-label="Close menu"
+      class="fixed inset-0 z-40 hidden bg-black/40 backdrop-blur-[1px] peer-checked:block lg:hidden"
+    ></label>
+
     <!-- Navigation Sidebar -->
     <nav
-      class="fixed inset-y-0 left-0 z-50 flex w-[320px] max-w-[85vw] -translate-x-full flex-col overflow-y-auto border-r border-line bg-white px-6 py-6 shadow-2xl transition-transform duration-300 peer-checked:translate-x-0 lg:static lg:z-auto lg:w-auto lg:max-w-none lg:translate-x-0 lg:flex-1 lg:flex-row lg:items-center lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:shadow-none"
+      class="fixed inset-y-0 left-0 z-50 flex w-[320px] max-w-[85vw] -translate-x-full flex-col overflow-y-auto border-r border-line bg-white px-5 py-5 shadow-2xl transition-transform duration-300 peer-checked:translate-x-0 lg:static lg:z-auto lg:w-auto lg:max-w-none lg:translate-x-0 lg:flex-1 lg:flex-row lg:items-center lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:shadow-none"
     >
 
       <!-- Sidebar Header: Logo + Close Button -->
-      <div class="mb-8 flex items-center justify-between border-b border-line pb-5 lg:hidden">
+      <div class="mb-4 flex items-center justify-between border-b border-line pb-4 lg:hidden">
+        <a href="/" aria-label="WeClean4U home" class="shrink-0">
         <img
           src="/images/logo.png"
           alt="Website Logo"
           class="h-[48px] w-auto object-contain"
         />
-
+        </a>
         <label
           for="menu-toggle"
           class="grid size-10 cursor-pointer place-items-center rounded-full bg-soft text-navy transition hover:bg-gray-200"
@@ -68,7 +76,7 @@ const whatsappPath =
       </div>
 
       <!-- Navigation Links -->
-      <ul class="flex flex-col gap-3 lg:mx-auto lg:flex-row lg:items-center xl:gap-[25px]">
+      <ul class="flex flex-col gap-1 lg:mx-auto lg:flex-row lg:items-center xl:gap-[25px]">
 
         {navLinks.map((item) => (
           <li class="group relative" data-dropdown-item data-open="false">
@@ -76,7 +84,7 @@ const whatsappPath =
             <div class="flex items-center justify-between gap-[4px] xl:gap-[10px]">
               <a
                 href={item.href}
-                class:list={[link, isActive(item.href) && "text-secondary"]}
+                class:list={[link, "flex-1 rounded-lg px-3 py-2.5 hover:bg-soft lg:flex-none lg:rounded-none lg:p-0 lg:hover:bg-transparent", isActive(item.href) && "bg-soft/70 text-secondary lg:bg-transparent"]}
               >
                 {item.label}
               </a>
@@ -134,7 +142,7 @@ const whatsappPath =
         <li class="lg:hidden">
           <a
             href="/shop"
-            class:list={[link, "block", isActive("/shop") && "text-secondary"]}
+            class:list={[link, "block rounded-lg px-3 py-2.5 hover:bg-soft", isActive("/shop") && "bg-soft/70 text-secondary"]}
           >
             Shop
           </a>
@@ -144,7 +152,7 @@ const whatsappPath =
         <li class="lg:hidden">
           <a
             href="/cart"
-            class="flex items-center gap-3 text-[16px] text-[#555861] transition hover:text-secondary"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14px] text-[#555861] transition hover:bg-soft hover:text-secondary"
           >
             <svg
               width="20"
@@ -221,8 +229,8 @@ const whatsappPath =
       </div>
 
       <!-- Mobile WhatsApp Button -->
-      <div class="mt-auto border-t border-line pt-6 lg:hidden">
-        <Button href={site.whatsapp} variant="whatsapp">
+      <div class="mt-auto border-t border-line pt-4 lg:hidden">
+        <Button href={site.whatsapp} variant="whatsapp" class="w-full justify-center">
           <svg
             width="20"
             height="20"

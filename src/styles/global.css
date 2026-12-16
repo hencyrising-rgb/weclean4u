@@ -2,7 +2,7 @@
 
 /* All design tokens live here. Change once, updates everywhere. */
 @theme {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", sans-serif;
 
   --color-primary: #68a5c4;
   --color-secondary: #ffa47b;

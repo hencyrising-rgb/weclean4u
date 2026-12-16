@@ -13,9 +13,9 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 <BaseLayout title={product.name}>
   <Section class="!pt-[48px] pb-[48px] md:!pt-[70px] md:pb-[90px]">
     <div class="grid gap-[20px] xl:grid-cols-2">
-      <div>
-        <!-- Main image: fluid below xl, fixed 710×562 at xl+ -->
-        <div class="flex xl:w-[710px] xl:h-[562px] aspect-[1.18] xl:aspect-auto items-center justify-center rounded-[9px] border border-[#E2E8F0] bg-white p-[30px]">
+      <div class="min-w-0">
+        <!-- Main image: fluid below xl, fixed 710×562 at xl+ (capped to column width so it never overlaps) -->
+        <div class="flex w-full xl:max-w-[710px] xl:h-[562px] aspect-[1.18] max-h-[320px] sm:max-h-[420px] lg:max-h-[460px] xl:max-h-none xl:aspect-auto items-center justify-center rounded-[9px] border border-[#E2E8F0] bg-white p-4 sm:p-[30px]">
           <img data-product-main-image src={product.image} alt={product.name} class="h-full w-full object-contain" />
         </div>
        <div data-product-gallery class="mt-[20px] w-full min-w-0">
@@ -46,7 +46,7 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
   </div>
 </div>
       </div>
-      <div data-product-detail data-product-slug={product.slug} class="h-fit rounded-[10px] border border-line p-[20px] sm:p-[30px]">
+      <div data-product-detail data-product-slug={product.slug} class="h-fit rounded-[10px] border border-line p-3 sm:p-[20px] lg:p-[30px]">
         <h1 class="text-[20px] leading-[28px] md:leading-[42px] md:text-[36px] font-medium text-navy">{product.name}</h1>
         <p class="mt-[20px] text-[13px] md:text-base md:leading-[30px] text-body">
           {product.description}
@@ -56,7 +56,7 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
          
 <div
   data-product-quantity-control
-  class="flex h-[60px] xl:h-[68px] w-full sm:w-[206px] items-center justify-between rounded-full border border-[#E5E5E5] bg-white px-[20px]"
+  class="flex h-[48px] sm:h-[60px] w-full sm:w-[206px] items-center justify-between rounded-full border border-[#E5E5E5] bg-white px-[20px]"
 >
   <button
     type="button"
@@ -69,7 +69,7 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   <span
     data-product-quantity-value
-    class="w-[24px] text-center text-[26px] leading-none font-medium text-[#101828]"
+    class="w-[24px] text-center text-[20px] sm:text-[26px] leading-none font-medium text-[#101828]"
   >
     1
   </span>
@@ -84,12 +84,11 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
   </button>
 </div>
 
-          <button type="button" data-cart-add={product.slug} class="inline-flex h-[60px] xl:h-[68px] cursor-pointer flex-1 items-center justify-center gap-[12px] rounded-[150px] bg-primary px-6 text-[16px] xl:text-[21px] leading-[30px] font-medium text-white transition hover:bg-primary/90">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="9" cy="20" r="1"></circle>
-              <circle cx="19" cy="20" r="1"></circle>
-              <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H7"></path>
-            </svg>
+          <button type="button" data-cart-add={product.slug} class="inline-flex h-[60px] cursor-pointer flex-1 items-center justify-center gap-[12px] rounded-[150px] bg-primary py-2 sm:py-0 px-5 sm:px-6 text-[15px] sm:text-[16px] xl:text-[21px] leading-[30px] font-medium text-white transition hover:bg-primary/90">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="size-4 sm:size-6">
+          <path d="M7.5 14.25L5.106 5.272L4.723 3.835C4.591 3.343 4.146 3 3.636 3H2.25M5.106 5.272C10.6766 5.11589 16.2419 5.73515 21.642 7.112C20.818 9.566 19.839 11.95 18.718 14.25H7.5M7.5 14.25C6.70435 14.25 5.94129 14.5661 5.37868 15.1287C4.81607 15.6913 4.5 16.4544 4.5 17.25H20.25M6 20.25C6 20.4489 5.92098 20.6397 5.78033 20.7803C5.63968 20.921 5.44891 21 5.25 21C5.05109 21 4.86032 20.921 4.71967 20.7803C4.57902 20.6397 4.5 20.4489 4.5 20.25C4.5 20.0511 4.57902 19.8603 4.71967 19.7197C4.86032 19.579 5.05109 19.5 5.25 19.5C5.44891 19.5 5.63968 19.579 5.78033 19.7197C5.92098 19.8603 6 20.0511 6 20.25ZM18.75 20.25C18.75 20.4489 18.671 20.6397 18.5303 20.7803C18.3897 20.921 18.1989 21 18 21C17.8011 21 17.6103 20.921 17.4697 20.7803C17.329 20.6397 17.25 20.4489 17.25 20.25C17.25 20.0511 17.329 19.8603 17.4697 19.7197C17.6103 19.579 17.8011 19.5 18 19.5C18.1989 19.5 18.3897 19.579 18.5303 19.7197C18.671 19.8603 18.75 20.0511 18.75 20.25Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+          </svg>
+
             Add to Cart
           </button>
         </div>
@@ -109,7 +108,7 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
     Product Description
   </span>
 </h2>
-      <div class="p-[16px] sm:p-[30px]">
+      <div class="p-4 lg:p-[30px]">
         <h3 class="text-[18px] sm:text-[24px] xl:text-[34px] xl:leading-[32px] font-semibold text-navy">{product.name}</h3>
        <p class="mt-[20px] text-[14px] sm:text-[16px] leading-[28px] sm:leading-[30.39px] font-normal text-[#555861]">
   Toilet paper dispenser of Elegance, manufactured by Losdi in ABS, makes it a very resistant dispenser with anti-vandalism features.
@@ -130,12 +129,12 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
     <h2 class="mb-[30px] mt-[60px] xl:mt-[110px] text-[20px] sm:text-[24px] xl:text-[36px] leading-[32px] font-semibold text-[#171C1F]">Related products</h2>
     <div class="grid gap-[20px] sm:grid-cols-2 xl:grid-cols-3">
       {related.map((p) => (
-        <div class="group flex h-full flex-col rounded-[10px] border border-[#E2E8F0] bg-white p-[20px] sm:p-[30px] transition-all duration-300 hover:shadow-lg">
+        <div class="group flex h-full flex-col rounded-[10px] border border-[#E2E8F0] bg-white p-3 lg:p-[30px] transition-all duration-300 hover:shadow-lg">
           <a href={`/shop/${p.slug}`} class="flex h-full flex-col">
             <div class="relative flex h-[200px] sm:h-[280px] xl:h-[350px] w-full items-center justify-center overflow-hidden rounded-[15px] border border-[#68A5C426] py-[20px] sm:py-[32px]">
               <img src={p.image} alt={p.name} loading="lazy" class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" />
             </div>
-            <div class="flex flex-1 flex-col gap-[10px] pt-[10px]">
+            <div class="flex flex-1 flex-col gap-1 md:gap-[10px] pt-[10px]">
               <h3 class="line-clamp-2 text-[14px] sm:text-[15px] leading-[21px] font-medium text-[#0C111D] xl:text-[18px]">{p.name}</h3>
               {p.description && <p class="line-clamp-1 text-sm leading-[30px] text-[#555861] xl:text-[18px]">{p.description}</p>}
               <p class="mt-auto text-[16px] leading-[30px] font-semibold text-primary xl:text-[22px]">{formatPrice(p.price)}</p>

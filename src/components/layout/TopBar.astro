@@ -5,26 +5,26 @@ import Container from "@/components/common/Container.astro";
 const starPath =
   "M9.97392 3.62134C9.94194 3.52225 9.88151 3.43475 9.80015 3.36977C9.71879 3.30479 9.6201 3.26518 9.51639 3.2559L6.6301 2.99381L5.48881 0.32245C5.40462 0.126683 5.21298 0 5.00004 0C4.78711 0 4.59544 0.126702 4.5113 0.322938L3.36998 2.99383L0.48325 3.2559C0.379657 3.26539 0.281126 3.30508 0.199875 3.37004C0.118624 3.435 0.0582256 3.52238 0.026168 3.62134C-0.0396735 3.82385 0.0211288 4.04594 0.181582 4.18595L2.36328 6.09928L1.71994 8.93314C1.67287 9.1415 1.75373 9.3569 1.92663 9.48186C2.01954 9.54901 2.12827 9.58319 2.2379 9.58319C2.33244 9.58319 2.42619 9.5577 2.51037 9.50735L5.00004 8.01934L7.48882 9.50735C7.67093 9.61692 7.90051 9.6069 8.07301 9.48186C8.15746 9.42073 8.22208 9.33613 8.25883 9.23857C8.29558 9.141 8.30283 9.03479 8.2797 8.93314L7.63638 6.09928L9.81806 4.18634C9.89654 4.11779 9.95315 4.0277 9.98086 3.92725C10.0086 3.8268 10.0062 3.72043 9.97392 3.62134Z";
 
-const text = "text-xs leading-[14px] sm:text-[13px] lg:text-[14px]";
+const text = "text-[10px] leading-[14px] sm:text-[13px] lg:text-[14px]";
 ---
 
-<div class="w-full bg-[#0C111D] py-3 text-white lg:flex lg:h-[54px] lg:items-center lg:py-0">
+<div class="w-full bg-[#0C111D] py-2 text-white lg:flex lg:h-[54px] lg:items-center lg:py-0">
   <Container
-    class="flex flex-col items-center gap-3 lg:h-full lg:flex-row lg:justify-between lg:gap-0"
+    class="flex flex-col items-center gap-1.5 lg:h-full lg:flex-row lg:justify-between lg:gap-0"
   >
     <!-- Left: Ratings -->
     <div
-      class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:flex-nowrap lg:justify-start lg:gap-[30px]"
+      class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-5 lg:flex-nowrap lg:justify-start lg:gap-[30px]"
     >
       <!-- Google Rating -->
-      <div class="flex items-center gap-2 sm:gap-[10px]">
+      <div class="flex items-center gap-1 sm:gap-[10px]">
         <svg
           width="16"
           height="16"
           viewBox="0 0 16 16"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          class="size-4 shrink-0"
+          class="size-3 shrink-0 sm:size-4"
         >
           <g clip-path="url(#clip0_1182_942)">
             <path
@@ -53,7 +53,7 @@ const text = "text-xs leading-[14px] sm:text-[13px] lg:text-[14px]";
 
         <span class={text}>Google</span>
         <span class={text}>4.9</span>
-        <div class="flex items-center gap-[3px] sm:gap-[6px] lg:gap-[10px]">
+        <div class="flex items-center gap-[1.5px] sm:gap-[6px] lg:gap-[10px]">
           {
             Array.from({ length: 5 }).map(() => (
               <svg
@@ -62,7 +62,7 @@ const text = "text-xs leading-[14px] sm:text-[13px] lg:text-[14px]";
                 viewBox="0 0 10 10"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                class="size-[10px] shrink-0"
+                class="size-2 shrink-0 sm:size-[10px]"
               >
                 <path d={starPath} fill="#FFC107" />
               </svg>
@@ -72,17 +72,17 @@ const text = "text-xs leading-[14px] sm:text-[13px] lg:text-[14px]";
       </div>
 
       <!-- Divider (only when both ratings sit on one line) -->
-      <span class="hidden h-3 w-px bg-gray-600 sm:block"></span>
+      <span class="h-2.5 w-px bg-gray-600 sm:h-3"></span>
 
       <!-- Facebook Rating -->
-      <div class="flex items-center gap-2 sm:gap-[10px]">
+      <div class="flex items-center gap-1 sm:gap-[10px]">
         <svg
           width="16"
           height="16"
           viewBox="0 0 16 16"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          class="size-4 shrink-0"
+          class="size-3 shrink-0 sm:size-4"
         >
           <g clip-path="url(#clip0_1182_971)">
             <path
@@ -99,7 +99,7 @@ const text = "text-xs leading-[14px] sm:text-[13px] lg:text-[14px]";
 
         <span class={text}>Facebook</span>
         <span class={text}>5.0</span>
-        <div class="flex items-center gap-[3px] sm:gap-[6px] lg:gap-[10px]">
+        <div class="flex items-center gap-[1.5px] sm:gap-[6px] lg:gap-[10px]">
           {
             Array.from({ length: 5 }).map(() => (
               <svg
@@ -108,7 +108,7 @@ const text = "text-xs leading-[14px] sm:text-[13px] lg:text-[14px]";
                 viewBox="0 0 10 10"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                class="size-[10px] shrink-0"
+                class="size-2 shrink-0 sm:size-[10px]"
               >
                 <path d={starPath} fill="#FFC107" />
               </svg>
@@ -122,12 +122,12 @@ const text = "text-xs leading-[14px] sm:text-[13px] lg:text-[14px]";
     <div
       class:list={[
         text,
-        "flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:flex-nowrap lg:justify-end lg:gap-[30px]",
+        "flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 sm:gap-x-5 lg:flex-nowrap lg:justify-end lg:gap-[30px]",
       ]}
     >
       <a
         href="mailto:info@weclean4u.com.cy"
-        class="flex items-center gap-2 whitespace-nowrap transition hover:text-gray-300 sm:gap-[10px]"
+        class="flex items-center gap-1 whitespace-nowrap transition hover:text-gray-300 sm:gap-[10px]"
       >
         <svg
           width="14"
@@ -135,7 +135,7 @@ const text = "text-xs leading-[14px] sm:text-[13px] lg:text-[14px]";
           viewBox="0 0 14 14"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          class="size-[14px] shrink-0"
+          class="size-3 shrink-0 sm:size-[14px]"
         >
           <path
             d="M7.40496 8.76848C7.27273 8.85113 7.12397 8.88419 6.99174 8.88419C6.8595 8.88419 6.71074 8.85113 6.57851 8.76848L0 4.75195V10.0908C0 11.2313 0.92562 12.1569 2.06612 12.1569H11.9339C13.0744 12.1569 14 11.2313 14 10.0908V4.75195L7.40496 8.76848Z"
