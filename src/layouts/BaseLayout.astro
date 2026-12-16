@@ -126,7 +126,7 @@ const { title, description = site.description } = Astro.props;
               const name = escapeHtml(product.name);
               const image = escapeHtml(product.image);
        return `
-  <div data-cart-row="${slug}" class="flex flex-col gap-[14px] border-b border-line px-[16px] py-[16px] md:px-[20px] md:py-[20px] xl:grid xl:grid-cols-[minmax(0,340fr)_80px_minmax(150px,229fr)_85px_40px] xl:items-center xl:gap-[4px] xl:py-[10px]">
+  <div data-cart-row="${slug}" class="mx-[16px] md:mx-[20px] flex flex-col gap-[14px] border-b border-line last:border-b-0 py-[16px] md:py-[20px] xl:grid xl:grid-cols-[minmax(0,340fr)_80px_minmax(150px,229fr)_85px_40px] xl:items-center xl:gap-[4px] xl:py-[10px]">
 
     <!-- Product Details -->
     <div class="flex min-w-0 items-center gap-[12px] xl:gap-[14px]">
