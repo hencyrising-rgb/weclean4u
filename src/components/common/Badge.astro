@@ -3,7 +3,7 @@ interface Props { dark?: boolean; class?: string }
 const { dark = false, class: className = '' } = Astro.props;
 ---
 <span class:list={[
-  'inline-flex w-fit items-center gap-[10px] rounded-full px-[16px] py-[9px] md:px-[20px] md:py-[9px] text-[14px] md:text-sm leading-[16px] uppercase',
+  'inline-flex w-fit items-center gap-[10px] rounded-full px-[16px] py-[9px] md:px-[20px] md:py-[9px] text-[14px] md:text-sm md:leading-[16px] uppercase',
   dark ? 'bg-[#68A5C44D] text-white' : 'bg-[#68A5C426] text-[#0C111D]',
   className
 ]}>

@@ -39,13 +39,13 @@ const { title, subtitle, badge, notes = [], serviceOptions } = Astro.props;
   )}
 
   <!-- Title -->
-  <h2 class=" mt-[20px] text-[20px] md:text-[24px] leading-[24px] font-medium text-[#000000]">
+  <h2 class=" mt-[20px] text-[20px] md:text-[24px] md:leading-[24px] font-medium text-[#000000]">
     {title}
   </h2>
 
   <!-- Subtitle -->
   {subtitle && (
-    <p class="mt-[10px] text-[14px] md:text-[16px] leading-[16px] text-[#555861]">
+    <p class="mt-[10px] text-[14px] md:text-[16px] md:leading-[16px] text-[#555861]">
       {subtitle}
     </p>
   )}

@@ -15,7 +15,7 @@ const photos = [
 <!-- Newsletter: top half sits on white, bottom half overlaps the navy footer -->
 <section class="bg-linear-to-b from-white from-50% to-navy to-50%">
   <Container>
-    <div class="mx-auto grid grid-cols-1 items-center gap-6 rounded-[30px] bg-primary px-5 py-8 text-white md:gap-8 md:px-[44px] md:py-[50px] lg:grid-cols-2">
+    <div class="mx-auto grid grid-cols-1 items-center gap-6 rounded-[30px] bg-primary px-5 py-8 text-white md:gap-8 md:px-[70px] md:py-[60px] lg:grid-cols-2">
       <div class="flex min-w-0 max-w-[581px] flex-col items-start [&>*]:max-w-full">
         <Badge dark class="!bg-[#FFFFFF26]">
           <svg
@@ -29,10 +29,10 @@ const photos = [
           </svg>
           Your office. One less thing to manage.
         </Badge>
-        <h2 class="mt-[20px] text-[26px] font-light leading-tight md:text-[32px]">
+        <h2 class="mt-[20px] text-[26px] font-light md:leading-[56px] md:text-[36px]">
           Join the <strong class="font-semibold">WeClean4U</strong> Family!
         </h2>
-        <p class="mt-[10px] text-[14px] leading-[22px] md:text-base text-[#E7E7E8]">
+        <p class="mt-[10px] text-[14px] md:leading-[28px] md:text-[18px]  text-[#E7E7E8]">
           Sign up for our newsletter to get cleaning tips, special deals, and
           discounts. No spam, just great offers!
         </p>
@@ -40,18 +40,18 @@ const photos = [
 
       <form
         action="#"
-        class="flex min-w-0 flex-col gap-2 rounded-2xl bg-white p-[8px] md:flex-row md:items-center md:rounded-full lg:w-full lg:max-w-[620px]"
+        class="flex min-w-0 flex-col gap-2 rounded-[24px] bg-white p-[8px] sm:flex-row sm:items-center sm:rounded-full md:flex-row md:items-center md:rounded-full lg:w-full lg:max-w-[620px]"
       >
         <input
           type="email"
           required
           placeholder="Enter your email address..."
-          class="w-full min-w-0 bg-transparent px-4 py-3 text-[13px] md:text-[16px] text-body outline-none placeholder:text-body/50 md:w-auto md:flex-1 md:py-0"
+          class="w-full min-w-0 bg-transparent px-4 py-3 text-[13px] md:text-[16px] text-body outline-none placeholder:text-body/50 sm:w-auto sm:flex-1 sm:py-0 md:w-auto md:flex-1 md:py-0"
         />
         <Button
           type="submit"
           variant="secondary"
-          class="w-full shrink-0 md:w-auto"
+          class="w-full shrink-0 sm:w-auto md:w-auto"
         >
           Get My Free Quote
         </Button>
@@ -60,7 +60,7 @@ const photos = [
   </Container>
 </section>
 
-<footer class="bg-navy pb-6 pt-[60px] text-[14px] leading-[24px] text-white/80">
+<footer class="bg-navy pb-[30px] pt-[60px] text-[14px] leading-[24px]">
   <Container>
     <div class="mx-auto">
      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-[minmax(220px,1fr)_minmax(0,426px)_minmax(0,426px)] xl:gap-[30px]">
@@ -204,7 +204,7 @@ const photos = [
         </div>
       </div>
 
-      <p class="mt-10 border-t border-[#555861] pt-6 text-center text-[14px] text-[#E7E7E8]">
+      <p class="mt-[60px] border-t border-[#555861] pt-[30px] text-center text-[14px] md:text-[18px] leading-[18px] text-[#E7E7E8]">
         © {new Date().getFullYear()} WeClean4u Copyrights Reserved ©
       </p>
     </div>

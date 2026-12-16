@@ -1,0 +1,39 @@
+---
+import Container from '@/components/common/Container.astro';
+import RichTitle from '@/components/common/RichTitle.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+
+interface Props {
+  badge: string;
+  title: string;
+  subtitle: string;
+  items: { image: string; title: string; text: string }[];
+}
+
+const { badge, title, subtitle, items } = Astro.props;
+---
+
+<section class="bg-white py-12 md:py-[110px]">
+  <Container>
+    <SectionHeading {badge} {title} {subtitle} class='pb-[8px]' />
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item) => (
+        <article class="rounded-[14px] border border-line bg-[linear-gradient(146.52deg,#F6FCFF_0%,#E9F2F8_100%)] px-[20px] pt-[20px] pb-[35px]">
+          <img
+            src={item.image}
+            alt=""
+            loading="lazy"
+
+          />
+          <div class="px-[5px] pt-[25px]">
+            <h3 class="text-sm font-semibold md:leading-[18px] text-[18px] text-[#0C111D]">
+              <RichTitle text={item.title} />
+            </h3>
+            <p class="mt-[10px] text-xs md:text-[14px] md:leading-[20px] text-[#555861]">{item.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Container>
+</section>
