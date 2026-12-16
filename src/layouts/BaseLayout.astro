@@ -234,11 +234,11 @@ const { title, description = site.description } = Astro.props;
               const name = escapeHtml(product.name);
               const image = escapeHtml(product.image);
              return `
-  <li data-checkout-row="${slug}" class="flex items-center gap-[15px] border-b border-line py-[20px] last:border-0">
+  <li data-checkout-row="${slug}" class="flex items-center gap-[10px] lg:gap-[15px] border-b border-line py-[16px] lg:py-[20px] last:border-0">
     <img
       src="${image}"
       alt="${name}"
-      class="size-[89px] shrink-0 rounded-[9px] border border-line object-contain p-2"
+      class="size-[68px] lg:size-[89px] shrink-0 rounded-[9px] border border-line object-contain p-2"
     />
 
     <div class="flex min-w-0 flex-1 flex-col">
@@ -250,14 +250,14 @@ const { title, description = site.description } = Astro.props;
         ${formatPrice(product.price)}
       </span>
 
-      <div class="mt-[15px] flex items-center gap-[10px]">
-        <div class="flex h-[34px] w-[100px] shrink-0 items-center justify-between rounded-full border border-line px-[8px]">
+      <div class="mt-[15px] flex flex-wrap items-center gap-[8px] lg:gap-[10px]">
+        <div class="flex h-[34px] w-[84px] lg:w-[100px] shrink-0 items-center justify-between rounded-full border border-line px-[6px] lg:px-[8px]">
         <button
           type="button"
           data-cart-action="decrease"
           data-cart-slug="${slug}"
           aria-label="Decrease ${name} quantity"
-          class="grid size-6 place-items-center text-[18px] text-navy cursor-pointer"
+          class="grid size-6 place-items-center text-[18px] text-navy"
         >−</button>
 
         <span data-checkout-qty class="text-[13px] font-medium text-navy">
@@ -269,7 +269,7 @@ const { title, description = site.description } = Astro.props;
           data-cart-action="increase"
           data-cart-slug="${slug}"
           aria-label="Increase ${name} quantity"
-          class="grid size-6 place-items-center text-[18px] text-navy cursor-pointer"
+          class="grid size-6 place-items-center text-[18px] text-navy"
         >+</button>
       </div>
 
