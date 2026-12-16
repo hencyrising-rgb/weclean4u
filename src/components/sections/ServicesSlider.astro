@@ -15,7 +15,7 @@ const items = services.filter((s) => !s.hideInSlider);
 
 <section
   class:list={[
-    'overflow-x-clip py-12 md:py-[110px]',
+    'py-12 md:py-[110px]',
     dark ? 'bg-navy text-white' : 'bg-white text-[#0C111D]',
   ]}
 >
@@ -25,16 +25,16 @@ const items = services.filter((s) => !s.hideInSlider);
       title="Our *Cleaning Services* in ~Limassol~"
       subtitle="From everyday cleaning to specialist deep cleans, we deliver reliable solutions to keep your home and workplace fresh, clean, and welcoming."
        class='max-w-[906px] mx-auto'
-       descriptionClass='!leading-[20px]'
+       descriptionClass='!leading-[26px]'
       {dark}
     />
   </Container>
 
-  <div class="w-full overflow-hidden pb-2">
+  <div class="w-full overflow-hidden">
     <div class="services-swiper swiper">
       <div class="swiper-wrapper">
         {items.map((s) => (
-          <div class="swiper-slide !w-[290px]">
+          <div class="swiper-slide max-w-[337px]">
             <ServiceCard service={s} {dark} />
           </div>
         ))}
