@@ -17,6 +17,8 @@ interface Props {
   formBadge?: string;
   formNotes?: string[];
   serviceOptions?: string[];
+  formTitleClass?: string;
+  formSubtitleClass?: string;
 }
 const {
   eyebrow,
@@ -33,6 +35,8 @@ const {
     "No long-term lock-in.",
   ],
   serviceOptions,
+  formTitleClass = '',
+  formSubtitleClass = '',
 } = Astro.props;
 ---
 
@@ -114,6 +118,8 @@ const {
       badge={formBadge}
       notes={formNotes}
       serviceOptions={serviceOptions}
+      titleClass={formTitleClass}
+      subtitleClass={formSubtitleClass}
     />
   </Container>
 </section>

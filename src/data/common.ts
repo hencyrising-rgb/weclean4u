@@ -19,7 +19,7 @@ export const managedItems = items([
 
 export const steps = [
   { title: 'Get in Touch', text: 'Send the short form or message us on WhatsApp. It takes about 30 seconds.' },
-  { title: 'We Assess Your Space', text: 'We discuss your Limassol space, its size and requirements, then confirm a plan and a clear price.' },
+  { title: '', text: 'We discuss your Limassol space, its size and requirements, then confirm a plan and a clear price.' },
   { title: 'We Start Cleaning', text: 'Your dedicated team gets to work on your schedule.' },
 ];
 

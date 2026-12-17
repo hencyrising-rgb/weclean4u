@@ -20,12 +20,14 @@ import { site } from "@/data/site";
     formSubtitle="Fill in the form below and we'll get back to you shortly."
     formBadge=""
     formNotes={["We respect your privacy. No spam, ever."]}
+    formTitleClass="!mt-0"
+    formSubtitleClass="!mt-[20px]"
   />
 
   <Section class="pb-[48px] md:pb-[110px]">
-    <div class="mx-auto grid items-center gap-10 lg:grid-cols-2 xl:grid-cols-[1fr_625px] lg:gap-x-[60px]">
+    <div class="mx-auto grid w-full min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-2 xl:grid-cols-[1fr_625px] lg:gap-x-[60px]">
       <!-- Left -->
-      <div class="flex flex-col items-start">
+      <div class="flex min-w-0 flex-col items-start">
         <Badge>
           <svg
             width="6"
@@ -43,30 +45,29 @@ import { site } from "@/data/site";
           Get in Touch with <span class="text-primary">WeClean4U</span>     
         </h2>
 
-        <div class="mt-[25px] max-w-[710px] text-[14px] leading-[22px] text-[#555861] md:text-[16px] md:leading-[28px]">
-          <p>
-            Have a question? Need a professional cleaning service?
-            <strong class="font-semibold">We’re here to help!</strong>
-            Whether it’s for your
-            <strong class="font-semibold">
-              home, office, or business
-            </strong>
-            , our expert cleaning team is ready to make your space spotless.
-          </p>
-          <p class="mt-[22px]">
-            Reach out to us for
-            <strong class="font-semibold">
-              bookings, inquiries, or custom cleaning requests
-            </strong>
-            —we’d love to hear from you!
-          </p>
+        <div class="mt-[25px] min-w-0 max-w-[710px] text-[14px] leading-[22px] text-[#555861] md:text-[16px] md:leading-[28px]">
+         <p>
+  Have a question? Need a professional cleaning service?
+  <strong class="font-semibold">We’re here to help!</strong>
+  Whether it’s for your
+  <strong class="font-semibold">
+    home, office, or business
+  </strong>
+  , our expert cleaning team is ready to make your space spotless.
+  <br /><br />
+  Reach out to us for
+  <strong class="font-semibold">
+    bookings, inquiries, or custom cleaning requests
+  </strong>
+  —we’d love to hear from you!
+</p>
         </div>
 
         <h3 class="mt-[30px] text-[18px] font-semibold leading-[28px] text-navy md:text-[22px]">
           Connect With Us
         </h3>
 
-        <div class="mt-[23px] flex flex-wrap items-center gap-[20px]">
+        <div class="mt-[23px] flex min-w-0 flex-wrap items-center gap-[20px]">
           <a
             href="https://www.facebook.com/WeClean4U.com.cy/"
             target="_blank"
@@ -87,7 +88,7 @@ import { site } from "@/data/site";
             href="https://www.trustpilot.com/review/weclean4u.com.cy"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex h-[54px] items-center gap-[10px] rounded-full bg-[#2E9E5B] px-[30px] text-[16px] font-medium text-white"
+            class="flex h-[54px] max-w-full items-center gap-[10px] rounded-full bg-[#2E9E5B] px-[30px] text-[16px] font-medium text-white max-xl:px-4 max-xl:text-[14px]"
           >
             <img src="/images/icons/whitestar.png" alt="" class="size-[20px] object-contain" />
             Leave a review on Trustpilot

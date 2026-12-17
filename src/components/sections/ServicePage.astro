@@ -38,7 +38,13 @@ const compareRows = service.comparison ?? comparison;
 
 <TrustBar />
 
-{service.intro && <ServiceIntro name={name} {...service.intro} />}
+{service.intro && (
+  <ServiceIntro
+    name={name}
+    imageWide={service.slug === 'deep-cleaning'}
+    {...service.intro}
+  />
+)}
 
 <ProblemsSection
   badge={problems.badge}
@@ -70,12 +76,16 @@ const compareRows = service.comparison ?? comparison;
       subtitle="Your checklist is built around how your office is used. These are the sectors we set up most often."
       items={sectors}
     />
-    <HowItWorks steps={stepList} />
+    <HowItWorks steps={stepList} class="pb-[48px] md:pb-[110px]" />
   </>
 ) : (
   <>
     <HowItWorks steps={stepList} />
-    <ComparisonSection rows={compareRows} />
+    <ComparisonSection
+      rows={compareRows}
+      sectionClass={service.slug === 'deep-cleaning' ? 'mx-auto max-w-[1440px] pb-[48px]' : ''}
+      headingClass={service.slug === 'deep-cleaning' ? 'xl:!mb-[65px]' : ''}
+    />
     <ServicesSlider />
   </>
 )}

@@ -13,7 +13,7 @@ import { differences, cleanerSteps } from '@/data/about';
 
   <Section class='pb-[48px] md:pb-[110px]'>
   <div class="grid items-center gap-[30px] lg:grid-cols-[640px_1fr]">
-    <div class="flex flex-col gap-[10px]">
+    <div class="flex flex-col">
 
       <Badge>
         <svg
@@ -28,40 +28,41 @@ import { differences, cleanerSteps } from '@/data/about';
         Our goal
       </Badge>
 
-      <h2 class="mt-[20px] text-[32px] leading-[38px] font-medium text-navy md:text-[42px] md:leading-[50px]">
+      <h2 class="mt-[20px] text-[32px] max-w-[560px] font-medium text-navy md:text-[38px] md:leading-[52px]">
         <span class="text-primary">Cleaning and disinfection</span> have never been more important than they are right now.
       </h2>
 
-      <p class="mt-[10px] text-sm leading-7 md:text-base">
+      <p class="mt-[15px] text-sm md:leading-7 md:text-base">
         WeClean4U comes to your help with a qualified team, with people having the necessary experience and training in offering professional cleaning and maintenance services for a variety of areas such as office buildings, commercial areas, schools, kindergartens, medical offices, fairs and exhibitions or public institutions.
       </p>
 
-      <p class="text-sm leading-7 md:text-base">
-        At WeClean4U our staff is carefully selected, clean criminal record and no medical issues. We have a high standard for our professional cleaning solutions and machines.
+      <p class="mt-[15px] text-sm md:leading-7 md:text-base">
+       At WeClean4U our staff is carefully selected, clean criminal record and no medical issues. We have a high standard for our professional cleaning solutions and machines. We adapt easily to the needs of our clients and we approach thoughtfully any given task.
       </p>
     </div>
 
-    <div class="h-[510px]">
+    
       <img
-        src="/images/group.png"
+        src="/images/aboutgroup.png"
         alt="WeClean4U team"
-        class="h-full w-full rounded-2xl bg-soft object-cover"
+        
       />
-    </div>
+    
   </div>
 </Section>
 
   <Section bg="soft" class='pb-[48px] md:pb-[110px]'>
-  <SectionHeading title="What Makes Us *Different*" />
+  <SectionHeading title="What Makes Us *Different*" class="[&_h2]:mt-0" />
 
   <div class="grid gap-[20px] lg:grid-cols-12">
     {differences.map((d, i) => (
       <Card class:list={['flex flex-col gap-[20px] rounded-[10px] bg-white p-[25px]', i < 4 ? 'lg:col-span-3' : 'lg:col-span-4']}>
+       <div class="size-[30px]">
         <img
           src={d.image}
           alt=""
-          class="w-[35px]  object-contain"
         />
+        </div>
         <p class="text-xs md:text-[14px] leading-[24px]" >{d.text}</p>
       </Card>
     ))}
@@ -85,7 +86,7 @@ import { differences, cleanerSteps } from '@/data/about';
       alt="WeClean4U team"
       class="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[710/520]"
     />
-    <h3 class="mt-5 text-[22px] font-medium leading-[32px] text-[#0C111D] sm:mt-[26px] sm:text-[26px] sm:leading-[38px] md:text-[28px] md:leading-[40px] lg:text-[36px] lg:leading-[51px]">
+    <h3 class="mt-5 text-[22px] font-medium leading-[32px] text-[#0C111D] sm:mt-[26px] sm:text-[26px] sm:leading-[38px] md:text-[28px] md:leading-[40px] lg:text-[36px] lg:leading-[52px]">
       At <span class="text-primary">WeClean4U</span> our priority is the needs of
       our customers and understanding how we can help them make a difference in
       their lives.

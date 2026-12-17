@@ -3,9 +3,14 @@ import Section from '@/components/common/Section.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
 import Card from '@/components/common/Card.astro';
 
-const { steps } = Astro.props as { steps: { title: string; text: string }[] };
+interface Props {
+  steps: { title: string; text: string }[];
+  class?: string;
+}
+
+const { steps, class: className = '' } = Astro.props;
 ---
-<Section class='pb-[48px] md:pb-[110px]'>
+<Section class={className}>
   <SectionHeading badge="Let's get started" title="How It *Works*" subtitle="From first message to first clean in 3 simple steps." />
   <div class="grid gap-[40px] md:grid-cols-3">
     {steps.map((s, i) => (

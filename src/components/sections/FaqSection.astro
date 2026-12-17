@@ -7,12 +7,14 @@ const { subtitle, items } = Astro.props as { subtitle: string; items: Faq[] };
 ---
 
 <Section class='pb-[48px] md:pb-[110px]'>
-  <div class="grid gap-10 lg:grid-cols-[1fr_2fr]">
+  <div class="grid md:gap-10 lg:grid-cols-[1fr_2fr]">
     <SectionHeading
       badge="A little more detail"
       title="Frequently Asked ~Questions~"
       subtitle={subtitle}
       align="left"
+      descriptionClass='!leading-[28px] !mt-[10px]'
+      titleClass='!leading-[58px]'
     />
 
     <div>
@@ -23,7 +25,7 @@ const { subtitle, items } = Astro.props as { subtitle: string; items: Faq[] };
           class="group border-b border-[#E2EAF0] last:border-0"
         >
           <summary
-            class="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-normal leading-[24px] text-[#0C111D] md:min-h-[80px] md:text-[18px] [&::-webkit-details-marker]:hidden"
+            class="flex py-[30px] cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-normal leading-[24px] text-[#0C111D] md:min-h-[80px] md:text-[18px] [&::-webkit-details-marker]:hidden"
           >
             {f.q}
 
@@ -45,7 +47,7 @@ const { subtitle, items } = Astro.props as { subtitle: string; items: Faq[] };
             </svg>
           </summary>
 
-          <p class="-mt-2 pb-6 text-[14px] leading-[26px] text-[#555861] md:text-[16px] md:leading-[28px]">
+          <p class="pb-6 text-[14px] leading-[26px] text-[#555861] md:text-[16px] md:leading-[28px]">
             {f.a}
           </p>
         </details>

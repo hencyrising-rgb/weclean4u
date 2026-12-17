@@ -13,8 +13,18 @@ interface Props {
   closing?: string;
   bookLine?: string;
   images: string[];
+  imageWide?: boolean;
 }
-const { name, badge, paragraphs, bullets, closing, bookLine, images } = Astro.props;
+const {
+  name,
+  badge,
+  paragraphs,
+  bullets,
+  closing,
+  bookLine,
+  images,
+  imageWide = false,
+} = Astro.props;
 
 const plural = /services$/i.test(name);
 const title = plural
@@ -38,12 +48,19 @@ const smallDark = 'text-[14px] leading-[24px] text-[#0C111D]';
   <div
     class:list={[
       'mx-auto grid gap-x-[30px] gap-y-8 xl:gap-y-[36px]',
-      twoImages ? 'xl:grid-cols-[640fr_770fr]' : 'xl:grid-cols-2 xl:items-center',
+      twoImages || imageWide
+        ? 'xl:grid-cols-[640fr_770fr] xl:items-center'
+        : 'xl:grid-cols-2 xl:items-center',
     ]}
   >
     <div class="flex flex-col items-start">
       <Badge>{badge}</Badge>
-      <h2 class="mt-[20px] text-[32px] leading-[42px] font-semibold text-[#0C111D] md:text-[38px] md:leading-[52px]">
+      <h2
+        class:list={[
+          'mt-[20px] text-[32px] leading-[42px] font-semibold text-[#0C111D] md:text-[38px] md:leading-[52px]',
+          imageWide && 'xl:text-[32px] xl:leading-[42px]',
+        ]}
+      >
         <RichTitle text={title} />
       </h2>
 

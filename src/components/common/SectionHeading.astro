@@ -10,6 +10,7 @@ interface Props {
   dark?: boolean;
   as?: 'h1' | 'h2';
   class?: string;
+  titleClass?: string;
   descriptionClass?: string;
 }
 
@@ -21,6 +22,7 @@ const {
   dark = false,
   as: Tag = 'h2',
   class: className = '',
+  titleClass = '',
   descriptionClass = '',
 } = Astro.props;
 ---
@@ -58,6 +60,7 @@ const {
     class:list={[
       'mt-[20px] text-3xl font-semibold md:text-[38px] leading-[38px]',
       dark ? 'text-white' : 'text-[#0C111D]',
+      titleClass,
     ]}
   >
     <RichTitle text={title} />

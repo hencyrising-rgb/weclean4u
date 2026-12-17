@@ -12,14 +12,14 @@ import QuoteForm from "@/components/common/QuoteForm.astro";
       <h2 class="mt-[20px] text-3xl leading-[40px] font-semibold text-navy md:text-[48px] md:leading-[72px]">
         <RichTitle text="*Let's Talk* – We're Here to Help" />
       </h2>
-      <p class="mt-[15px] text-sm md:text-base leading-[28px]">
+      <p class="mt-[15px] text-sm md:text-base md:leading-[28px]">
         A dedicated, supervised cleaning team for your Limassol office, working
         to a site-specific checklist, so nothing gets missed and you never have
         to chase a cleaner again.
       </p>
-      <ul class="mt-[45px] flex flex-col gap-[10px] text-base leading-[16px]">
+      <ul class="mt-[45px] flex flex-col gap-[15px] text-base leading-[16px]">
         {["Fast Response", "Personalized Cleaning Solutions" ,"Personalized Cleaning Solutions"].map((t) => (
-          <li class="flex items-center gap-2">
+          <li class="flex items-center gap-[10px] font-semibold">
             <svg
               width="16"
               height="16"
@@ -52,6 +52,7 @@ import QuoteForm from "@/components/common/QuoteForm.astro";
     </div>
     <QuoteForm
       title="Send your Queries"
+      titleClass="!mt-0"
       subtitle="Fill in the form below and we'll get back to you shortly."
       notes={["We respect your privacy. No spam, ever."]}
     />

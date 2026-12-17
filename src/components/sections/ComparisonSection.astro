@@ -2,7 +2,13 @@
 import Section from '@/components/common/Section.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
 
-const { rows } = Astro.props as { rows: string[][] };
+interface Props {
+  rows: string[][];
+  sectionClass?: string;
+  headingClass?: string;
+}
+
+const { rows, sectionClass = '', headingClass = '' } = Astro.props;
 
 /* Icon paths from Figma (one source of truth) */
 const chevronPath =
@@ -17,15 +23,16 @@ const crossPath =
   'M12 1C18.0656 1 23 5.93436 23 12C23 18.0656 18.0656 23 12 23C5.93436 23 1 18.0656 1 12C1 5.93436 5.93436 1 12 1ZM16.416 7.57812C16.0248 7.18753 15.3931 7.18743 15.002 7.57812L11.9951 10.585L8.98926 7.57812C8.59796 7.18728 7.96543 7.18712 7.57422 7.57812C7.1832 7.9693 7.18336 8.60185 7.57422 8.99316L10.5811 12L7.57422 15.0059C7.18336 15.3972 7.18326 16.0297 7.57422 16.4209C7.66702 16.5139 7.77802 16.5874 7.89941 16.6377C8.02074 16.6879 8.15091 16.714 8.28223 16.7139C8.41355 16.714 8.54372 16.688 8.66504 16.6377C8.7863 16.5874 8.89653 16.5138 8.98926 16.4209L11.9951 13.4141L15.002 16.4209C15.197 16.6158 15.4531 16.7139 15.709 16.7139C15.8403 16.714 15.9704 16.6879 16.0918 16.6377C16.213 16.5875 16.3233 16.5138 16.416 16.4209C16.8071 16.0296 16.8071 15.3972 16.416 15.0059L13.4102 12L16.416 8.99316C16.8071 8.60186 16.8071 7.96942 16.416 7.57812Z';
 
 /* Shared sizes. Small screens use the small value, xl (Figma) uses the big one. */
-const header = 'flex h-14 items-center border-b border-[#E4E7EC] text-[18px] font-semibold text-[#0C111D] xl:h-[82px] xl:text-[24px] leading-[26px]';
-const row = 'flex py-[38px] items-center gap-[10px] border-b border-[#E4E7EC] last:border-0 text-[14px] leading-[20px] text-[#0C111D] xl:h-[94px] xl:gap-[14px] xl:text-[18px] xl:leading-[26px]';
+const header = 'flex h-12 md:h-14 items-center border-b border-[#E4E7EC] text-[18px] font-semibold text-[#0C111D] xl:h-[82px] xl:text-[24px] leading-[26px]';
+const row = 'flex py-[30px] md:py-[38px] items-center gap-[10px] border-b border-[#E4E7EC] last:border-0 text-[14px] leading-[20px] text-[#0C111D] xl:h-[94px] xl:gap-[14px] xl:text-[18px] xl:leading-[26px]';
 ---
 
-<Section class='pb-[48px] md:pb-[110px]'>
+<Section class:list={['pb-[48px] md:pb-[110px] overflow-hidden', sectionClass]}>
   <SectionHeading 
     badge="Why not just hire a cleaner?"
     title="A ~Managed Service~ vs a *Single Cleaner*"
     subtitle="Hiring one person is cheaper on paper. This is what you take on in return."
+    class={headingClass}
   />
 
   {/* Below xl the table scrolls sideways. The padding keeps the raised middle card from being clipped. */}

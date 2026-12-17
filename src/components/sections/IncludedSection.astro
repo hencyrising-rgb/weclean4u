@@ -39,9 +39,11 @@ const { badge, title, subtitle, items } = Astro.props;
   import { FreeMode, Mousewheel } from 'swiper/modules';
   import 'swiper/css';
 
-  // Start the first card where the page container starts (Figma: 240px on a 1920px screen)
-  const getOffset = () =>
-    Math.max(window.innerWidth >= 768 ? 40 : 16, (window.innerWidth - 1440) / 2);
+  const getOffset = () => {
+    if (window.innerWidth >= 1200) return 240;
+    if (window.innerWidth >= 768) return 40;
+    return 16;
+  };
 
   const swiper = new Swiper('.included-swiper', {
     modules: [FreeMode, Mousewheel],
