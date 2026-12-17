@@ -69,7 +69,7 @@ const compareRows = service.comparison ?? comparison;
 
 {office ? (
   <>
-    <ComparisonSection rows={compareRows} />
+    <ComparisonSection rows={compareRows} sectionClass="pb-[48px] md:pb-[110px]" />
     <SectorsSection
       badge="Who we clean for"
       title="*Office Cleaning* for Every Kind of ~Limassol Business~"
@@ -83,7 +83,7 @@ const compareRows = service.comparison ?? comparison;
     <HowItWorks steps={stepList} />
     <ComparisonSection
       rows={compareRows}
-      sectionClass={service.slug === 'deep-cleaning' ? 'mx-auto max-w-[1440px] pb-[48px]' : ''}
+      sectionClass={service.slug === 'deep-cleaning' ? 'mx-auto max-w-[1440px]' : ''}
       headingClass={service.slug === 'deep-cleaning' ? 'xl:!mb-[65px]' : ''}
     />
     <ServicesSlider />

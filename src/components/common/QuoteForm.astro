@@ -49,13 +49,13 @@ const {
   )}
 
   <!-- Title -->
-  <h2 class:list={['mt-[20px] text-[20px] md:text-[24px] md:leading-[24px] font-medium text-[#000000]', titleClass]}>
+  <h2 class:list={['mt-[20px] text-[20px] xl:text-[24px] md:leading-[24px] font-medium text-[#000000]', titleClass]}>
     {title}
   </h2>
 
   <!-- Subtitle -->
   {subtitle && (
-    <p class:list={['mt-[10px] text-[14px] md:text-[16px] md:leading-[16px] text-[#555861]', subtitleClass]}>
+    <p class:list={['mt-[10px] text-[14px] md:text-[16px] xl:leading-[16px] text-[#555861]', subtitleClass]}>
       {subtitle}
     </p>
   )}
@@ -153,6 +153,7 @@ const {
           name="phone"
           placeholder="Phone / WhatsApp"
           data-validate="phone"
+          required
           class="h-[56px] w-full rounded-full border border-[#E5E5E5] bg-white pl-[40px] pr-[20px] text-[16px] leading-[16px] text-[#0C111D] outline-none placeholder:text-[#898B94] focus:border-[#008577]"
         />
         <p
@@ -410,11 +411,15 @@ const {
         } else if (!(field as HTMLInputElement).validity.valid) {
           message = "Please enter a valid email address.";
         }
-      } else if (name === "phone" && field.value.trim()) {
-        const phone = field.value.trim();
-        const digitCount = phone.replace(/\D/g, "").length;
-        if (!/^\+?[\d\s().-]+$/.test(phone) || digitCount < 7 || digitCount > 15) {
-          message = "Please enter a valid phone number.";
+      } else if (name === "phone") {
+        if (!field.value.trim()) {
+          message = "Please enter your phone number.";
+        } else {
+          const phone = field.value.trim();
+          const digitCount = phone.replace(/\D/g, "").length;
+          if (!/^\+?[\d\s().-]+$/.test(phone) || digitCount < 7 || digitCount > 15) {
+            message = "Please enter a valid phone number.";
+          }
         }
       } else if (name === "service" && !hiddenService?.value) {
         message = "Please choose a service.";
