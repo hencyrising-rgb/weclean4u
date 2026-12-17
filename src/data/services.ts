@@ -184,11 +184,11 @@ included: {
       subtitle: 'Dust, water marks, and everyday exposure can leave windows looking dull and prevent you from enjoying clearer views.',
       items: list([
         ['/images/services/window-cleaning/dust-dirt-buildup.png', 'Dust & Dirt Build-Up', 'Remove accumulated dust and environmental dirt from glass surfaces.'],
-        ['/images/services/window-cleaning/water-marks.png', 'Water Marks', 'Target visible water spots and mineral residue left behind after drying.'],
-        ['/images/services/window-cleaning/fingerprints-smudges.png', 'Fingerprints & Smudges', 'Clean away fingerprints, hand marks, and everyday smudges from windows.'],
+        ['/images/services/window-cleaning/fingerprints-smudges.png', 'Water Marks', 'Target visible water spots and mineral residue left behind after drying.'],
+        ['/images/services/window-cleaning/water-marks.png', 'Fingerprints & Smudges', 'Clean away fingerprints, hand marks, and everyday smudges from windows.'],
         ['/images/services/window-cleaning/streaky-glass.png', 'Streaky Glass', 'Reduce visible streaks and cleaning marks for a clearer glass finish.'],
         ['/images/services/window-cleaning/dirty-frames-edges.png', 'Dirty Frames & Edges', 'Refresh accessible window frames, edges, and surrounding surfaces affected by dirt.'],
-      ]),
+      ]), 
     },
     included: {
       badge: 'Complete window care',
@@ -196,7 +196,7 @@ included: {
       items: list([
         ['/images/services/window-cleaning/includes/glass-surface-cleaning.png', 'Glass Surface Cleaning', 'Remove dust, dirt, fingerprints, and everyday marks from window glass.'],
         ['/images/services/window-cleaning/includes/stain-water-mark-treatment.png', 'Stain & Water Mark Treatment', 'Target visible water spots, mineral deposits, and stubborn surface residue.'],
-        ['/images/services/window-cleaning/includes/frames-edges-cleaning.png', 'Frames & Edges Cleaning', 'Clean accessible window frames, edges, and surrounding areas where dirt collects.'],
+        ['/images/services/window-cleaning/dirty-frames-edges.png', 'Frames & Edges Cleaning', 'Clean accessible window frames, edges, and surrounding areas where dirt collects.'],
         ['/images/services/window-cleaning/includes/final-glass-finish.png', 'Final Glass Finish', 'Finish with a clear, streak-free result across all cleaned windows.'],
       ]),
     },
