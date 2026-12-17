@@ -303,27 +303,28 @@ included: {
       bookLine: '📅 Book your Upholstery & Sofa Cleaning today and enjoy a fresh, clean home!',
       images: ['/images/services/Upholstery-Sofa/upholstery-sofa-cleaning-1.png', '/images/services/Upholstery-Sofa/upholstery-sofa-cleaning-2.png'],
     },
-    problems: {
-      badge: 'Does your sofa need professional care?',
-      subtitle: 'Everyday use can leave furniture with stubborn marks, trapped dirt, and unwanted odours that regular cleaning often misses.',
-      items: list([
-        ['problems/drop', 'Food & Drink Spills', 'Remove visible marks and residue caused by accidental spills on sofas and chairs.'],
-        ['problems/grease', 'Body Oils & Grease', 'Target accumulated oils and greasy marks from frequently used seating areas.'],
-        ['problems/pet', 'Pet Hair & Dander', 'Remove loose pet hair and accumulated particles from upholstered furniture.'],
-        ['problems/odour', 'Trapped Odours', 'Help refresh sofas affected by food spills, pets, and everyday use.'],
-        ['problems/fabric', 'Fabric Discolouration', 'Refresh dull-looking upholstery affected by accumulated dirt and regular use.'],
-      ]),
-    },
-    included: {
-      badge: 'Complete sofa & upholstery care',
-      subtitle: 'A careful cleaning process designed to refresh your sofas, chairs, and upholstered furniture.',
-      items: list([
-        ['included/inspect', 'Fabric Assessment', 'We check the upholstery material, condition, and cleaning requirements before starting.'],
-        ['included/dust', 'Dust & Debris Removal', 'Remove loose dust, crumbs, pet hair, and debris from furniture surfaces.'],
-        ['included/drop', 'Spot & Stain Treatment', 'Focus on visible spills, food marks, and problem areas using suitable cleaning methods.'],
-        ['included/sofa', 'Deep Upholstery Cleaning', 'Clean fabric surfaces and leave your furniture fresher and cleaner.'],
-      ]),
-    },
+  problems: {
+  badge: 'Does your sofa need professional care?',
+  subtitle: 'Everyday use can leave furniture with stubborn marks, trapped dirt, and unwanted odours that regular cleaning often misses.',
+  items: list([
+    ['/images/services/Upholstery-Sofa/food-drink-spills.png', 'Food & Drink Spills', 'Remove visible marks and residue caused by accidental spills on sofas and chairs.'],
+    ['/images/services/Upholstery-Sofa/body-oils-grease.png', 'Body Oils & Grease', 'Target accumulated oils and greasy marks from frequently used seating areas.'],
+    ['/images/services/Upholstery-Sofa/pet-hair-dander.png', 'Pet Hair & Dander', 'Remove loose pet hair and accumulated particles from upholstered furniture.'],
+    ['/images/services/Upholstery-Sofa/trapped-odours.png', 'Trapped Odours', 'Help refresh sofas affected by food spills, pets, and everyday use.'],
+    ['/images/services/Upholstery-Sofa/fabric-discolouration.png', 'Fabric Discolouration', 'Refresh dull-looking upholstery affected by accumulated dirt and regular use.'],
+  ]),
+},
+
+included: {
+  badge: 'Complete sofa & upholstery care',
+  subtitle: 'A careful cleaning process designed to refresh your sofas, chairs, and upholstered furniture.',
+  items: list([
+    ['/images/services/Upholstery-Sofa/includes/deep-upholstery-cleaning.png', 'Fabric Assessment', 'We check the upholstery material, condition, and cleaning requirements before starting.'],
+    ['/images/services/Upholstery-Sofa/includes/fabric-assessment.png', 'Dust & Debris Removal', 'Remove loose dust, crumbs, pet hair, and debris from furniture surfaces.'],
+    ['/images/services/Upholstery-Sofa/includes/dust-debris-removal.png', 'Spot & Stain Treatment', 'Focus on visible spills, food marks, and problem areas using suitable cleaning methods.'],
+    ['/images/services/Upholstery-Sofa/includes/spot-stain-treatment.png', 'Deep Upholstery Cleaning', 'Clean fabric surfaces and leave your furniture fresher and cleaner.'],
+  ]),
+},
     managed: {
       badge: 'More than a basic furniture clean',
       subtitle: 'Professional furniture care with attention to detail, suitable cleaning methods, and reliable service.',
@@ -433,9 +434,9 @@ included: {
       items: list([
         ['/images/services/mattress-cleaning/dust-allergens.png', 'Dust & Allergens', 'Remove built-up dust and particles from the mattress surface.'],
         ['/images/services/mattress-cleaning/sweat-body-oils.png', 'Sweat & Body Oils', 'Target visible marks and stains caused by regular sleeping and everyday use.'],
-        ['/images/services/mattress-cleaning/food-drink-stains.png', 'Food & Drink Stains', 'Treat visible spills and stubborn marks affecting your mattress.'],
+        ['/images/services/mattress-cleaning/dull-unfresh-surface.png', 'Food & Drink Stains', 'Treat visible spills and stubborn marks affecting your mattress.'],
         ['/images/services/mattress-cleaning/unpleasant-odours.png', 'Unpleasant Odours', 'Help refresh mattresses affected by sweat, spills, and everyday smells.'],
-        ['/images/services/mattress-cleaning/dull-unfresh-surface.png', 'Dull & Unfresh Surface', 'Refresh mattresses affected by accumulated dirt and regular use.'],
+        ['/images/services/mattress-cleaning/food-drink-stains.png', 'Dull & Unfresh Surface', 'Refresh mattresses affected by accumulated dirt and regular use.'],
       ]),
     },
     included: {
