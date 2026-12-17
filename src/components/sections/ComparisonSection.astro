@@ -22,29 +22,37 @@ const checkMarkPath =
 const crossPath =
   'M12 1C18.0656 1 23 5.93436 23 12C23 18.0656 18.0656 23 12 23C5.93436 23 1 18.0656 1 12C1 5.93436 5.93436 1 12 1ZM16.416 7.57812C16.0248 7.18753 15.3931 7.18743 15.002 7.57812L11.9951 10.585L8.98926 7.57812C8.59796 7.18728 7.96543 7.18712 7.57422 7.57812C7.1832 7.9693 7.18336 8.60185 7.57422 8.99316L10.5811 12L7.57422 15.0059C7.18336 15.3972 7.18326 16.0297 7.57422 16.4209C7.66702 16.5139 7.77802 16.5874 7.89941 16.6377C8.02074 16.6879 8.15091 16.714 8.28223 16.7139C8.41355 16.714 8.54372 16.688 8.66504 16.6377C8.7863 16.5874 8.89653 16.5138 8.98926 16.4209L11.9951 13.4141L15.002 16.4209C15.197 16.6158 15.4531 16.7139 15.709 16.7139C15.8403 16.714 15.9704 16.6879 16.0918 16.6377C16.213 16.5875 16.3233 16.5138 16.416 16.4209C16.8071 16.0296 16.8071 15.3972 16.416 15.0059L13.4102 12L16.416 8.99316C16.8071 8.60186 16.8071 7.96942 16.416 7.57812Z';
 
-/* Shared sizes. Small screens use the small value, xl (Figma) uses the big one. */
-const header = 'flex h-12 md:h-14 items-center border-b border-[#E4E7EC] text-[18px] font-semibold text-[#0C111D] xl:h-[82px] xl:text-[24px] leading-[26px]';
-const row = 'flex py-[30px] md:py-[38px] items-center gap-[10px] border-b border-[#E4E7EC] last:border-0 text-[14px] leading-[20px] text-[#0C111D] xl:h-[94px] xl:gap-[14px] xl:text-[18px] xl:leading-[26px]';
+/*
+ * Rows use PADDING (no fixed height).
+ * Figma at xl: header 82px, row 94px  ->  26px text line + padding + 1px line
+ *   header: 27px + 26px + 27px + 1px line = 81  (+1px card border = 82)
+ *   row:    33.5px + 26px + 33.5px + 1px line = 94
+ * Below xl the padding stays small so the table is compact (and scrolls sideways).
+ */
+const header =
+  'flex items-center border-b border-[#E4E7EC] py-[11px] md:py-[15px] xl:py-[27px] text-[18px] font-semibold leading-[26px] text-[#0C111D] xl:text-[24px]';
+const row =
+  'flex items-center gap-[10px] border-b border-[#E4E7EC] py-[30px] md:py-[38px] xl:py-[33.5px] last:border-0 text-[14px] leading-[20px] text-[#0C111D] xl:text-[18px] xl:leading-[26px]';
 ---
 
 <Section class:list={['overflow-hidden', sectionClass]}>
-  <SectionHeading 
+  <SectionHeading
     badge="Why not just hire a cleaner?"
     title="A ~Managed Service~ vs a *Single Cleaner*"
     subtitle="Hiring one person is cheaper on paper. This is what you take on in return."
     class={headingClass}
   />
 
-  {/* Below xl the table scrolls sideways. The padding keeps the raised middle card from being clipped. */}
-  <div class="-mx-4 overflow-x-auto px-4 pb-10 pt-8 xl:mx-0 xl:overflow-visible xl:px-0 xl:pb-0 xl:pt-0">
+  {/* Below xl the table scrolls sideways. From xl the raised middle card gets 25px above and 37px below (Figma). */}
+  <div class="-mx-4 overflow-x-auto px-4 pb-10 pt-8 xl:mx-0 xl:overflow-visible xl:px-0 xl:pb-[25px] xl:pt-[25px]">
     <div class="relative min-w-[760px] rounded-[16px] border border-[#E4E7EC] bg-white xl:min-w-0">
       <div class="grid grid-cols-3">
-        <!-- Left: Key comparison -->
+        <!-- Left: Key comparison (Figma: 20px padding both sides) -->
         <div class="px-4 xl:px-5">
           <div class={header}>Key Comparison</div>
           {rows.map((r) => (
             <div class={row}>
-              <svg viewBox="0 0 18 18" fill="none" class="size-3 shrink-0 xl:size-[14px]" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 18 18" fill="none" class="size-3 shrink-0 xl:size-[18px]" xmlns="http://www.w3.org/2000/svg">
                 <path d={chevronPath} fill="#68A5C4" />
               </svg>
               {r[0]}
@@ -55,11 +63,11 @@ const row = 'flex py-[30px] md:py-[38px] items-center gap-[10px] border-b border
         <!-- Middle spacer (the real middle card is raised and sits on top of this) -->
         <div aria-hidden="true"></div>
 
-        <!-- Right: A single cleaner -->
-        <div class="px-4 xl:px-5">
+        <!-- Right: A single cleaner (Figma: 20px left, 30px right) -->
+        <div class="px-4 xl:pl-5 xl:pr-[30px]">
           <div class={header}>A single cleaner</div>
           {rows.map((r) => (
-            <div class={row}>
+            <div class:list={[row, 'xl:gap-[11px]']}>
               <svg viewBox="0 0 24 24" fill="none" class="size-[18px] shrink-0 xl:size-[22px]" xmlns="http://www.w3.org/2000/svg">
                 <path d={crossPath} fill="#FF8077" />
               </svg>
@@ -69,15 +77,16 @@ const row = 'flex py-[30px] md:py-[38px] items-center gap-[10px] border-b border
         </div>
       </div>
 
-      <!-- Middle: WeClean4U managed service (raised card) -->
-      <div class="absolute -top-4 left-1/3 z-10 w-1/3 rounded-[22px] border-2 border-[#FFA47B] bg-white pb-8 shadow-[0_0_30px_rgba(124,104,255,0.12)] xl:-top-[25px] xl:rounded-[28px] xl:pb-[49px]">
-        <div class="flex h-16 items-center justify-center rounded-t-[20px] bg-[#FFA47B] px-3 text-center text-[16px] font-semibold text-[#0C111D] xl:h-[95px] xl:rounded-t-[26px] xl:text-[24px]">
+      <!-- Middle: WeClean4U managed service (raised card, Figma 480 x 802) -->
+      <div class="absolute -top-4 left-1/3 z-10 w-1/3 rounded-[22px] border-2 border-[#FFA47B] bg-white pb-8 shadow-[0_0_30px_rgba(124,104,255,0.12)] xl:-top-[25px] xl:rounded-[28px] xl:pb-[55px]">
+        <div class="flex items-center justify-center rounded-t-[20px] bg-[#FFA47B] px-3 py-[19px] text-center text-[16px] font-semibold leading-[26px] text-[#0C111D] xl:rounded-t-[26px] xl:py-[33.5px] xl:text-[24px]">
           WeClean4U managed service
         </div>
-        <div class="px-4 xl:px-[30px]">
+        {/* -5px on xl: Figma's first middle row is 5px shorter than the others */}
+        <div class="px-4 xl:-mt-[5px] xl:px-[30px]">
           {rows.map((r) => (
-            <div class={row}>
-              <svg viewBox="0 0 21 22" fill="none" class="h-[18px] w-[17px] shrink-0 xl:h-[21px] xl:w-5" xmlns="http://www.w3.org/2000/svg">
+            <div class:list={[row, 'xl:gap-[13px]']}>
+              <svg viewBox="0 0 21 22" fill="none" class="h-[18px] w-[17px] shrink-0 xl:h-[22px] xl:w-[21px]" xmlns="http://www.w3.org/2000/svg">
                 <path d={checkCirclePath} fill="#FFA47B" fill-rule="evenodd" clip-rule="evenodd" />
                 <path d={checkMarkPath} fill="#0C111D" fill-rule="evenodd" clip-rule="evenodd" />
               </svg>

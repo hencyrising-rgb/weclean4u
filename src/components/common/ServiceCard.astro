@@ -9,16 +9,17 @@ interface Props {
 
 const { service, dark = false, class: className = '' } = Astro.props;
 
-const cardStyle = dark
-  ? 'rounded-[12px] border border-transparent [background:linear-gradient(146.52deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.04)_100%)_padding-box,linear-gradient(146.52deg,rgba(255,255,255,0.15)_0%,rgba(255,255,255,0.05)_100%)_border-box]'
-  : 'border: 1px solid #E2E8F0; background: linear-gradient(146.52deg, #F6FCFF 0%, #E9F2F8 100%) padding-box, linear-gradient(146.52deg, #E2E8F0 0%, #E2E8F0 100%) border-box;';
+const cardStyle =
+  'border: 1px solid #E2E8F0; background: linear-gradient(146.52deg, #F6FCFF 0%, #E9F2F8 100%) padding-box, linear-gradient(146.52deg, #E2E8F0 0%, #E2E8F0 100%) border-box;';
 ---
 
 <a
   href={`/cleaning-services/${service.slug}`}
-  style={cardStyle}
+  style={!dark ? cardStyle : undefined}
   class:list={[
     'box-border flex  shrink-0 flex-col rounded-[14px] px-[15px] pt-[15px] transition',
+    dark &&
+      'border border-transparent [background:linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.04)_100%)_padding-box,linear-gradient(180deg,rgba(255,255,255,0.15)_0%,rgba(255,255,255,0.05)_100%)_border-box]',
     dark ? 'text-white' : 'text-[#0C111D]',
     className,
   ]}

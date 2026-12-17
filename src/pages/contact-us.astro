@@ -106,19 +106,19 @@ import { site } from "@/data/site";
   <GuaranteeBanner />
 
  <!-- Map with contact card on right side -->
-<div class="relative mb-[100px]">
+<div class="relative mb-12 xl:mb-[100px]">
   <iframe
     title="Map"
     src={site.mapEmbed}
     loading="lazy"
-    class="block h-[622px] w-full border-0"
+    class="block h-[320px] w-full border-0 sm:h-[420px] xl:h-[622px]"
   ></iframe>
 
   <!-- Card on the right side of the map -->
-  <div class="pointer-events-none px-4 pt-6 lg:absolute lg:inset-0 lg:p-0">
-    <div class="relative mx-auto h-full max-w-[1440px]">
+  <div class="pointer-events-none px-4 pt-6 xl:absolute xl:inset-0 xl:p-0">
+    <div class="relative mx-auto w-full max-w-[1440px] xl:h-full">
       <div
-        class="pointer-events-auto mx-auto w-full max-w-[588px] rounded-[16px] bg-white p-[17px] shadow-[0_10px_40px_rgba(0,0,0,0.15)] lg:absolute lg:right-0 lg:top-1/2 lg:mx-0 lg:-translate-y-1/2"
+        class="pointer-events-auto mx-auto w-full max-w-[588px] rounded-[16px] bg-white p-[17px] shadow-[0_10px_40px_rgba(0,0,0,0.15)] xl:absolute xl:right-0 xl:top-1/2 xl:mx-0 xl:-translate-y-1/2"
       >
         <ContactCards />
       </div>
