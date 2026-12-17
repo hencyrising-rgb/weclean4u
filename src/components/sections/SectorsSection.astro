@@ -8,7 +8,7 @@ const { badge, title, subtitle, items, bg = 'white' } = Astro.props;
 ---
 <Section bg="soft" class='pb-[48px] md:pb-[110px]'>
   <SectionHeading {badge} {title} {subtitle} class='pb-[8px]'/>
-  <div class:list={['grid gap-[20px] sm:grid-cols-2', items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4']}>
+  <div class:list={['grid gap-[20px] sm:grid-cols-2', items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-3 xl:grid-cols-4']}>
     {items.map((i) => (
       <div class="flex flex-col px-[15px] pt-[15px] pb-[30px]  bg-white rounded-[14px]">
         <img src={i.image} alt="" loading="lazy" class=" w-full rounded-[14px] bg-soft object-cover" />

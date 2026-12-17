@@ -7,9 +7,10 @@ interface Props {
   title: string;
   text?: string;
   layout?: 'centered' | 'split';
+  titleClass?: string;
 }
 
-const { eyebrow, title, text, layout = 'centered' } = Astro.props;
+const { eyebrow, title, text, layout = 'centered', titleClass = '' } = Astro.props;
 const split = layout === 'split';
 ---
 
@@ -33,6 +34,7 @@ const split = layout === 'split';
       split
         ? 'mt-[20px] text-4xl font-semibold leading-[40px] md:text-[42px] md:leading-[62px]'
         : 'mt-[35px] text-4xl leading-[40px] font-semibold md:text-5xl md:leading-[64px]',
+      titleClass,
     ]}
   >
     <RichTitle text={title} />

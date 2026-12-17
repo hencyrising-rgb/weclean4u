@@ -12,14 +12,14 @@ const { steps, class: className = '' } = Astro.props;
 ---
 <Section class={className}>
   <SectionHeading badge="Let's get started" title="How It *Works*" subtitle="From first message to first clean in 3 simple steps." />
-  <div class="grid gap-[40px] md:grid-cols-3">
+  <div class="grid gap-5 lg:gap-[40px] md:grid-cols-3">
     {steps.map((s, i) => (
-      <Card class="flex flex-col  bg-[linear-gradient(146.52deg,#F6FCFF_0%,#E9F2F8_100%)] px-[35px] py-[40px] rounded-[12px]">
+      <Card class="flex flex-col  bg-[linear-gradient(146.52deg,#F6FCFF_0%,#E9F2F8_100%)] px-4 sm:px-6 lg:px-[35px] py-4 sm:py-6 lg:py-[40px] rounded-[12px]">
         <span class="inline-flex w-fit items-center rounded-[60px] bg-white px-[20px] py-[10px] text-[#68A5C4] text-[14px] leading-[14px]">
   Step {i + 1}
 </span>
-        <h3 class="mt-[20px] font-semibold text-navy text-[16px] md:text-[20px] md:leading-[20px]">{s.title}</h3>
-        <p class=" mt-[15px] text-sm md:text-base md:leading-[28px] text-[#555861]">{s.text}</p>
+        <h3 class="mt-[20px] font-semibold text-navy text-[16px] md:text-xl xl:leading-[20px]">{s.title}</h3>
+        <p class=" mt-[15px] text-sm lg:text-base leading-[20px] lg:leading-[28px] text-[#555861]">{s.text}</p>
       </Card>
     ))}
   </div>

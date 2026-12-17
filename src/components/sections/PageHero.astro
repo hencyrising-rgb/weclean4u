@@ -11,6 +11,8 @@ interface Props {
   ctaHref?: string;
   image?: string;
   class?: string;
+  sectionClass?: string;
+  titleClass?: string;
 }
 
 const {
@@ -20,18 +22,23 @@ const {
   cta,
   ctaHref = '/contact-us',
   image,
-  class: className = ''
+  class: className = '',
+  sectionClass = '',
+  titleClass = ''
 } = Astro.props;
 ---
 
-<section class="relative isolate overflow-hidden py-20 text-center text-white md:py-[90px]">
+<section class:list={[
+  'relative isolate overflow-hidden py-20 text-center text-white md:py-[90px]',
+  sectionClass
+]}>
   {image && <img src={image} alt="" class="absolute inset-0 -z-10 size-full object-cover" />}
 
   <Container class:list={[
     'flex flex-col items-center  ',
     className
   ]}>
-    <HeroSectionHeading eyebrow={eyebrow} title={title} text={text}>
+    <HeroSectionHeading eyebrow={eyebrow} title={title} text={text} titleClass={titleClass}>
       {cta && <Button href={ctaHref} variant="secondary" class='mt-[35px]'>{cta}</Button>}
       <slot />
     </HeroSectionHeading>

@@ -15,7 +15,7 @@ const cross = `<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns
 const head =
   "flex pb-[30px] items-start border-b border-[#181818]/20 pt-[26px] text-xl font-semibold leading-9 text-navy md:text-2xl";
 const row =
-  "flex h-[91px] items-center border-b border-[#D1D5DB]/50 last:h-[90px] last:border-0";
+  "flex h-[80px] md:h-[91px] items-center border-b border-[#D1D5DB]/50 last:h-[90px] last:border-0";
 ---
 
 <Section class="pb-[48px] md:pb-[110px]">
@@ -55,7 +55,7 @@ const row =
         <div class="px-10 md:px-[50px]">
           {rows.map(() => (
             <div
-              class="flex h-[94px] items-center justify-center border-b border-white/20 last:border-0"
+              class="flex h-[83px] md:h-[94px] items-center justify-center border-b border-white/20 last:border-0"
             >
               <span class="[&>svg]:size-7 md:[&>svg]:size-8" set:html={check} />
             </div>

@@ -15,7 +15,7 @@ const orderedServices = services.filter(
 );
 ---
 <BaseLayout title="Cleaning Services in Limassol">
-  <PageHero eyebrow="Our services" title="Full Cleaning Services in Limassol" text="WeClean4U offers trusted cleaning services across Limassol, delivering spotless results for homes and businesses of all sizes. From deep cleans to regular maintenance, we handle it all, so you don't have to!" cta="Get started now" image="/images/background3.png" class='max-w-[874px]' />
+  <PageHero eyebrow="Our services" title="Full Cleaning Services in Limassol" text="WeClean4U offers trusted cleaning services across Limassol, delivering spotless results for homes and businesses of all sizes. From deep cleans to regular maintenance, we handle it all, so you don't have to!" cta="Get started now" image="/images/background3.png" class='max-w-[874px]' sectionClass="2xl:h-[740px] flex items-center" titleClass="max-w-[600px]" />
 
   <Section bg="navy" class="pb-[48px] md:pb-[110px]">
     <SectionHeading
@@ -33,16 +33,16 @@ const orderedServices = services.filter(
     <div class="grid items-start gap-[30px] lg:grid-cols-2 xl:grid-cols-[770px_1fr]">
 
       <!-- Image with badge -->
-      <div class="relative pb-[90px] xl:pb-0">
+      <div class="relative">
         <img
           src="/images/cleanging-page.png"
           alt="WeClean4U team"
           class="h-full w-full rounded-2xl bg-soft object-cover"
         />
-        <!-- Badge: centered at bottom on mobile/md, offset left at xl -->
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 md:left-4 md:translate-x-0 xl:-left-[58px] xl:bottom-[55px] rounded-[15px] bg-primary px-[25px] py-[20px] text-center text-white whitespace-nowrap">
-          <p class="text-[30px] leading-[26px] font-semibold">5500+</p>
-          <p class="mt-[10px] text-base leading-[16px]">Happy Customers</p>
+        <!-- Badge: compact on mobile, full size on md+, offset left on 2xl -->
+        <div class="absolute bottom-3 left-3 md:bottom-6 md:left-6 xl:bottom-[55px] 2xl:-left-[58px] rounded-[12px] md:rounded-[15px] bg-primary px-3.5 py-2.5 md:px-[25px] md:py-[20px] text-center text-white whitespace-nowrap">
+          <p data-counter-target="5500" class="text-[20px] leading-[22px] md:text-[30px] md:leading-[26px] font-semibold">5500+</p>
+          <p class="mt-1 md:mt-[10px] text-xs leading-[14px] md:text-base xl:leading-[16px]">Happy Customers</p>
         </div>
       </div>
 
@@ -71,3 +71,44 @@ const orderedServices = services.filter(
   <Testimonials />
   <ContactSection />
 </BaseLayout>
+
+<script>
+  const counterEl = document.querySelector<HTMLElement>('[data-counter-target]');
+  if (counterEl) {
+    const target = Number(counterEl.dataset.counterTarget || '5500');
+    let animated = false;
+
+    const animateCounter = () => {
+      if (animated) return;
+      animated = true;
+      const duration = 1200;
+      const start = performance.now();
+
+      const step = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.floor(eased * target);
+        counterEl.textContent = `${value}+`;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          counterEl.textContent = `${target}+`;
+        }
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          animateCounter();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(counterEl);
+  }
+</script>
