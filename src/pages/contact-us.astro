@@ -106,19 +106,14 @@ import { site } from "@/data/site";
   <GuaranteeBanner />
 
  <!-- Map with contact card on right side -->
-<div class="relative mb-12 xl:mb-[100px]">
-  <iframe
-    title="Map"
-    src={site.mapEmbed}
-    loading="lazy"
-    class="block h-[320px] w-full border-0 sm:h-[420px] xl:h-[622px]"
-  ></iframe>
+<div class="relative mb-12 lg:mb-[100px]">
+  <div id="contact-map" class="z-0 h-[280px] w-full sm:h-[360px] md:h-[440px] lg:h-[560px] xl:h-[622px]"></div>
 
   <!-- Card on the right side of the map -->
-  <div class="pointer-events-none px-4 pt-6 xl:absolute xl:inset-0 xl:p-0">
-    <div class="relative mx-auto w-full max-w-[1440px] xl:h-full">
+  <div class="px-4 pt-6 lg:pointer-events-none lg:absolute lg:inset-0 lg:z-10 lg:flex lg:items-center lg:px-6 lg:pt-0 2xl:px-0">
+    <div class="mx-auto flex w-full max-w-[1440px] justify-center lg:justify-end">
       <div
-        class="pointer-events-auto mx-auto w-full max-w-[588px] rounded-[16px] bg-white p-[17px] shadow-[0_10px_40px_rgba(0,0,0,0.15)] xl:absolute xl:right-0 xl:top-1/2 xl:mx-0 xl:-translate-y-1/2"
+        class="pointer-events-auto w-full max-w-[440px] rounded-[16px] bg-white p-3 shadow-[0_10px_40px_rgba(0,0,0,0.15)] md:max-w-[520px] md:p-4 lg:max-w-[480px] xl:max-w-[588px] xl:p-[17px]"
       >
         <ContactCards />
       </div>
@@ -126,3 +121,33 @@ import { site } from "@/data/site";
   </div>
 </div>
 </BaseLayout>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  const mapEl = document.getElementById('contact-map');
+  if (mapEl) {
+    const coords: [number, number] = [34.6786, 33.0413];
+    const map = L.map(mapEl, { scrollWheelZoom: false }).setView(coords, 12);
+
+    L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+      attribution: '&copy; Google Maps',
+    }).addTo(map);
+
+    const pinIcon = L.divIcon({
+      className: '',
+      html: `<div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);">
+        <span style="background:#fff;color:#0C111D;font-weight:600;font-size:12px;padding:2px 8px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.2);margin-bottom:4px;white-space:nowrap;">WeClean4U</span>
+        <svg width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 0C6.268 0 0 6.268 0 14C0 24.5 14 36 14 36C14 36 28 24.5 28 14C28 6.268 20.732 0 14 0Z" fill="#EA4335"/>
+          <circle cx="14" cy="14" r="5.5" fill="white"/>
+        </svg>
+      </div>`,
+      iconSize: [0, 0],
+      iconAnchor: [0, 0],
+    });
+
+    L.marker(coords, { icon: pinIcon }).addTo(map);
+  }
+</script>
